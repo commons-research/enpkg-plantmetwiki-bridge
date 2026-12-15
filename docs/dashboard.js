@@ -169,23 +169,20 @@ function queuedImage(source, attributes) {
   return image;
 }
 
+/** The name of a metabolite, a link to its Wikidata item when it has one. */
 function metaboliteLine(metabolite) {
-  const line = node("li", {}, [node("span", { text: metabolite.name })]);
-  if (metabolite.wikidata) {
-    const viaNeutralForm = metabolite.wikidataMatch === "neutral form";
-    line.append(
-      " ",
-      node("a", {
-        class: "wikidata",
-        href: metabolite.wikidata,
-        title: viaNeutralForm
-          ? "Wikidata item of the neutral form. PlantMetWiki records a charged form of this structure."
-          : "Wikidata item with the same InChIKey",
-        text: viaNeutralForm ? "Wikidata (neutral form)" : "Wikidata",
-      }),
-    );
-  }
-  return line;
+  if (!metabolite.wikidata) return node("li", { text: metabolite.name });
+  const viaNeutralForm = metabolite.wikidataMatch === "neutral form";
+  const link = node("a", {
+    href: metabolite.wikidata,
+    target: "_blank",
+    rel: "noopener",
+    title: viaNeutralForm
+      ? "Opens the Wikidata item of the neutral form. PlantMetWiki records a charged form of this structure."
+      : "Opens the Wikidata item with the same InChIKey",
+    text: metabolite.name,
+  });
+  return node("li", {}, viaNeutralForm ? [link, " ", node("span", { class: "form", text: "neutral form" })] : [link]);
 }
 
 function featuresButton(taxon, structure, count) {
@@ -271,24 +268,47 @@ function renderTaxa() {
     const annotated = (taxon.species?.annotatedStructures ?? 0) + (showHypotheses() ? (taxon.genus?.annotatedStructures ?? 0) : 0);
     return taxon.name.toLowerCase().includes(filter) && (!onlyAnnotated || annotated > 0);
   });
+  const group = (heading, taxa) =>
+    taxa.length === 0
+      ? []
+      : [
+          node("li", { class: "group" }, [node("span", {}, heading), node("span", { class: "count", text: taxa.length })]),
+          ...taxa.map((taxon) => {
+            const counts = taxon.species ?? taxon.genus;
+            return node("li", {}, [
+              node("a", { href: `#taxon=${slug(taxon.iri)}`, class: taxon.iri === state.selected ? "selected" : "" }, [
+                node("span", { class: "name", text: taxon.name }),
+                node("span", { class: "count", text: `${counts.annotatedStructures} / ${counts.structures}` }),
+              ]),
+            ]);
+          }),
+        ];
   element("taxa").replaceChildren(
-    ...visible.map((taxon) => {
-      const counts = taxon.species ?? taxon.genus;
-      const row = [
-        node("span", { class: "name", text: taxon.name }),
-        node("span", { class: "count", text: `${counts.annotatedStructures} / ${counts.structures}` }),
-      ];
-      if (!taxon.species) row.splice(1, 0, hypothesisTag("Matched to PlantMetWiki through another species of the genus"));
-      return node("li", {}, [
-        node("a", { href: `#taxon=${slug(taxon.iri)}`, class: taxon.iri === state.selected ? "selected" : "" }, row),
-      ]);
-    }),
+    ...group(["Same species in PlantMetWiki"], visible.filter((taxon) => taxon.species)),
+    ...group(
+      [hypothesisTag("Matched to PlantMetWiki through another species of the genus"), " Genus only"],
+      visible.filter((taxon) => !taxon.species),
+    ),
   );
 }
 
 function renderGallery() {
   const gallery = annotatedGallery(state.observations).filter((structure) => showHypotheses() || structure.level === "species");
   const taxonOf = new Map(state.taxa.map((taxon) => [taxon.iri, taxon]));
+  const foundIn = (structure) => {
+    const row = (taxon) =>
+      node("li", {}, [
+        node("a", { href: `#taxon=${slug(taxon.iri)}`, title: taxon.name, text: taxon.name }),
+        featuresButton(taxonOf.get(taxon.iri), structure, taxon.features),
+      ]);
+    const sameSpecies = structure.taxa.filter((taxon) => taxon.level === "species");
+    const sameGenus = showHypotheses() ? structure.taxa.filter((taxon) => taxon.level === "genus") : [];
+    const divider = node("li", { class: "divider" }, [
+      hypothesisTag("In a pathway of another species of the genus"),
+      " related species",
+    ]);
+    return node("ul", { class: "found-in" }, [...sameSpecies.map(row), ...(sameGenus.length > 0 ? [divider, ...sameGenus.map(row)] : [])]);
+  };
   element("view").replaceChildren(
     node("h2", { text: "Pathway metabolites annotated in ENPKG" }),
     node("p", {
@@ -298,26 +318,7 @@ function renderGallery() {
     node(
       "div",
       { class: "cards" },
-      gallery.map((structure) =>
-        structureCard(structure, {
-          extra: [
-            node(
-              "ul",
-              { class: "found-in" },
-              structure.taxa
-                .filter((taxon) => showHypotheses() || taxon.level === "species")
-                .map((taxon) =>
-                  node("li", {}, [
-                    node("a", { href: `#taxon=${slug(taxon.iri)}`, text: taxon.name }),
-                    " ",
-                    featuresButton(taxonOf.get(taxon.iri), structure, taxon.features),
-                    ...(taxon.level === "genus" ? [" ", hypothesisTag("In a pathway of another species of the genus")] : []),
-                  ]),
-                ),
-            ),
-          ],
-        }),
-      ),
+      gallery.map((structure) => structureCard(structure, { extra: [foundIn(structure)] })),
     ),
   );
 }
@@ -403,7 +404,7 @@ function renderTaxon(taxon) {
     );
   }
   element("view").replaceChildren(
-    node("p", {}, [node("a", { href: "#", text: "← All annotated structures" })]),
+    node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]),
     node("h2", { text: taxon.name }),
     node("p", { class: "lead" }, [
       ...counts,
@@ -432,11 +433,15 @@ function renderTotals() {
   const gallery = annotatedGallery(state.observations);
   const count = (level) => gallery.filter((structure) => structure.taxa.some((taxon) => taxon.level === level)).length;
   const withHits = (level) => state.taxa.filter((taxon) => (taxon[level]?.annotatedStructures ?? 0) > 0).length;
-  element("totals").textContent =
-    `${sameSpecies.length} species shared by ENPKG and PlantMetWiki, ${state.taxa.length - sameSpecies.length} more taxa through their genus · ` +
-    `${structures.toLocaleString("en-US")} pathway structures · ` +
-    `${count("species")} annotated in the same species (${withHits("species")} species) · ` +
-    `${count("genus")} annotated as genus-level hypotheses (${withHits("genus")} taxa)`;
+  const figure = (value, label, kind = "stat") =>
+    node("div", { class: kind }, [node("strong", { text: value.toLocaleString("en-US") }), node("span", { text: label })]);
+  element("totals").replaceChildren(
+    figure(sameSpecies.length, "species in both graphs"),
+    figure(state.taxa.length - sameSpecies.length, "more taxa through their genus"),
+    figure(structures, "pathway structures"),
+    figure(count("species"), `annotated in the same species, in ${withHits("species")} species`),
+    figure(count("genus"), `annotated as genus-level hypotheses, in ${withHits("genus")} taxa`, "stat hypothesis"),
+  );
 }
 
 async function start() {
