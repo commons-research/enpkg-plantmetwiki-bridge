@@ -24,10 +24,11 @@ def metabolite_row(
     taxon: str = "Datura stramonium",
     plantmetwiki_taxon: str = DATURA,
     npc_class: str = "",
+    level: str = "species",
 ) -> dict[str, str]:
     return {
         "enpkgTaxon": taxon,
-        "matchLevel": "species",
+        "matchLevel": level,
         "plantmetwikiTaxon": plantmetwiki_taxon,
         "pathway": "http://rdf-plantmetwiki.bioinformatics.nl/pathways/" + pathway.replace(" ", "_"),
         "pathwayTitle": pathway,
@@ -40,7 +41,7 @@ def metabolite_row(
     }
 
 
-def species_match(taxon: str, wikidata: str, plantmetwiki_taxon: str) -> TaxonMatch:
+def species_match(taxon: str, wikidata: str, plantmetwiki_taxon: str, level: str = "species") -> TaxonMatch:
     return TaxonMatch(
         enpkg_taxon=taxon,
         wikidata=WIKIDATA + wikidata,
@@ -48,7 +49,7 @@ def species_match(taxon: str, wikidata: str, plantmetwiki_taxon: str) -> TaxonMa
         ncbi_taxon=plantmetwiki_taxon,
         genus_name="",
         ncbi_genus="",
-        match_level="species",
+        match_level=level,
         plantmetwiki_taxon=plantmetwiki_taxon,
         plantmetwiki_name=taxon,
     )
@@ -71,6 +72,7 @@ class AnnotatedMetabolitesTest(unittest.TestCase):
             [
                 AnnotatedMetabolite(
                     enpkg_taxon="Datura stramonium",
+                    match_level="species",
                     inchikey_first_block="STECJAGHUSJQJN",
                     metabolites="scopolamine",
                     features=6,
@@ -99,6 +101,18 @@ class AnnotatedMetabolitesTest(unittest.TestCase):
             [row.metabolites for row in annotated_metabolites(rows)], ["(S)-atropine"]
         )
 
+    def test_structure_is_genus_level_only_when_no_pathway_of_the_species_holds_it(self):
+        congener = NCBI + "4075"
+        rows = [
+            metabolite_row("scopolamine", SCOPOLAMINE, "tropane alkaloids biosynthesis", 6),
+            metabolite_row("scopolamine", SCOPOLAMINE, "tropane alkaloids biosynthesis", 6, plantmetwiki_taxon=congener, level="genus"),
+            metabolite_row("(S)-atropine", ATROPINE, "tropane alkaloids biosynthesis", 4, plantmetwiki_taxon=congener, level="genus"),
+        ]
+        self.assertEqual(
+            [(row.metabolites, row.match_level) for row in annotated_metabolites(rows)],
+            [("(S)-atropine", "genus"), ("scopolamine", "species")],
+        )
+
 
 class TaxonCoverageTest(unittest.TestCase):
     def test_counts_pathways_structures_and_annotated_structures(self):
@@ -120,12 +134,33 @@ class TaxonCoverageTest(unittest.TestCase):
                     wikidata=WIKIDATA + "Q30959",
                     plantmetwiki_taxon=DATURA,
                     plantmetwiki_name="Datura stramonium",
+                    match_level="species",
                     pathways=2,
                     pathway_structures=2,
                     annotated_structures=1,
                     enpkg_annotated_features=3045,
                 )
             ],
+        )
+
+    def test_genus_level_match_is_counted_apart_from_the_species_match(self):
+        congener = NCBI + "4075"
+        rows = [
+            metabolite_row("scopolamine", SCOPOLAMINE, "tropane alkaloids biosynthesis", 6),
+            metabolite_row("(S)-atropine", ATROPINE, "tropane alkaloids biosynthesis", 4, plantmetwiki_taxon=congener, level="genus"),
+            metabolite_row("H₂O", WATER, "tropane alkaloids biosynthesis", 0, plantmetwiki_taxon=congener, level="genus"),
+        ]
+        coverage = taxon_coverage(
+            [
+                species_match("Datura stramonium", "Q30959", DATURA),
+                species_match("Datura stramonium", "Q30959", congener, level="genus"),
+            ],
+            rows,
+            [],
+        )
+        self.assertEqual(
+            [(row.match_level, row.pathway_structures, row.annotated_structures) for row in coverage],
+            [("species", 1, 1), ("genus", 2, 1)],
         )
 
     def test_taxon_without_any_row_is_kept_with_zero_counts(self):

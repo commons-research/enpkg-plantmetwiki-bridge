@@ -1,0 +1,10 @@
+# Endpoint Wikidata.
+# The Wikidata item of each InChIKey (P235).
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?inchikey ?item
+WHERE {
+  VALUES ?inchikey { {{inchikeys}} }
+  ?item wdt:P235 ?inchikey .
+}
+ORDER BY ?inchikey ?item

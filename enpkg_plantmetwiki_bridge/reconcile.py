@@ -119,6 +119,46 @@ def iri_list(iris: Iterable[str]) -> str:
     return " ".join(bracketed_iri(iri) for iri in iris)
 
 
+def string_literal(text: str) -> str:
+    """Render text as a quoted SPARQL string, escaped so it cannot end the string early."""
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r")
+    return f'"{escaped}"'
+
+
+def candidate_inchikeys(inchikeys: Iterable[str]) -> list[str]:
+    """Return the keys to look up in Wikidata for these InChIKeys, sorted.
+
+    The last character of an InChIKey encodes added or removed protons, `N`
+    meaning none. Wikidata mostly holds neutral forms while PlantCyc records
+    the charged ones, so each key comes with its neutral twin.
+    """
+    return sorted({candidate for key in inchikeys for candidate in (key, _neutral(key))})
+
+
+def wikidata_chemicals(
+    inchikeys: Iterable[str], wikidata_rows: Iterable[Mapping[str, str]]
+) -> dict[str, tuple[str, str]]:
+    """Pair each InChIKey with a Wikidata item and how it was matched.
+
+    `wikidata_rows` carry `inchikey` and `item`. The match is `exact` when
+    Wikidata holds the key itself, and `neutral form` when it only holds the
+    same structure without added or removed protons. Among several items of
+    one key the oldest wins. A key Wikidata does not hold is left out.
+    """
+    items: dict[str, str] = {}
+    for row in wikidata_rows:
+        known = items.get(row["inchikey"])
+        if known is None or _item_number(row["item"]) < _item_number(known):
+            items[row["inchikey"]] = row["item"]
+    chemicals: dict[str, tuple[str, str]] = {}
+    for key in inchikeys:
+        if key in items:
+            chemicals[key] = (items[key], "exact")
+        elif _neutral(key) in items:
+            chemicals[key] = (items[_neutral(key)], "neutral form")
+    return chemicals
+
+
 def render_query(template: str, **blocks: str) -> str:
     """Fill the `{{name}}` placeholders of a query template.
 
@@ -154,6 +194,14 @@ def _match(
         plantmetwiki_taxon=plantmetwiki_row.get("taxon", ""),
         plantmetwiki_name=plantmetwiki_row.get("name", ""),
     )
+
+
+def _neutral(inchikey: str) -> str:
+    return inchikey[:-1] + "N"
+
+
+def _item_number(item: str) -> int:
+    return int(item.rsplit("Q", 1)[1])
 
 
 def _ncbitaxon_iri(taxonomy_number: str) -> str:

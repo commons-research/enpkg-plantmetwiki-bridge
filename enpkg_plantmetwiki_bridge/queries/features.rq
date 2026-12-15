@@ -1,0 +1,35 @@
+# Endpoint ENPKG.
+# The LC-MS features annotated as a pathway structure in extracts of a taxon, with what is
+# needed to inspect them. usi identifies the fragmentation spectrum of the feature and fileUsi
+# its LC-MS file, both resolvable by GNPS2. retentionTime is in minutes.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+PREFIX module: <https://enpkg.commons-lab.org/module/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?enpkgTaxon ?firstBlock ?feature ?usi ?ionization ?precursorMz ?retentionTime
+       ?annotationType ?sample ?organ ?fileUsi
+WHERE {
+  VALUES (?wikidata ?enpkgTaxon ?structure) {
+    {{observations}}
+  }
+  ?material enpkg:has_wd_id ?wikidata ;
+            enpkg:submitted_taxon ?enpkgTaxon ;
+            enpkg:has_lab_process ?extract .
+  ?extract enpkg:has_LCMS ?analysis ;
+           rdfs:label ?sample .
+  ?analysis enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?feature ;
+            enpkg:has_gnpslcms_link ?lcmsDashboard .
+  ?feature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?annotation ;
+           enpkg:has_usi ?usi ;
+           enpkg:has_ionization ?ionization ;
+           enpkg:has_parent_mass ?precursorMz ;
+           enpkg:has_retention_time ?retentionTime .
+  ?annotation enpkg:has_InChIkey2D ?structure ;
+              a ?annotationType .
+  FILTER(?annotationType IN (enpkg:SiriusStructureAnnotation, enpkg:IsdbAnnotation))
+  OPTIONAL { ?material module:has_organe ?organIri }
+  BIND(STRAFTER(STR(?structure), STR(enpkg:)) AS ?firstBlock)
+  BIND(STRAFTER(STR(?lcmsDashboard), "usi=") AS ?fileUsi)
+  BIND(REPLACE(STRAFTER(STR(?organIri), STR(module:)), "_", " ") AS ?organ)
+}
+ORDER BY ?enpkgTaxon ?firstBlock ?usi ?annotationType

@@ -16,12 +16,15 @@ from .reconcile import TaxonMatch
 class AnnotatedMetabolite:
     """A pathway structure that ENPKG annotated in extracts of one taxon.
 
-    `metabolites` and `pathways` list every PlantMetWiki name and pathway of
-    the structure, separated by ` | `. `features` is the number of LC-MS
+    `match_level` is `species` when a pathway of the same species holds the
+    structure, and `genus` when only pathways of other species of the genus
+    do. `metabolites` and `pathways` list every PlantMetWiki name and pathway
+    of the structure, separated by ` | `. `features` is the number of LC-MS
     features annotated as that structure.
     """
 
     enpkg_taxon: str
+    match_level: str
     inchikey_first_block: str
     metabolites: str
     features: int
@@ -30,16 +33,19 @@ class AnnotatedMetabolite:
 
 @dataclass(frozen=True)
 class TaxonCoverage:
-    """How much of the pathway chemistry of one matched taxon ENPKG annotated.
+    """How much of the pathway chemistry of one matched pair ENPKG annotated.
 
-    `enpkg_annotated_features` is the number of features with any structural
-    annotation in the extracts of the taxon, which bounds what can match.
+    One row per ENPKG taxon and PlantMetWiki taxon. `match_level` is `species`
+    or `genus`. `enpkg_annotated_features` is the number of features with any
+    structural annotation in the extracts of the taxon, which bounds what can
+    match.
     """
 
     enpkg_taxon: str
     wikidata: str
     plantmetwiki_taxon: str
     plantmetwiki_name: str
+    match_level: str
     pathways: int
     pathway_structures: int
     annotated_structures: int
@@ -59,6 +65,7 @@ def annotated_metabolites(
     NPClassifier class. They are merged here, sorted by taxon and structure.
     """
     features: dict[tuple[str, str], int] = {}
+    same_species: set[tuple[str, str]] = set()
     names: dict[tuple[str, str], set[str]] = defaultdict(set)
     pathways: dict[tuple[str, str], set[str]] = defaultdict(set)
     for row in metabolite_rows:
@@ -67,11 +74,14 @@ def annotated_metabolites(
             continue
         key = (row["enpkgTaxon"], _first_block(row))
         features[key] = count
+        if row["matchLevel"] == "species":
+            same_species.add(key)
         names[key].add(row["metaboliteLabel"])
         pathways[key].add(row["pathwayTitle"])
     return [
         AnnotatedMetabolite(
             enpkg_taxon=taxon,
+            match_level="species" if (taxon, first_block) in same_species else "genus",
             inchikey_first_block=first_block,
             metabolites=" | ".join(sorted(names[taxon, first_block])),
             features=features[taxon, first_block],
@@ -111,6 +121,7 @@ def taxon_coverage(
             wikidata=match.wikidata,
             plantmetwiki_taxon=match.plantmetwiki_taxon,
             plantmetwiki_name=match.plantmetwiki_name,
+            match_level=match.match_level,
             pathways=len(pathways[match.enpkg_taxon, match.plantmetwiki_taxon]),
             pathway_structures=len(structures[match.enpkg_taxon, match.plantmetwiki_taxon]),
             annotated_structures=len(annotated[match.enpkg_taxon, match.plantmetwiki_taxon]),

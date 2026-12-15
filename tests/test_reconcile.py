@@ -4,10 +4,12 @@ import unittest
 
 from enpkg_plantmetwiki_bridge.reconcile import (
     TaxonMatch,
+    candidate_inchikeys,
     iri_list,
     reconcile_taxa,
     render_query,
     taxon_pair_rows,
+    wikidata_chemicals,
 )
 
 WIKIDATA = "http://www.wikidata.org/entity/"
@@ -102,6 +104,48 @@ class ReconcileTaxaTest(unittest.TestCase):
             [DESMODIUM_ENPKG], [genus_without_ncbi], [higher_taxon]
         )
         self.assertEqual([match.match_level for match in matches], ["none"])
+
+
+class WikidataChemicalsTest(unittest.TestCase):
+    LITTORINE_CATION = "FNRXUEYLFZLOEZ-FXUDXRNXSA-O"
+    LITTORINE = "FNRXUEYLFZLOEZ-FXUDXRNXSA-N"
+    SCOPOLAMINE = "STECJAGHUSJQJN-USLFZFAMSA-N"
+
+    def test_candidates_add_the_neutral_form_of_charged_keys(self):
+        self.assertEqual(
+            candidate_inchikeys([self.LITTORINE_CATION, self.SCOPOLAMINE]),
+            [self.LITTORINE, self.LITTORINE_CATION, self.SCOPOLAMINE],
+        )
+
+    def test_exact_item_wins_over_the_neutral_form(self):
+        rows = [
+            {"inchikey": self.LITTORINE_CATION, "item": WIKIDATA + "Q1"},
+            {"inchikey": self.LITTORINE, "item": WIKIDATA + "Q2"},
+        ]
+        self.assertEqual(
+            wikidata_chemicals([self.LITTORINE_CATION], rows),
+            {self.LITTORINE_CATION: (WIKIDATA + "Q1", "exact")},
+        )
+
+    def test_charged_key_falls_back_to_the_item_of_its_neutral_form(self):
+        rows = [{"inchikey": self.LITTORINE, "item": WIKIDATA + "Q2"}]
+        self.assertEqual(
+            wikidata_chemicals([self.LITTORINE_CATION], rows),
+            {self.LITTORINE_CATION: (WIKIDATA + "Q2", "neutral form")},
+        )
+
+    def test_several_items_for_one_key_keep_the_oldest_item(self):
+        rows = [
+            {"inchikey": self.SCOPOLAMINE, "item": WIKIDATA + "Q1000"},
+            {"inchikey": self.SCOPOLAMINE, "item": WIKIDATA + "Q99"},
+        ]
+        self.assertEqual(
+            wikidata_chemicals([self.SCOPOLAMINE], rows),
+            {self.SCOPOLAMINE: (WIKIDATA + "Q99", "exact")},
+        )
+
+    def test_key_unknown_to_wikidata_is_left_out(self):
+        self.assertEqual(wikidata_chemicals([self.SCOPOLAMINE], []), {})
 
 
 class RenderingTest(unittest.TestCase):

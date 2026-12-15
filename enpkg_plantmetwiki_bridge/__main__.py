@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -24,9 +25,12 @@ from .graph import survey_triples
 from .reconcile import (
     MATCH_FIELDS,
     TaxonMatch,
+    bracketed_iri,
+    candidate_inchikeys,
     iri_list,
     reconcile_taxa,
     render_query,
+    string_literal,
     taxon_pair_rows,
 )
 from .summary import (
@@ -47,12 +51,15 @@ USER_AGENT = (
 )
 QUERY_DIRECTORY = Path(__file__).parent / "queries"
 MAPPING_PATH = Path("mappings") / "taxon_mapping.tsv"
-SURVEY_DIRECTORY = Path("results") / "species_level"
+SURVEY_DIRECTORY = Path("results") / "survey"
 GRAPH_PATH = Path("docs") / "survey.rete"
 VOCABULARY_PATH = Path("docs") / "vocab.ttl"
 REPOSITORY = "https://github.com/commons-research/enpkg-plantmetwiki-bridge"
+ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/"
 REQUEST_SECONDS = 180
 WIKIDATA_BATCH_SIZE = 150
+WIKIDATA_CHEMICAL_BATCH_SIZE = 300
+SURVEY_BATCH_SIZE = 50
 
 
 class EndpointError(Exception):
@@ -96,12 +103,12 @@ def build_mapping(arguments: argparse.Namespace) -> None:
     plantmetwiki_rows = record.run("plantmetwiki_taxa", "plantmetwiki")
 
     wikidata_taxa = sorted({row["wikidata"] for row in enpkg_rows})
-    wikidata_rows: list[dict[str, str]] = []
-    for start in range(0, len(wikidata_taxa), WIKIDATA_BATCH_SIZE):
-        batch = wikidata_taxa[start : start + WIKIDATA_BATCH_SIZE]
-        wikidata_rows += record.run(
-            "wikidata_taxon_identifiers", "wikidata", taxa=iri_list(batch)
-        )
+    wikidata_rows = record.run_batches(
+        "wikidata_taxon_identifiers",
+        "wikidata",
+        "taxa",
+        [iri_list(batch) for batch in batched(wikidata_taxa, WIKIDATA_BATCH_SIZE)],
+    )
 
     matches = reconcile_taxa(enpkg_rows, wikidata_rows, plantmetwiki_rows)
     write_table(MAPPING_PATH, MATCH_FIELDS, (astuple(match) for match in matches))
@@ -151,25 +158,78 @@ def query_taxon(arguments: argparse.Namespace) -> None:
     print(f"Results written to {directory}/")
 
 
-def survey_species(arguments: argparse.Namespace) -> None:
-    """List the pathway metabolites ENPKG annotated, for every species-level match."""
-    species = [match for match in read_mapping() if match.match_level == "species"]
-    try:
-        pairs = taxon_pair_rows(species)
-    except ValueError:
-        sys.exit(f"{MAPPING_PATH} holds no species-level match.")
+def survey_matches(arguments: argparse.Namespace) -> None:
+    """List the pathway metabolites ENPKG annotated, for every species- and genus-level match."""
+    matched = [match for match in read_mapping() if match.match_level != "none"]
+    if not matched:
+        sys.exit(f"{MAPPING_PATH} holds no matched taxon.")
 
     directory = SURVEY_DIRECTORY
     record = RunRecord("survey", directory)
-    metabolite_rows = record.run("metabolites", "enpkg", taxon_pairs=pairs)
-    feature_rows = record.run(
+    metabolite_rows = record.run_batches(
+        "metabolites",
+        "enpkg",
+        "taxon_pairs",
+        [taxon_pair_rows(batch) for batch in batched(matched, SURVEY_BATCH_SIZE)],
+        compress=True,
+    )
+    count_rows = record.run(
         "enpkg_annotated_features",
         "enpkg",
-        taxa=iri_list(sorted({match.wikidata for match in species})),
+        taxa=iri_list(sorted({match.wikidata for match in matched})),
     )
     record.run("metabolite_smiles", "plantmetwiki")
+    record.run_batches(
+        "pathway_descriptions",
+        "plantmetwiki",
+        "pathways",
+        [
+            iri_list(batch)
+            for batch in batched(sorted({row["pathway"] for row in metabolite_rows}), 200)
+        ],
+    )
+    record.run_batches(
+        "wikidata_chemicals",
+        "wikidata",
+        "inchikeys",
+        [
+            " ".join(string_literal(key) for key in batch)
+            for batch in batched(
+                candidate_inchikeys(row["inchikey"] for row in metabolite_rows),
+                WIKIDATA_CHEMICAL_BATCH_SIZE,
+            )
+        ],
+    )
+
     annotated = annotated_metabolites(metabolite_rows)
-    coverage = taxon_coverage(species, metabolite_rows, feature_rows)
+    wikidata_of = {match.enpkg_taxon: match.wikidata for match in matched}
+    feature_rows = record.run_batches(
+        "features",
+        "enpkg",
+        "observations",
+        [
+            "\n    ".join(
+                f"({bracketed_iri(wikidata_of[row.enpkg_taxon])} {string_literal(row.enpkg_taxon)} "
+                f"{bracketed_iri(ENPKG_NAMESPACE + row.inchikey_first_block)})"
+                for row in batch
+            )
+            for batch in batched(annotated, 200)
+        ],
+    )
+    listed = Counter(
+        (taxon, first_block)
+        for taxon, first_block, _ in {
+            (row["enpkgTaxon"], row["firstBlock"], row["feature"]) for row in feature_rows
+        }
+    )
+    for row in annotated:
+        if listed[row.enpkg_taxon, row.inchikey_first_block] != row.features:
+            sys.exit(
+                f"ENPKG lists {listed[row.enpkg_taxon, row.inchikey_first_block]} features for "
+                f"{row.inchikey_first_block} in {row.enpkg_taxon}, where the survey counted {row.features}."
+            )
+
+    coverage = taxon_coverage(matched, metabolite_rows, count_rows)
     write_table(
         directory / "annotated_metabolites.tsv",
         ANNOTATED_FIELDS,
@@ -180,12 +240,13 @@ def survey_species(arguments: argparse.Namespace) -> None:
     )
     record.write(directory)
 
-    pathway_structures = {row["inchikey"][:14] for row in metabolite_rows}
-    print(
-        f"{len(coverage)} species-level taxa, {len(pathway_structures)} pathway structures. "
-        f"Annotated in ENPKG: {len({row.inchikey_first_block for row in annotated})} structures "
-        f"across {len({row.enpkg_taxon for row in annotated})} taxa."
-    )
+    for level, meaning in (("species", "same species"), ("genus", "same genus only")):
+        rows = [row for row in annotated if row.match_level == level]
+        print(
+            f"{meaning}: {len({row.inchikey_first_block for row in rows})} structures annotated "
+            f"across {len({row.enpkg_taxon for row in rows})} taxa, on "
+            f"{sum(row.features for row in rows)} features"
+        )
     print(f"Results written to {directory}/")
 
 
@@ -199,23 +260,27 @@ def build_graph(arguments: argparse.Namespace) -> None:
             "uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph"
         )
     triples = survey_triples(
-        read_survey_table("coverage"),
-        read_survey_table("metabolites"),
-        read_survey_table("metabolite_smiles"),
+        coverage=read_survey_table("coverage.tsv"),
+        metabolites=read_survey_table("metabolites.tsv.gz"),
+        smiles=read_survey_table("metabolite_smiles.tsv"),
+        features=read_survey_table("features.tsv"),
+        descriptions=read_survey_table("pathway_descriptions.tsv"),
+        wikidata=read_survey_table("wikidata_chemicals.tsv"),
     )
     builder = (
         rete_graph.Builder()
         .add("\n".join(triples) + "\n", "nt")
         .add_file(str(VOCABULARY_PATH))
         .card(
-            title="Pathway metabolites annotated in ENPKG, for species shared with PlantMetWiki",
+            title="Pathway metabolites annotated in ENPKG, for taxa shared with PlantMetWiki",
             description=(
-                "For every taxon that ENPKG and PlantMetWiki hold as the same species, "
-                "the PlantMetWiki pathways of that species, their metabolites, and the "
-                "ones annotated on LC-MS features in ENPKG extracts. Pathways and "
-                "metabolites come from PlantCyc 17.0.0 (Plant Metabolic Network), "
-                "served as RDF by PlantMetWiki, and are selected by taxon without "
-                f"other change. Terms of each source are listed at {REPOSITORY}."
+                "For every taxon ENPKG shares with PlantMetWiki as the same species or "
+                "the same genus, the PlantMetWiki pathways, their metabolites, and the "
+                "LC-MS features of ENPKG extracts annotated as one of them. A match of "
+                "level genus transfers pathways from another species and is a "
+                "hypothesis. Pathways and metabolites come from PlantCyc 17.0.0 (Plant "
+                "Metabolic Network), served as RDF by PlantMetWiki, and are selected by "
+                f"taxon without other change. Terms of each source are listed at {REPOSITORY}."
             ),
             source=REPOSITORY,
         )
@@ -225,13 +290,25 @@ def build_graph(arguments: argparse.Namespace) -> None:
     print(f"{len(triples)} triples written to {GRAPH_PATH}")
 
 
-def read_survey_table(name: str) -> list[dict[str, str]]:
+def read_survey_table(file_name: str) -> list[dict[str, str]]:
     """Read a table written by the `survey` command, or exit when it is missing."""
-    path = SURVEY_DIRECTORY / f"{name}.tsv"
+    path = SURVEY_DIRECTORY / file_name
     if not path.exists():
         sys.exit(f"{path} is missing. Run the `survey` command first.")
-    with path.open(newline="", encoding="utf-8") as handle:
+    return read_table(path)
+
+
+def read_table(path: Path) -> list[dict[str, str]]:
+    """Read a tab-separated table with a header line, gzip-compressed when it ends in `.gz`."""
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def batched(items, size: int) -> list[list]:
+    """Split items into consecutive lists of at most `size`."""
+    items = list(items)
+    return [items[start : start + size] for start in range(0, len(items), size)]
 
 
 def read_mapping() -> list[TaxonMatch]:
@@ -249,7 +326,7 @@ class RunRecord:
     """Runs query templates and keeps what is needed to reproduce the run.
 
     With a `directory`, every rendered query and its rows are saved there as
-    `<name>.rq` and `<name>.tsv`.
+    `<name>.rq` and `<name>.tsv`, or `<name>.tsv.gz` when compressed.
     """
 
     def __init__(self, command: str, directory: Path | None = None) -> None:
@@ -261,6 +338,39 @@ class RunRecord:
         """Render the template `name`, run it on `endpoint` and return its rows."""
         template = (QUERY_DIRECTORY / f"{name}.rq").read_text(encoding="utf-8")
         query = render_query(template, **blocks)
+        columns, rows = self._send(name, endpoint, query)
+        self._save(name, query, columns, rows, compress=False)
+        return rows
+
+    def run_batches(
+        self,
+        name: str,
+        endpoint: str,
+        block: str,
+        batches: list[str],
+        compress: bool = False,
+    ) -> list[dict[str, str]]:
+        """Run the template `name` once per batch of values and return all rows.
+
+        `batches` are the successive contents of the `block` placeholder. The
+        saved query holds every batch in that one block, which asks the same
+        question in a single request.
+        """
+        template = (QUERY_DIRECTORY / f"{name}.rq").read_text(encoding="utf-8")
+        columns: list[str] = []
+        rows: list[dict[str, str]] = []
+        for batch in batches:
+            columns, batch_rows = self._send(
+                name, endpoint, render_query(template, **{block: batch})
+            )
+            rows += batch_rows
+        whole = render_query(template, **{block: "\n    ".join(batches)})
+        self._save(name, whole, columns, rows, compress)
+        return rows
+
+    def _send(
+        self, name: str, endpoint: str, query: str
+    ) -> tuple[list[str], list[dict[str, str]]]:
         columns, rows = run_select(endpoint, query)
         self.queries.append(
             {
@@ -270,13 +380,24 @@ class RunRecord:
                 "rows": len(rows),
             }
         )
-        if self.directory is not None:
-            self.directory.mkdir(parents=True, exist_ok=True)
-            (self.directory / f"{name}.rq").write_text(query, encoding="utf-8")
-            write_table(
-                self.directory / f"{name}.tsv", columns, (row.values() for row in rows)
-            )
-        return rows
+        return columns, rows
+
+    def _save(
+        self,
+        name: str,
+        query: str,
+        columns: list[str],
+        rows: list[dict[str, str]],
+        compress: bool,
+    ) -> None:
+        if self.directory is None:
+            return
+        self.directory.mkdir(parents=True, exist_ok=True)
+        (self.directory / f"{name}.rq").write_text(query, encoding="utf-8")
+        suffix = ".tsv.gz" if compress else ".tsv"
+        write_table(
+            self.directory / f"{name}{suffix}", columns, (row.values() for row in rows)
+        )
 
     def write(self, directory: Path) -> None:
         """Save the record as `provenance.json` in `directory`."""
@@ -294,12 +415,22 @@ class RunRecord:
 
 
 def write_table(path: Path, header, rows) -> None:
-    """Write rows as a tab-separated file with a header line."""
+    """Write rows as a tab-separated file with a header line, gzip-compressed when it ends in `.gz`.
+
+    The compressed bytes carry no time stamp, so equal rows give an equal file.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
-        writer.writerow(header)
-        writer.writerows(rows)
+    text = io.StringIO(newline="")
+    writer = csv.writer(text, delimiter="\t", lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(rows)
+    data = text.getvalue().encode("utf-8")
+    if path.suffix == ".gz":
+        compressed = io.BytesIO()
+        with gzip.GzipFile(filename="", mode="wb", fileobj=compressed, mtime=0) as archive:
+            archive.write(data)
+        data = compressed.getvalue()
+    path.write_bytes(data)
 
 
 def main() -> None:
@@ -322,9 +453,9 @@ def main() -> None:
     query_command.set_defaults(handler=query_taxon)
     survey_command = commands.add_parser(
         "survey",
-        help="list the pathway metabolites annotated in ENPKG for every species-level match",
+        help="list the pathway metabolites annotated in ENPKG for every species- and genus-level match",
     )
-    survey_command.set_defaults(handler=survey_species)
+    survey_command.set_defaults(handler=survey_matches)
     graph_command = commands.add_parser(
         "graph", help="write the survey as docs/survey.rete, the file the dashboard queries"
     )

@@ -1,28 +1,41 @@
 """Offline tests of the RDF graph built from the survey tables."""
 
-import csv
 import importlib.util
 import unittest
 from pathlib import Path
 
-from enpkg_plantmetwiki_bridge.graph import BASE, VOCABULARY, survey_triples
-from enpkg_plantmetwiki_bridge.summary import taxon_coverage
-from enpkg_plantmetwiki_bridge.reconcile import TaxonMatch
+from enpkg_plantmetwiki_bridge.__main__ import read_table
+from enpkg_plantmetwiki_bridge.graph import (
+    BASE,
+    VOCABULARY,
+    plain_description,
+    survey_triples,
+)
 
 RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
 RDFS_LABEL = "<http://www.w3.org/2000/01/rdf-schema#label>"
+DESCRIPTION = "<http://purl.org/dc/terms/description>"
 INTEGER = "^^<http://www.w3.org/2001/XMLSchema#integer>"
+DOUBLE = "^^<http://www.w3.org/2001/XMLSchema#double>"
 PATHWAY = "http://rdf-plantmetwiki.bioinformatics.nl/pathways/PC1_r17"
 SCOPOLAMINE = "STECJAGHUSJQJN-USLFZFAMSA-N"
-SURVEY_DIRECTORY = Path(__file__).parent.parent / "results" / "species_level"
+FEATURE = "https://enpkg.commons-lab.org/kg/lcms_feature_mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4"
+DATURA = "http://purl.obolibrary.org/obo/NCBITaxon_4076"
+SURVEY_DIRECTORY = Path(__file__).parent.parent / "results" / "survey"
 
 
-def coverage_row(taxon: str = "Datura stramonium", wikidata: str = "Q30959") -> dict[str, str]:
+def coverage_row(
+    taxon: str = "Datura stramonium",
+    level: str = "species",
+    plantmetwiki_taxon: str = DATURA,
+    plantmetwiki_name: str = "Datura stramonium",
+) -> dict[str, str]:
     return {
         "enpkg_taxon": taxon,
-        "wikidata": "http://www.wikidata.org/entity/" + wikidata,
-        "plantmetwiki_taxon": "http://purl.obolibrary.org/obo/NCBITaxon_4076",
-        "plantmetwiki_name": "Datura stramonium",
+        "wikidata": "http://www.wikidata.org/entity/Q30959",
+        "plantmetwiki_taxon": plantmetwiki_taxon,
+        "plantmetwiki_name": plantmetwiki_name,
+        "match_level": level,
         "enpkg_annotated_features": "3045",
     }
 
@@ -32,10 +45,12 @@ def metabolite_row(
     inchikey: str = SCOPOLAMINE,
     features: int = 6,
     taxon: str = "Datura stramonium",
+    plantmetwiki_taxon: str = DATURA,
     npc_class: str = "",
 ) -> dict[str, str]:
     return {
         "enpkgTaxon": taxon,
+        "plantmetwikiTaxon": plantmetwiki_taxon,
         "pathway": PATHWAY,
         "pathwayTitle": "tropane alkaloids biosynthesis",
         "metaboliteLabel": label,
@@ -45,8 +60,28 @@ def metabolite_row(
     }
 
 
-def smiles_row(smiles: str, inchikey: str = SCOPOLAMINE) -> dict[str, str]:
-    return {"inchikey": inchikey, "smiles": smiles}
+def feature_row(annotation: str = "SiriusStructureAnnotation", organ: str = "leaves") -> dict[str, str]:
+    return {
+        "enpkgTaxon": "Datura stramonium",
+        "firstBlock": "STECJAGHUSJQJN",
+        "feature": FEATURE,
+        "usi": "mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4",
+        "ionization": "pos",
+        "precursorMz": "304.1539001464844",
+        "retentionTime": "1.01405",
+        "annotationType": "https://enpkg.commons-lab.org/kg/" + annotation,
+        "sample": "Sample VGF151_E05",
+        "organ": organ,
+        "fileUsi": "mzspec:MSV000087728:VGF151_E05_pos.mzXML",
+    }
+
+
+def triples(**tables) -> list[str]:
+    tables.setdefault("coverage", [coverage_row()])
+    tables.setdefault("metabolites", [metabolite_row()])
+    for name in ("smiles", "features", "descriptions", "wikidata"):
+        tables.setdefault(name, [])
+    return survey_triples(**tables)
 
 
 def vocabulary(term: str) -> str:
@@ -56,31 +91,30 @@ def vocabulary(term: str) -> str:
 class SurveyTriplesTest(unittest.TestCase):
     def test_one_annotated_metabolite_gives_the_whole_chain(self):
         taxon = f"<{BASE}taxon/datura-stramonium>"
+        match = f"<{BASE}match/datura-stramonium/4076>"
         metabolite = f"<https://identifiers.org/inchikey/{SCOPOLAMINE}>"
         structure = f"<{BASE}structure/STECJAGHUSJQJN>"
         observation = f"<{BASE}observation/datura-stramonium/STECJAGHUSJQJN>"
         self.assertEqual(
-            survey_triples(
-                [coverage_row()],
-                [metabolite_row()],
-                [smiles_row("CN1C2CC(CC1C1OC21)OC(=O)C(CO)c1ccccc1")],
-            ),
+            triples(),
             sorted(
                 [
                     f"{taxon} {RDF_TYPE} {vocabulary('Taxon')} .",
                     f'{taxon} {RDFS_LABEL} "Datura stramonium" .',
                     f"{taxon} {vocabulary('wikidata')} <http://www.wikidata.org/entity/Q30959> .",
-                    f"{taxon} {vocabulary('plantmetwikiTaxon')} <http://purl.obolibrary.org/obo/NCBITaxon_4076> .",
-                    f'{taxon} {vocabulary("plantmetwikiName")} "Datura stramonium" .',
                     f'{taxon} {vocabulary("annotatedFeatures")} "3045"{INTEGER} .',
-                    f"{taxon} {vocabulary('pathway')} <{PATHWAY}> .",
+                    f"{match} {RDF_TYPE} {vocabulary('Match')} .",
+                    f"{match} {vocabulary('taxon')} {taxon} .",
+                    f'{match} {vocabulary("level")} "species" .',
+                    f"{match} {vocabulary('plantmetwikiTaxon')} <{DATURA}> .",
+                    f'{match} {vocabulary("plantmetwikiName")} "Datura stramonium" .',
+                    f"{match} {vocabulary('pathway')} <{PATHWAY}> .",
                     f"<{PATHWAY}> {RDF_TYPE} {vocabulary('Pathway')} .",
                     f'<{PATHWAY}> {RDFS_LABEL} "tropane alkaloids biosynthesis" .',
                     f"<{PATHWAY}> {vocabulary('metabolite')} {metabolite} .",
                     f"{metabolite} {RDF_TYPE} {vocabulary('Metabolite')} .",
                     f'{metabolite} {RDFS_LABEL} "scopolamine" .',
                     f'{metabolite} {vocabulary("inchikey")} "{SCOPOLAMINE}" .',
-                    f'{metabolite} {vocabulary("smiles")} "CN1C2CC(CC1C1OC21)OC(=O)C(CO)c1ccccc1" .',
                     f"{metabolite} {vocabulary('structure')} {structure} .",
                     f"{structure} {RDF_TYPE} {vocabulary('Structure')} .",
                     f'{structure} {vocabulary("inchikeyFirstBlock")} "STECJAGHUSJQJN" .',
@@ -92,120 +126,217 @@ class SurveyTriplesTest(unittest.TestCase):
             ),
         )
 
-    def test_backslashes_and_quotes_are_escaped_in_literals(self):
-        triples = survey_triples(
-            [coverage_row()],
-            [metabolite_row(label='the "odd" one')],
-            [smiles_row(r"C(/O)=C\C")],
+    def test_genus_level_match_is_its_own_node_pointing_to_the_other_species(self):
+        congener = "http://purl.obolibrary.org/obo/NCBITaxon_4075"
+        text = "\n".join(
+            triples(
+                coverage=[coverage_row(), coverage_row(level="genus", plantmetwiki_taxon=congener, plantmetwiki_name="Datura metel")],
+                metabolites=[metabolite_row(), metabolite_row(plantmetwiki_taxon=congener)],
+            )
         )
-        self.assertIn(r'"the \"odd\" one"', "\n".join(triples))
-        self.assertIn(r'"C(/O)=C\\C"', "\n".join(triples))
+        match = f"<{BASE}match/datura-stramonium/4075>"
+        self.assertIn(f'{match} {vocabulary("level")} "genus" .', text)
+        self.assertIn(f'{match} {vocabulary("plantmetwikiName")} "Datura metel" .', text)
+        self.assertIn(f"{match} {vocabulary('pathway')} <{PATHWAY}> .", text)
+        self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Taxon')}"), 1)
+        self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Observation')}"), 1)
+
+    def test_feature_carries_what_the_gnps_links_need(self):
+        text = "\n".join(triples(features=[feature_row(), feature_row("IsdbAnnotation")]))
+        feature = f"<{FEATURE}>"
+        observation = f"<{BASE}observation/datura-stramonium/STECJAGHUSJQJN>"
+        for line in (
+            f"{feature} {RDF_TYPE} {vocabulary('Feature')} .",
+            f"{feature} {vocabulary('observation')} {observation} .",
+            f'{feature} {vocabulary("usi")} "mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4" .',
+            f'{feature} {vocabulary("fileUsi")} "mzspec:MSV000087728:VGF151_E05_pos.mzXML" .',
+            f'{feature} {vocabulary("ionization")} "pos" .',
+            f'{feature} {vocabulary("precursorMz")} "304.1539001464844"{DOUBLE} .',
+            f'{feature} {vocabulary("retentionTime")} "1.01405"{DOUBLE} .',
+            f'{feature} {vocabulary("sample")} "VGF151_E05" .',
+            f'{feature} {vocabulary("organ")} "leaves" .',
+            f'{feature} {vocabulary("annotatedBy")} "SIRIUS" .',
+            f'{feature} {vocabulary("annotatedBy")} "ISDB" .',
+        ):
+            self.assertIn(line, text)
+
+    def test_feature_without_organ_has_no_organ_triple(self):
+        text = "\n".join(triples(features=[feature_row(organ="")]))
+        self.assertNotIn(vocabulary("organ"), text)
+
+    def test_metabolite_links_to_wikidata_exactly_or_through_its_neutral_form(self):
+        littorine = "FNRXUEYLFZLOEZ-FXUDXRNXSA-O"
+        text = "\n".join(
+            triples(
+                metabolites=[metabolite_row(), metabolite_row("littorine", littorine, 4)],
+                wikidata=[
+                    {"inchikey": SCOPOLAMINE, "item": "http://www.wikidata.org/entity/Q337188"},
+                    {"inchikey": "FNRXUEYLFZLOEZ-FXUDXRNXSA-N", "item": "http://www.wikidata.org/entity/Q27106226"},
+                ],
+            )
+        )
+        scopolamine = f"<https://identifiers.org/inchikey/{SCOPOLAMINE}>"
+        charged = f"<https://identifiers.org/inchikey/{littorine}>"
+        self.assertIn(f"{scopolamine} {vocabulary('wikidata')} <http://www.wikidata.org/entity/Q337188> .", text)
+        self.assertIn(f'{scopolamine} {vocabulary("wikidataMatch")} "exact" .', text)
+        self.assertIn(f"{charged} {vocabulary('wikidata')} <http://www.wikidata.org/entity/Q27106226> .", text)
+        self.assertIn(f'{charged} {vocabulary("wikidataMatch")} "neutral form" .', text)
+
+    def test_pathway_description_is_stored_as_plain_text(self):
+        text = "\n".join(
+            triples(
+                descriptions=[
+                    {"pathway": PATHWAY, "description": "Found in |FRAME: TAX-4076 <i>Datura</i>| |CITS: [123]|."},
+                    {"pathway": "http://example.org/other", "description": "Not in the survey."},
+                ]
+            )
+        )
+        self.assertIn(f'<{PATHWAY}> {DESCRIPTION} "Found in Datura (PMID 123)." .', text)
+        self.assertNotIn("Not in the survey.", text)
+
+    def test_backslashes_and_quotes_are_escaped_in_literals(self):
+        text = "\n".join(
+            triples(
+                metabolites=[metabolite_row(label='the "odd" one')],
+                smiles=[{"inchikey": SCOPOLAMINE, "smiles": r"C(/O)=C\C"}],
+            )
+        )
+        self.assertIn(r'"the \"odd\" one"', text)
+        self.assertIn(r'"C(/O)=C\\C"', text)
 
     def test_metabolite_without_feature_or_smiles_has_no_observation_and_no_smiles(self):
-        triples = "\n".join(
-            survey_triples([coverage_row()], [metabolite_row(features=0)], [])
-        )
-        self.assertNotIn("Observation", triples)
-        self.assertNotIn(vocabulary("smiles"), triples)
-        self.assertIn(vocabulary("Metabolite"), triples)
+        text = "\n".join(triples(metabolites=[metabolite_row(features=0)]))
+        self.assertNotIn("Observation", text)
+        self.assertNotIn(vocabulary("smiles"), text)
+        self.assertIn(vocabulary("Metabolite"), text)
 
     def test_rows_repeated_per_class_add_no_triple(self):
-        once = survey_triples([coverage_row()], [metabolite_row(npc_class="a")], [])
-        twice = survey_triples(
-            [coverage_row()],
-            [metabolite_row(npc_class="a"), metabolite_row(npc_class="b")],
-            [],
-        )
+        once = triples(metabolites=[metabolite_row(npc_class="a")])
+        twice = triples(metabolites=[metabolite_row(npc_class="a"), metabolite_row(npc_class="b")])
         self.assertEqual(once, twice)
 
     def test_metabolite_with_two_recorded_smiles_keeps_the_first_in_sort_order(self):
-        triples = "\n".join(
-            survey_triples(
-                [coverage_row()],
-                [metabolite_row()],
-                [smiles_row("C1(/NC=C/C(=O)C(/O)=1)"), smiles_row("C1(N=C/C(/O)=C(C=1)/O)")],
+        text = "\n".join(
+            triples(
+                smiles=[
+                    {"inchikey": SCOPOLAMINE, "smiles": "C1(/NC=C/C(=O)C(/O)=1)"},
+                    {"inchikey": SCOPOLAMINE, "smiles": "C1(N=C/C(/O)=C(C=1)/O)"},
+                ]
             )
         )
-        self.assertIn('"C1(/NC=C/C(=O)C(/O)=1)"', triples)
-        self.assertNotIn('"C1(N=C/C(/O)=C(C=1)/O)"', triples)
+        self.assertIn('"C1(/NC=C/C(=O)C(/O)=1)"', text)
+        self.assertNotIn('"C1(N=C/C(/O)=C(C=1)/O)"', text)
 
     def test_stereoisomers_are_two_metabolites_on_one_structure(self):
-        triples = survey_triples(
-            [coverage_row()],
-            [
-                metabolite_row("(3R)-linalool", "CDOSHBSSFJOMGT-JTQLQIEISA-N", 1),
-                metabolite_row("(3S)-linalool", "CDOSHBSSFJOMGT-SNVBAGLBSA-N", 1),
-            ],
-            [],
+        text = "\n".join(
+            triples(
+                metabolites=[
+                    metabolite_row("(3R)-linalool", "CDOSHBSSFJOMGT-JTQLQIEISA-N", 1),
+                    metabolite_row("(3S)-linalool", "CDOSHBSSFJOMGT-SNVBAGLBSA-N", 1),
+                ]
+            )
         )
-        text = "\n".join(triples)
         self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Metabolite')}"), 2)
         self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Structure')}"), 1)
         self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Observation')}"), 1)
 
     def test_malformed_inchikey_is_refused(self):
         with self.assertRaises(ValueError):
-            survey_triples([coverage_row()], [metabolite_row(inchikey="NOT> <A-KEY")], [])
+            triples(metabolites=[metabolite_row(inchikey="NOT> <A-KEY")])
+
+
+class PlainDescriptionTest(unittest.TestCase):
+    def test_plantcyc_markup_becomes_plain_text(self):
+        self.assertEqual(
+            plain_description(
+                "CO<sub>2</sub> and |FRAME: CPD-7994 N-methyl-&Delta;<sup>1</sup>-pyrrolinium| "
+                "in |FRAME: TAX-4097 <i>Nicotiana  tabacum</i>| |CITS: [15734728]| |CITS: [Leete67]|."
+            ),
+            "CO2 and N-methyl-Δ1-pyrrolinium in Nicotiana tabacum (PMID 15734728).",
+        )
+
+    def test_frame_without_a_name_keeps_its_identifier(self):
+        self.assertEqual(plain_description("made from |FRAME: NICOTINE|"), "made from NICOTINE")
 
 
 @unittest.skipUnless(importlib.util.find_spec("rete_graph"), "needs the rete-graph package")
 class RoundTripTest(unittest.TestCase):
-    def test_sparql_over_the_built_file_agrees_with_the_coverage_summary(self):
+    def test_sparql_over_the_built_file_agrees_with_the_coverage_table(self):
         import rete_graph
 
-        with (SURVEY_DIRECTORY / "coverage.tsv").open(newline="", encoding="utf-8") as handle:
-            coverage_rows = list(csv.DictReader(handle, delimiter="\t"))
-        with (SURVEY_DIRECTORY / "metabolites.tsv").open(newline="", encoding="utf-8") as handle:
-            metabolite_rows = list(csv.DictReader(handle, delimiter="\t"))
+        coverage_rows = read_table(SURVEY_DIRECTORY / "coverage.tsv")
         graph = rete_graph.open(
-            rete_graph.build("\n".join(survey_triples(coverage_rows, metabolite_rows, [])) + "\n", "nt")
+            rete_graph.build(
+                "\n".join(
+                    survey_triples(
+                        coverage=coverage_rows,
+                        metabolites=read_table(SURVEY_DIRECTORY / "metabolites.tsv.gz"),
+                        smiles=[],
+                        features=read_table(SURVEY_DIRECTORY / "features.tsv"),
+                        descriptions=[],
+                        wikidata=[],
+                    )
+                )
+                + "\n",
+                "nt",
+            )
         )
-        rows = graph.query(
+        match = f"""
+              ?match a <{VOCABULARY}Match> ; <{VOCABULARY}taxon> ?taxon ;
+                     <{VOCABULARY}plantmetwikiTaxon> ?plantmetwikiTaxon ; <{VOCABULARY}level> ?level .
+              ?taxon <http://www.w3.org/2000/01/rdf-schema#label> ?name ."""
+        structures = f"""
+              ?match <{VOCABULARY}pathway> ?pathway .
+              ?pathway <{VOCABULARY}metabolite> ?metabolite .
+              ?metabolite <{VOCABULARY}structure> ?structure ."""
+        counted = graph.query(
             f"""
-            SELECT ?name (COUNT(DISTINCT ?pathway) AS ?pathways)
+            SELECT ?name ?plantmetwikiTaxon ?level (COUNT(DISTINCT ?pathway) AS ?pathways)
                    (COUNT(DISTINCT ?structure) AS ?structures)
-                   (COUNT(DISTINCT ?annotated) AS ?annotatedStructures)
-            WHERE {{
-              ?taxon a <{VOCABULARY}Taxon> ; <http://www.w3.org/2000/01/rdf-schema#label> ?name .
-              OPTIONAL {{
-                ?taxon <{VOCABULARY}pathway> ?pathway .
-                ?pathway <{VOCABULARY}metabolite> ?metabolite .
-                ?metabolite <{VOCABULARY}structure> ?structure .
-                OPTIONAL {{
-                  ?observation <{VOCABULARY}taxon> ?taxon ; <{VOCABULARY}structure> ?structure .
-                  BIND(?structure AS ?annotated)
-                }}
-              }}
-            }} GROUP BY ?name
+            WHERE {{ {match} OPTIONAL {{ {structures} }} }}
+            GROUP BY ?name ?plantmetwikiTaxon ?level
             """
         )
-        from_graph = {
-            row["name"].value: (
-                int(row["pathways"].value),
-                int(row["structures"].value),
-                int(row["annotatedStructures"].value),
+        annotated = {
+            (row["name"].value, row["plantmetwikiTaxon"].value, row["level"].value): int(row["annotated"].value)
+            for row in graph.query(
+                f"""
+                SELECT ?name ?plantmetwikiTaxon ?level (COUNT(DISTINCT ?structure) AS ?annotated)
+                WHERE {{
+                  {match} {structures}
+                  ?observation a <{VOCABULARY}Observation> ; <{VOCABULARY}taxon> ?taxon ; <{VOCABULARY}structure> ?structure .
+                }} GROUP BY ?name ?plantmetwikiTaxon ?level
+                """
             )
-            for row in rows
         }
-        matches = [
-            TaxonMatch(
-                enpkg_taxon=row["enpkg_taxon"],
-                wikidata=row["wikidata"],
-                enpkg_materials=0,
-                ncbi_taxon="",
-                genus_name="",
-                ncbi_genus="",
-                match_level="species",
-                plantmetwiki_taxon=row["plantmetwiki_taxon"],
-                plantmetwiki_name=row["plantmetwiki_name"],
+        from_graph = {}
+        for row in counted:
+            key = (row["name"].value, row["plantmetwikiTaxon"].value, row["level"].value)
+            from_graph[key] = (int(row["pathways"].value), int(row["structures"].value), annotated.get(key, 0))
+        from_table = {
+            (row["enpkg_taxon"], row["plantmetwiki_taxon"], row["match_level"]): (
+                int(row["pathways"]),
+                int(row["pathway_structures"]),
+                int(row["annotated_structures"]),
             )
             for row in coverage_rows
-        ]
-        from_tables = {
-            row.enpkg_taxon: (row.pathways, row.pathway_structures, row.annotated_structures)
-            for row in taxon_coverage(matches, metabolite_rows, [])
         }
-        self.assertEqual(from_graph, from_tables)
+        self.assertEqual(from_graph, from_table)
+
+        observations = graph.query(
+            f"""
+            SELECT ?observation ?declared (COUNT(DISTINCT ?feature) AS ?listed)
+            WHERE {{
+              ?observation a <{VOCABULARY}Observation> ; <{VOCABULARY}features> ?declared .
+              OPTIONAL {{ ?feature <{VOCABULARY}observation> ?observation }}
+            }} GROUP BY ?observation ?declared
+            """
+        )
+        self.assertGreater(len(observations), 0)
+        self.assertEqual(
+            [row["observation"].value for row in observations if row["declared"].value != row["listed"].value],
+            [],
+        )
 
 
 if __name__ == "__main__":

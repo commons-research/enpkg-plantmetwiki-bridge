@@ -1,0 +1,10 @@
+# Endpoint PlantMetWiki.
+# The PlantCyc comment of each pathway, with its PlantCyc markup left as it is.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?pathway ?description
+WHERE {
+  VALUES ?pathway { {{pathways}} }
+  ?pathway dcterms:description ?description .
+}
+ORDER BY ?pathway
