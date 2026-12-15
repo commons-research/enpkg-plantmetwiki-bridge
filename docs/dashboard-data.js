@@ -211,6 +211,39 @@ export function foundInTaxonUrl(item) {
 }
 
 /**
+ * What a metabolite needs in Wikidata, `undefined` when Wikidata holds it. `charged` when its
+ * InChIKey records an added or removed proton, so that the neutral compound is the one to
+ * mint. `no structure` when PlantMetWiki records no SMILES to hand over. `mint` when the
+ * structure can go to the LOTUS Explorer as it is.
+ */
+export function curationOf({ wikidata, inchikey, smiles }) {
+  if (wikidata) return undefined;
+  if (!inchikey.endsWith("N")) return "charged";
+  return smiles ? "mint" : "no structure";
+}
+
+/**
+ * The metabolites Wikidata does not hold, each with its `state` from `curationOf` and the
+ * `plants` it is annotated in. Rows carry `name`, `inchikey`, `firstBlock`, `annotatedInTaxa`
+ * and optionally `smiles`. Observation rows carry `firstBlock`, `taxon` and `taxonName`.
+ * The metabolites annotated in the most plants come first, then the names in order.
+ */
+export function curationList(rows, observationRows) {
+  const plants = new Map();
+  for (const row of observationRows) {
+    if (!plants.has(row.firstBlock)) plants.set(row.firstBlock, new Map());
+    plants.get(row.firstBlock).set(row.taxon, { iri: row.taxon, name: row.taxonName });
+  }
+  return rows
+    .map((row) => ({
+      ...row,
+      state: curationOf(row),
+      plants: [...(plants.get(row.firstBlock)?.values() ?? [])].sort((left, right) => left.name.localeCompare(right.name)),
+    }))
+    .sort((left, right) => right.plants.length - left.plants.length || left.name.localeCompare(right.name));
+}
+
+/**
  * URL queuing one compound on the curation page of the LOTUS Explorer. Once the curator runs
  * it there, the Explorer looks the compound up in Wikidata by the InChIKey of the SMILES and
  * writes the QuickStatements creating it when it is absent. The curator then submits them.

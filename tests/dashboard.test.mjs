@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   annotatedGallery,
   compoundOf,
+  curationList,
+  curationOf,
   depictionUrl,
   descriptionParts,
   enpkgStructureUrl,
@@ -253,6 +255,43 @@ test("issueUrl opens a new issue of the repository that names the page it was ra
 
 test("foundInTaxonUrl opens the found in taxon statements of a Wikidata item", () => {
   assert.equal(foundInTaxonUrl("http://www.wikidata.org/entity/Q337188"), "https://www.wikidata.org/wiki/Q337188#P703");
+});
+
+test("curationOf tells what a metabolite needs in Wikidata", () => {
+  const amyrin = { inchikey: "XORQOFPOXJLPPB-CQYSPVIFSA-N", smiles: "CC=O" };
+  assert.equal(curationOf({ ...amyrin, wikidata: "http://www.wikidata.org/entity/Q1" }), undefined);
+  assert.equal(curationOf(amyrin), "mint");
+  assert.equal(curationOf({ inchikey: "KWVISVAMQJWJSZ-GPXMTLFMSA-O", smiles: "C[NH3+]" }), "charged");
+  assert.equal(curationOf({ inchikey: "XORQOFPOXJLPPB-CQYSPVIFSA-N" }), "no structure");
+});
+
+test("curationList puts the metabolites annotated in a plant first, with those plants", () => {
+  const missing = (overrides) => ({ name: "ajmaline", inchikey: "CJDRUOGAGYHKKD-GXTMWHCLSA-N", smiles: "CCN", firstBlock: "CJDRUOGAGYHKKD", annotatedInTaxa: 9, ...overrides });
+  const observed = (firstBlock, taxon, taxonName) => ({ firstBlock, taxon, taxonName });
+  const list = curationList(
+    [
+      missing({ name: "zeta compound", inchikey: "ZZZZZZZZZZZZZZ-UHFFFAOYSA-N", firstBlock: "ZZZZZZZZZZZZZZ", annotatedInTaxa: 0 }),
+      missing({}),
+      missing({ name: "solasodine", inchikey: "KWVISVAMQJWJSZ-GPXMTLFMSA-O", firstBlock: "KWVISVAMQJWJSZ", annotatedInTaxa: 12 }),
+      missing({ name: "alpha compound", inchikey: "AAAAAAAAAAAAAA-UHFFFAOYSA-N", firstBlock: "AAAAAAAAAAAAAA", annotatedInTaxa: 0 }),
+    ],
+    [
+      observed("KWVISVAMQJWJSZ", "t/melongena", "Solanum melongena"),
+      observed("KWVISVAMQJWJSZ", "t/melongena", "Solanum melongena"),
+      observed("KWVISVAMQJWJSZ", "t/americanum", "Solanum americanum"),
+      observed("CJDRUOGAGYHKKD", "t/rauvolfia", "Rauvolfia vomitoria"),
+      observed("STECJAGHUSJQJN", "t/datura", "Datura stramonium"),
+    ],
+  );
+  assert.deepEqual(
+    list.map((entry) => [entry.name, entry.state, entry.plants.map((plant) => plant.name)]),
+    [
+      ["solasodine", "charged", ["Solanum americanum", "Solanum melongena"]],
+      ["ajmaline", "mint", ["Rauvolfia vomitoria"]],
+      ["alpha compound", "mint", []],
+      ["zeta compound", "mint", []],
+    ],
+  );
 });
 
 test("lotusCurationUrl queues one compound on the curation page of the LOTUS Explorer and leaves the run to the curator", () => {
