@@ -97,7 +97,7 @@ def taxon_coverage(
     annotated: dict[tuple[str, str], set[str]] = defaultdict(set)
     for row in metabolite_rows:
         key = (row["enpkgTaxon"], row["plantmetwikiTaxon"])
-        pathways[key].add(row["pathwayTitle"])
+        pathways[key].add(row["pathway"])
         structures[key].add(_first_block(row))
         if int(row["featuresSameStructure"]) > 0:
             annotated[key].add(_first_block(row))

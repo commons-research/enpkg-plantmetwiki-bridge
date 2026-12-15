@@ -1,12 +1,12 @@
 enpkg_taxon	wikidata	plantmetwiki_taxon	plantmetwiki_name	pathways	pathway_structures	annotated_structures	enpkg_annotated_features
 Actinidia chinensis	http://www.wikidata.org/entity/Q163522	http://purl.obolibrary.org/obo/NCBITaxon_3625	Actinidia chinensis	5	65	0	67
-Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_4679	Allium cepa	20	170	2	98
+Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_4679	Allium cepa	21	170	2	98
 Allium sativum	http://www.wikidata.org/entity/Q23400	http://purl.obolibrary.org/obo/NCBITaxon_4682	Allium sativum	6	77	1	106
 Allium tuberosum	http://www.wikidata.org/entity/Q42285	http://purl.obolibrary.org/obo/NCBITaxon_4683	Allium tuberosum	2	41	0	63
 Argemone mexicana	http://www.wikidata.org/entity/Q683404	http://purl.obolibrary.org/obo/NCBITaxon_54796	Argemone mexicana	5	71	10	1667
 Artemisia annua	http://www.wikidata.org/entity/Q1308044	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	20	103	1	164
 Atropa belladonna	http://www.wikidata.org/entity/Q156091	http://purl.obolibrary.org/obo/NCBITaxon_33113	Atropa belladonna	2	50	1	394
-Cannabis sativa	http://www.wikidata.org/entity/Q26726	http://purl.obolibrary.org/obo/NCBITaxon_3483	Cannabis sativa	9	80	0	175
+Cannabis sativa	http://www.wikidata.org/entity/Q26726	http://purl.obolibrary.org/obo/NCBITaxon_3483	Cannabis sativa	10	80	0	175
 Capsicum annuum	http://www.wikidata.org/entity/Q1380	http://purl.obolibrary.org/obo/NCBITaxon_4072	Capsicum annuum	34	193	2	93
 Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	2	15	4	159
 Clitoria ternatea	http://www.wikidata.org/entity/Q312265	http://purl.obolibrary.org/obo/NCBITaxon_43366	Clitoria ternatea	3	24	0	746
@@ -30,7 +30,7 @@ Leucaena leucocephala	http://www.wikidata.org/entity/Q35905	http://purl.obolibra
 Linum usitatissimum	http://www.wikidata.org/entity/Q45108	http://purl.obolibrary.org/obo/NCBITaxon_4006	Linum usitatissimum	16	139	1	94
 Lithospermum erythrorhizon	http://www.wikidata.org/entity/Q15592453	http://purl.obolibrary.org/obo/NCBITaxon_34254	Lithospermum erythrorhizon	17	134	0	89
 Melilotus albus	http://www.wikidata.org/entity/Q158596	http://purl.obolibrary.org/obo/NCBITaxon_47082	Melilotus albus	2	19	4	770
-Oryza sativa	http://www.wikidata.org/entity/Q161426	http://purl.obolibrary.org/obo/NCBITaxon_4530	Oryza sativa	63	410	1	74
+Oryza sativa	http://www.wikidata.org/entity/Q161426	http://purl.obolibrary.org/obo/NCBITaxon_4530	Oryza sativa	64	410	1	74
 Panax ginseng	http://www.wikidata.org/entity/Q182881	http://purl.obolibrary.org/obo/NCBITaxon_4054	Panax ginseng	15	141	2	116
 Panicum maximum	http://www.wikidata.org/entity/Q50846435	http://purl.obolibrary.org/obo/NCBITaxon_59788	Megathyrsus maximus	14	73	0	1149
 Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_77912	Pinus densiflora	1	15	0	88
