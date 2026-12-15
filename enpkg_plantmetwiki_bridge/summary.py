@@ -1,0 +1,126 @@
+"""Summaries of the rows returned by `metabolites.rq`. Nothing here touches the network.
+
+A structure is the first block of an InChIKey, so stereoisomers count as one.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, fields
+
+from .reconcile import TaxonMatch
+
+
+@dataclass(frozen=True)
+class AnnotatedMetabolite:
+    """A pathway structure that ENPKG annotated in extracts of one taxon.
+
+    `metabolites` and `pathways` list every PlantMetWiki name and pathway of
+    the structure, separated by ` | `. `features` is the number of LC-MS
+    features annotated as that structure.
+    """
+
+    enpkg_taxon: str
+    inchikey_first_block: str
+    metabolites: str
+    features: int
+    pathways: str
+
+
+@dataclass(frozen=True)
+class TaxonCoverage:
+    """How much of the pathway chemistry of one matched taxon ENPKG annotated.
+
+    `enpkg_annotated_features` is the number of features with any structural
+    annotation in the extracts of the taxon, which bounds what can match.
+    """
+
+    enpkg_taxon: str
+    wikidata: str
+    plantmetwiki_taxon: str
+    plantmetwiki_name: str
+    pathways: int
+    pathway_structures: int
+    annotated_structures: int
+    enpkg_annotated_features: int
+
+
+ANNOTATED_FIELDS = tuple(field.name for field in fields(AnnotatedMetabolite))
+COVERAGE_FIELDS = tuple(field.name for field in fields(TaxonCoverage))
+
+
+def annotated_metabolites(
+    metabolite_rows: Iterable[Mapping[str, str]],
+) -> list[AnnotatedMetabolite]:
+    """List the pathway structures annotated in ENPKG, one row per taxon and structure.
+
+    Rows of `metabolites.rq` repeat a structure for each pathway and each
+    NPClassifier class. They are merged here, sorted by taxon and structure.
+    """
+    features: dict[tuple[str, str], int] = {}
+    names: dict[tuple[str, str], set[str]] = defaultdict(set)
+    pathways: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for row in metabolite_rows:
+        count = int(row["featuresSameStructure"])
+        if count == 0:
+            continue
+        key = (row["enpkgTaxon"], _first_block(row))
+        features[key] = count
+        names[key].add(row["metaboliteLabel"])
+        pathways[key].add(row["pathwayTitle"])
+    return [
+        AnnotatedMetabolite(
+            enpkg_taxon=taxon,
+            inchikey_first_block=first_block,
+            metabolites=" | ".join(sorted(names[taxon, first_block])),
+            features=features[taxon, first_block],
+            pathways=" | ".join(sorted(pathways[taxon, first_block])),
+        )
+        for taxon, first_block in sorted(features)
+    ]
+
+
+def taxon_coverage(
+    matches: Iterable[TaxonMatch],
+    metabolite_rows: Iterable[Mapping[str, str]],
+    feature_rows: Iterable[Mapping[str, str]],
+) -> list[TaxonCoverage]:
+    """Count pathways, pathway structures and annotated structures for every match.
+
+    `feature_rows` come from `enpkg_annotated_features.rq` and carry
+    `wikidata`, `taxon` and `annotatedFeatures`. A match the rows do not
+    mention is kept with zero counts.
+    """
+    pathways: dict[tuple[str, str], set[str]] = defaultdict(set)
+    structures: dict[tuple[str, str], set[str]] = defaultdict(set)
+    annotated: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for row in metabolite_rows:
+        key = (row["enpkgTaxon"], row["plantmetwikiTaxon"])
+        pathways[key].add(row["pathwayTitle"])
+        structures[key].add(_first_block(row))
+        if int(row["featuresSameStructure"]) > 0:
+            annotated[key].add(_first_block(row))
+    annotated_features = {
+        (row["wikidata"], row["taxon"]): int(row["annotatedFeatures"])
+        for row in feature_rows
+    }
+    return [
+        TaxonCoverage(
+            enpkg_taxon=match.enpkg_taxon,
+            wikidata=match.wikidata,
+            plantmetwiki_taxon=match.plantmetwiki_taxon,
+            plantmetwiki_name=match.plantmetwiki_name,
+            pathways=len(pathways[match.enpkg_taxon, match.plantmetwiki_taxon]),
+            pathway_structures=len(structures[match.enpkg_taxon, match.plantmetwiki_taxon]),
+            annotated_structures=len(annotated[match.enpkg_taxon, match.plantmetwiki_taxon]),
+            enpkg_annotated_features=annotated_features.get(
+                (match.wikidata, match.enpkg_taxon), 0
+            ),
+        )
+        for match in matches
+    ]
+
+
+def _first_block(row: Mapping[str, str]) -> str:
+    return row["inchikey"][:14]

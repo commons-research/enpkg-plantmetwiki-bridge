@@ -1,0 +1,18 @@
+# Endpoint ENPKG.
+# Number of LC-MS features carrying a structural annotation (SIRIUS or ISDB), per taxon.
+# It bounds how many pathway metabolites can be found in the extracts of that taxon.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+
+SELECT ?wikidata ?taxon (COUNT(DISTINCT ?feature) AS ?annotatedFeatures)
+WHERE {
+  VALUES ?wikidata { {{taxa}} }
+  ?material enpkg:has_wd_id ?wikidata ;
+            enpkg:submitted_taxon ?taxon .
+  OPTIONAL {
+    ?material enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?feature .
+    ?feature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?annotation .
+    ?annotation enpkg:has_InChIkey2D ?structure .
+  }
+}
+GROUP BY ?wikidata ?taxon
+ORDER BY ?taxon

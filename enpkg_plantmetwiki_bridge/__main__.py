@@ -28,6 +28,12 @@ from .reconcile import (
     render_query,
     taxon_pair_rows,
 )
+from .summary import (
+    ANNOTATED_FIELDS,
+    COVERAGE_FIELDS,
+    annotated_metabolites,
+    taxon_coverage,
+)
 
 ENDPOINTS = {
     "enpkg": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
@@ -110,15 +116,12 @@ def build_mapping(arguments: argparse.Namespace) -> None:
 
 def query_taxon(arguments: argparse.Namespace) -> None:
     """Query both graphs for the ENPKG taxa whose name starts with a prefix."""
-    if not MAPPING_PATH.exists():
-        sys.exit(f"{MAPPING_PATH} is missing. Run the `map` command first.")
     prefix = arguments.taxon.lower()
-    with MAPPING_PATH.open(newline="", encoding="utf-8") as handle:
-        selected = [
-            TaxonMatch(**row | {"enpkg_materials": int(row["enpkg_materials"])})
-            for row in csv.DictReader(handle, delimiter="\t")
-            if row["enpkg_taxon"].lower().startswith(prefix)
-        ]
+    selected = [
+        match
+        for match in read_mapping()
+        if match.enpkg_taxon.lower().startswith(prefix)
+    ]
     if not selected:
         sys.exit(f"ENPKG holds no taxon whose name starts with {arguments.taxon!r}.")
     try:
@@ -141,6 +144,54 @@ def query_taxon(arguments: argparse.Namespace) -> None:
         print(f"{name}: {len(rows)} rows")
     record.write(directory)
     print(f"Results written to {directory}/")
+
+
+def survey_species(arguments: argparse.Namespace) -> None:
+    """List the pathway metabolites ENPKG annotated, for every species-level match."""
+    species = [match for match in read_mapping() if match.match_level == "species"]
+    try:
+        pairs = taxon_pair_rows(species)
+    except ValueError:
+        sys.exit(f"{MAPPING_PATH} holds no species-level match.")
+
+    directory = Path("results") / "species_level"
+    record = RunRecord("survey", directory)
+    metabolite_rows = record.run("metabolites", "enpkg", taxon_pairs=pairs)
+    feature_rows = record.run(
+        "enpkg_annotated_features",
+        "enpkg",
+        taxa=iri_list(sorted({match.wikidata for match in species})),
+    )
+    annotated = annotated_metabolites(metabolite_rows)
+    coverage = taxon_coverage(species, metabolite_rows, feature_rows)
+    write_table(
+        directory / "annotated_metabolites.tsv",
+        ANNOTATED_FIELDS,
+        (astuple(row) for row in annotated),
+    )
+    write_table(
+        directory / "coverage.tsv", COVERAGE_FIELDS, (astuple(row) for row in coverage)
+    )
+    record.write(directory)
+
+    pathway_structures = {row["inchikey"][:14] for row in metabolite_rows}
+    print(
+        f"{len(coverage)} species-level taxa, {len(pathway_structures)} pathway structures. "
+        f"Annotated in ENPKG: {len({row.inchikey_first_block for row in annotated})} structures "
+        f"across {len({row.enpkg_taxon for row in annotated})} taxa."
+    )
+    print(f"Results written to {directory}/")
+
+
+def read_mapping() -> list[TaxonMatch]:
+    """Read the taxon mapping written by the `map` command, or exit when it is missing."""
+    if not MAPPING_PATH.exists():
+        sys.exit(f"{MAPPING_PATH} is missing. Run the `map` command first.")
+    with MAPPING_PATH.open(newline="", encoding="utf-8") as handle:
+        return [
+            TaxonMatch(**row | {"enpkg_materials": int(row["enpkg_materials"])})
+            for row in csv.DictReader(handle, delimiter="\t")
+        ]
 
 
 class RunRecord:
@@ -218,6 +269,11 @@ def main() -> None:
         help="start of an ENPKG taxon name, for example Desmodium",
     )
     query_command.set_defaults(handler=query_taxon)
+    survey_command = commands.add_parser(
+        "survey",
+        help="list the pathway metabolites annotated in ENPKG for every species-level match",
+    )
+    survey_command.set_defaults(handler=survey_species)
     arguments = parser.parse_args()
     try:
         arguments.handler(arguments)

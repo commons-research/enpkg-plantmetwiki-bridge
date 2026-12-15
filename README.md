@@ -23,6 +23,7 @@ Python 3.10 or later, standard library only.
 ```sh
 python -m enpkg_plantmetwiki_bridge map                      # all ENPKG taxa against PlantMetWiki
 python -m enpkg_plantmetwiki_bridge query --taxon Desmodium  # one taxon, by start of its ENPKG name
+python -m enpkg_plantmetwiki_bridge survey                   # every taxon matched at species level
 ```
 
 `map` writes `mappings/taxon_mapping.tsv`, one row per pair of ENPKG taxon and PlantMetWiki taxon. `query` reads it and writes to `results/<taxon>/`.
@@ -35,15 +36,17 @@ python -m enpkg_plantmetwiki_bridge query --taxon Desmodium  # one taxon, by sta
 | `*.rq` | the exact queries that were sent. Paste them into the endpoint named on their first line to rerun them by hand |
 | `provenance.json` | date, endpoints, hash of each query and row counts |
 
+`survey` writes to `results/species_level/`. `annotated_metabolites.tsv` lists the pathway structures annotated in ENPKG extracts of the same species, and `coverage.tsv` gives the counts per taxon.
+
 `BRIDGE_LIVE=1 python -m unittest discover -s tests` reruns the Desmodium reference case against the live endpoints.
 
-## Two worked cases (15 December 2026)
+## Results (15 December 2026)
 
 **Desmodium, genus-level match.** ENPKG holds two extracts of *Desmodium heterophyllum*, PlantMetWiki holds *Desmodium uncinatum*. PlantMetWiki records one enzyme for it, leucoanthocyanidin reductase (gene `LAR`), in two pathways, "2,3-trans-flavanols biosynthesis" and "proanthocyanidins biosynthesis from flavanols". None of the six flavanols and leucoanthocyanidins of these pathways was annotated in the ENPKG extracts. At class level the extracts carry 7 features annotated as flavan-3-ols (the products of the enzyme) and 16 as leucoanthocyanidins (its substrates). No gene cluster is returned.
 
 **Datura stramonium, species-level match.** Five pathways are returned, among them tropane alkaloid biosynthesis. Scopolamine (6 features), atropine (4), littorine (4) and 6-hydroxyhyoscyamine (1) are annotated as such in the ENPKG extracts.
 
-Across all 1,026 ENPKG taxa, 56 have the same species in PlantMetWiki, 144 only another species of their genus, and 826 nothing.
+**All species-level matches.** Across all 1,026 ENPKG taxa, 56 have the same species in PlantMetWiki, 144 only another species of their genus, and 826 nothing. For the species-level matches, 72 of the 1,428 pathway structures are annotated in ENPKG extracts of the same species, across 28 taxa. They are mostly the known specialised metabolites of each plant, such as benzylisoquinoline alkaloids in *Argemone mexicana* and isoflavones in *Pueraria montana*.
 
 ## Limits
 
