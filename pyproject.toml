@@ -1,0 +1,6 @@
+[project]
+name = "enpkg-plantmetwiki-bridge"
+version = "0.1.0"
+description = "Reconcile the ENPKG and PlantMetWiki knowledge graphs and query them together"
+requires-python = ">=3.10"
+dependencies = []

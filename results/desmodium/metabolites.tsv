@@ -1,0 +1,22 @@
+enpkgTaxon	matchLevel	plantmetwikiTaxon	pathwayTitle	metaboliteLabel	inchikey	npcClass	featuresSameStructure	featuresSameClass	structuresSameClass
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	(+)-afzelechin	RSYUFYQTACJFML-DZGCQCFKSA-N	https://enpkg.commons-lab.org/kg/npc_Flavan_3_ols	0	7	4
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	(+)-catechin	PFTAWBLQPZVEMU-DZGCQCFKSA-N	https://enpkg.commons-lab.org/kg/npc_Flavan_3_ols	0	7	4
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	(+)-gallocatechin	XMOCLSLCDHWDHP-SWLSCSKDSA-N	https://enpkg.commons-lab.org/kg/npc_Flavan_3_ols	0	7	4
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	(2R,3S,4S)-leucocyanidin	SBZWTSHAFILOTE-SOUVJXGZSA-N	https://enpkg.commons-lab.org/kg/npc_Flavandiols_Leucoanthocyanidins	0	16	7
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	(2R,3S,4S)-leucodelphinidin	ZEACOKJOQLAYTD-SOUVJXGZSA-N	https://enpkg.commons-lab.org/kg/npc_Flavandiols_Leucoanthocyanidins	0	16	7
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	(2R,3S,4S)-leucopelargonidin	FSVMLWOLZHGCQX-SOUVJXGZSA-N	https://enpkg.commons-lab.org/kg/npc_Flavandiols_Leucoanthocyanidins	0	16	7
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	NADPH	ACFIXJIJDZMPPO-NNYOXOHSSA-J		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	2,3-trans-flavanols biosynthesis	NADP⁺	XJLXINKUBYWONI-NNYOXOHSSA-K		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	2-oxoglutarate	KPGXRSRHYNQIFN-UHFFFAOYSA-L		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	CO₂	CURLTUGMZLYLDI-UHFFFAOYSA-N		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	NADPH	ACFIXJIJDZMPPO-NNYOXOHSSA-J		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	NADP⁺	XJLXINKUBYWONI-NNYOXOHSSA-K		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	UDP	XCCTYIAWTASOJW-XVFCMESISA-K		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	UDP-α-D-glucose	HSCJRCZFDFQWRP-JZMIEXBBSA-L		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	dioxygen	MYMOFIZGZYHOMD-UHFFFAOYSA-N		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	succinate	KDYFGRWQOYBRFD-UHFFFAOYSA-L		0	0	0
+Desmodium heterophyllum	genus	http://purl.obolibrary.org/obo/NCBITaxon_225101	proanthocyanidins biosynthesis from flavanols	β-D-glucopyranose	WQZGKKKJIJFFOK-VFUOTHLCSA-N	https://enpkg.commons-lab.org/kg/npc_Flavones	0	102	63

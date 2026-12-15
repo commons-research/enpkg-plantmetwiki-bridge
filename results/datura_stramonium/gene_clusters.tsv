@@ -1,0 +1,3 @@
+plantmetwikiTaxon	relation	cluster	clusterSource	clusterOrganism	gene	pathwayTitle
+http://purl.obolibrary.org/obo/NCBITaxon_4076	cluster gene in a pathway of this taxon	https://plantismash.bioinformatics.nl/precalc/v2/Arabidopsis_thaliana_GCF_000001735.4/#cluster-15	plantiSMASH	Arabidopsis thaliana	https://identifiers.org/tair.name/AT1G70310	superpathway of polyamine biosynthesis II
+http://purl.obolibrary.org/obo/NCBITaxon_4076	cluster gene in a pathway of this taxon	https://plantismash.bioinformatics.nl/precalc/v2/Arabidopsis_thaliana_GCF_000001735.4/#cluster-3	plantiSMASH	Arabidopsis thaliana	https://identifiers.org/tair.name/AT1G23820	superpathway of polyamine biosynthesis II

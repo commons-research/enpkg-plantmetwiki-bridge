@@ -1,0 +1,22 @@
+# Endpoint PlantMetWiki.
+# Every taxon annotated on a pathway node, with the genus above it in the local NCBITaxon graph.
+# A taxon above genus rank has no genus.
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX ncbitaxon: <http://purl.obolibrary.org/obo/ncbitaxon#>
+
+SELECT DISTINCT ?taxon ?name ?genus
+WHERE {
+  GRAPH <http://rdf-plantmetwiki.bioinformatics.nl/graph/gpml-taxonomy-extra> {
+    ?node wp:organism ?taxon .
+  }
+  GRAPH <http://rdf-plantmetwiki.bioinformatics.nl/graph/ncbitaxon> {
+    ?taxon rdfs:label ?name .
+    OPTIONAL {
+      ?taxon rdfs:subClassOf* ?genus .
+      ?genus ncbitaxon:has_rank obo:NCBITaxon_genus .
+    }
+  }
+}
+ORDER BY ?name

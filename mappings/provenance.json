@@ -1,0 +1,62 @@
+{
+  "command": "map",
+  "generated": "2026-12-15T16:56:33+00:00",
+  "tool_version": "0.1.0",
+  "python": "3.12.8",
+  "queries": [
+    {
+      "query": "enpkg_taxa.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "f43c53cc23abb0b74f5908c796103dc58f43f175cc98afed107ba2ad5157f626",
+      "rows": 1029
+    },
+    {
+      "query": "plantmetwiki_taxa.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "75d4bf82c51374cbb298a739e339ffff65424cbf3887bd07480f57b9e75c7275",
+      "rows": 418
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "c4ff6368e84baf306b9b0c3d39d70c56750566100056f2921290ffca7722723f",
+      "rows": 150
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "a98178488ed6160f0242ccf3e650fd57133b4bcaf3bc062d50535f05fbb57e04",
+      "rows": 150
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "5865b5b978957f7c43948c19b6669d98768980ff6ffdd521fd14fd5c9d8e3de0",
+      "rows": 150
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "15db120958c536528c954ac72e46cba8549f74f11a5fec1f48edd1423b5c0d0c",
+      "rows": 150
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "5e881021a8a1dbcd6351da35b756701c2dac947647d7685bc8916f3cc9a9fc47",
+      "rows": 150
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "0169b30637284c12c9f9fe295c573aa3a9d05d397870bdc3ebf20150d2576580",
+      "rows": 151
+    },
+    {
+      "query": "wikidata_taxon_identifiers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "b4aee53978b4df4a8192f30253b07fc06a74bacf52a6df6a3b9ef814962c8562",
+      "rows": 126
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Endpoint ENPKG.
+# Every taxon submitted with a raw material, with the Wikidata item ENPKG resolved it to.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+
+SELECT ?taxon ?wikidata (COUNT(DISTINCT ?material) AS ?materials)
+WHERE {
+  ?material enpkg:submitted_taxon ?taxon ;
+            enpkg:has_wd_id ?wikidata .
+}
+GROUP BY ?taxon ?wikidata
+ORDER BY ?taxon

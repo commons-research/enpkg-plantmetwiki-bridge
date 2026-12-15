@@ -1,0 +1,35 @@
+# Endpoint PlantMetWiki.
+# Biosynthetic gene clusters (MIBiG and plantiSMASH) related to the matched PlantMetWiki taxa.
+# A cluster is related either because its genes belong to the taxon, or because one of its
+# genes takes part in a pathway where the taxon has a gene or protein.
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX pmw: <http://rdf-plantmetwiki.bioinformatics.nl/vocab/>
+
+SELECT DISTINCT ?plantmetwikiTaxon ?relation ?cluster ?clusterSource ?clusterOrganism ?gene ?pathwayTitle
+WHERE {
+  VALUES ?plantmetwikiTaxon { <http://purl.obolibrary.org/obo/NCBITaxon_4076> }
+  ?cluster a pmw:BiosyntheticGeneCluster ;
+           dcterms:source ?clusterSource ;
+           obo:RO_0000051 ?gene .
+  OPTIONAL { ?gene wp:organismName ?clusterOrganism }
+  {
+    ?gene wp:organism ?plantmetwikiTaxon .
+    BIND("cluster of this taxon" AS ?relation)
+    OPTIONAL {
+      ?gene dcterms:isPartOf ?pathway .
+      ?pathway a wp:Pathway ;
+               dc:title ?pathwayTitle .
+    }
+  } UNION {
+    ?node wp:organism ?plantmetwikiTaxon ;
+          dcterms:isPartOf ?pathway .
+    ?pathway a wp:Pathway ;
+             dc:title ?pathwayTitle .
+    ?gene dcterms:isPartOf ?pathway .
+    BIND("cluster gene in a pathway of this taxon" AS ?relation)
+  }
+}
+ORDER BY ?plantmetwikiTaxon ?relation ?cluster ?gene

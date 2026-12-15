@@ -1,0 +1,58 @@
+# enpkg-plantmetwiki-bridge
+
+Reconciles the taxa of the [ENPKG](https://enpkg.commons-lab.org/graphdb/) knowledge graph (LC-MS features and their annotations, per plant extract) with those of [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) (PlantCyc pathways, enzymes and biosynthetic gene clusters), then runs federated SPARQL queries across both. For a plant in ENPKG it returns the pathways, genes and gene clusters PlantMetWiki knows for the same species or genus, and tells which pathway metabolites were annotated in the extracts.
+
+## How the two graphs are joined
+
+| Link | ENPKG | PlantMetWiki | Bridge |
+|---|---|---|---|
+| Taxon | Wikidata item (`enpkg:has_wd_id`) | NCBITaxon IRI (`wp:organism`) | Wikidata `P685` (NCBI taxonomy ID), climbing `P171` to the genus when the species differ |
+| Structure | `enpkg:InChIkey2D`, the first InChIKey block | `https://identifiers.org/inchikey/<key>` | first 14 characters of the InChIKey |
+| Chemical class | `enpkg:has_npc_class` (NPClassifier) | none | class of the pathway metabolite, looked up in ENPKG |
+
+A match is `species` when both graphs hold the same NCBI taxon and `genus` when PlantMetWiki holds another species of the same genus. Matching on identifiers also catches synonyms, for example ENPKG `Panicum maximum` and PlantMetWiki `Megathyrsus maximus`.
+
+Both endpoints accept the SPARQL `SERVICE` keyword towards each other, so the pathway and metabolite queries are single federated queries sent to ENPKG. The Wikidata step runs from the client, because the Wikidata Query Service rejects requests relayed by GraphDB (no user agent).
+
+## Use
+
+Python 3.10 or later, standard library only.
+
+```sh
+python -m enpkg_plantmetwiki_bridge map                      # all ENPKG taxa against PlantMetWiki
+python -m enpkg_plantmetwiki_bridge query --taxon Desmodium  # one taxon, by start of its ENPKG name
+```
+
+`map` writes `mappings/taxon_mapping.tsv`, one row per pair of ENPKG taxon and PlantMetWiki taxon. `query` reads it and writes to `results/<taxon>/`.
+
+| File | Content |
+|---|---|
+| `pathways.tsv` | pathways, genes and proteins PlantMetWiki records for the matched taxon |
+| `metabolites.tsv` | metabolites of those pathways, with the number of ENPKG features annotated as the same structure and as the same NPClassifier class |
+| `gene_clusters.tsv` | MIBiG and plantiSMASH clusters of the matched taxon, or with a gene in one of its pathways |
+| `*.rq` | the exact queries that were sent. Paste them into the endpoint named on their first line to rerun them by hand |
+| `provenance.json` | date, endpoints, hash of each query and row counts |
+
+`BRIDGE_LIVE=1 python -m unittest discover -s tests` reruns the Desmodium reference case against the live endpoints.
+
+## Two worked cases (15 December 2026)
+
+**Desmodium, genus-level match.** ENPKG holds two extracts of *Desmodium heterophyllum*, PlantMetWiki holds *Desmodium uncinatum*. PlantMetWiki records one enzyme for it, leucoanthocyanidin reductase (gene `LAR`), in two pathways, "2,3-trans-flavanols biosynthesis" and "proanthocyanidins biosynthesis from flavanols". None of the six flavanols and leucoanthocyanidins of these pathways was annotated in the ENPKG extracts. At class level the extracts carry 7 features annotated as flavan-3-ols (the products of the enzyme) and 16 as leucoanthocyanidins (its substrates). No gene cluster is returned.
+
+**Datura stramonium, species-level match.** Five pathways are returned, among them tropane alkaloid biosynthesis. Scopolamine (6 features), atropine (4), littorine (4) and 6-hydroxyhyoscyamine (1) are annotated as such in the ENPKG extracts.
+
+Across all 1,026 ENPKG taxa, 56 have the same species in PlantMetWiki, 144 only another species of their genus, and 826 nothing.
+
+## Limits
+
+- PlantMetWiki holds gene clusters for *Arabidopsis thaliana* only, and ENPKG holds no *Arabidopsis*. A cluster is therefore reachable only through a pathway it shares with the queried taxon.
+- A genus-level match transfers knowledge from another species. Read it as a hypothesis.
+- Structures are compared without stereochemistry, and ENPKG annotations are computational (SIRIUS, ISDB).
+- Class-level counts are unreliable for primary metabolites. ENPKG classes β-D-glucopyranose under flavones, which inflates its count.
+- Pathway metabolites that PlantMetWiki identifies by ChEBI or MetaNetX only (generic compounds such as "a proanthocyanidin") are left out.
+- ENPKG taxa whose genus has no NCBI ID in Wikidata stay unmatched (3 taxa have no genus at all, 3 more a genus without NCBI ID).
+- The taxon resolution is ENPKG's own. It maps `Euonymus indicus` to the Wikidata item of *Euonymus alatus*.
+
+## Data sources and reuse
+
+Queried live, nothing is downloaded in bulk. ENPKG vocabulary is under CC BY-NC-SA 4.0. PlantMetWiki pathway graphs (PlantCyc 17.0.0) declare the PMN open database licence, its MIBiG 4.0 graph CC BY 4.0, its plantiSMASH v2 graph GPL 3.0. Wikidata is CC0. The files under `mappings/` and `results/` derive from these sources and inherit their terms.

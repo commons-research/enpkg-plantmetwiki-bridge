@@ -1,0 +1,121 @@
+enpkgTaxon	matchLevel	plantmetwikiTaxon	pathwayTitle	metaboliteLabel	inchikey	npcClass	featuresSameStructure	featuresSameClass	structuresSameClass
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	CO₂	CURLTUGMZLYLDI-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	L-arginine	ODKSFYDXXFIFQN-BYPYZUCNSA-O	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	L-ornithine	AHLPHDHHMVZTML-BYPYZUCNSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	putrescine	KIDHWZJUCRJVML-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	putrescine biosynthesis III	urea	XSQUKJJJFZCRTK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	(6S)-hydroxyhyoscyamine	WTQYWNWRJNXDEG-RBZJEDDUSA-O	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	1	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	(R)-3-(phenyl)lactate	VOXXWSYKYCBWHO-MRVPVSSYSA-M		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	(R)-3-(phenyl)lactate glucoside	DQDHUJRGSAIBJC-LREAXHOUSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	(S)-atropine	RKUNBYITZUJHSG-FXUDXRNXSA-O	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	4	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	1-methylpyrrolinium	FDWZAOGDOVQOLD-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	2-oxoglutarate	KPGXRSRHYNQIFN-UHFFFAOYSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	3-(4-hydroxyphenyl)pyruvate	KKADPXVIOXHVKN-UHFFFAOYSA-M	https://enpkg.commons-lab.org/kg/npc_unknown	0	602	367
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	3-phenyl-2-oxopropanoate	BTNMPGBKDVTSJY-UHFFFAOYSA-M	https://enpkg.commons-lab.org/kg/npc_Cinnamic_acids_and_derivatives	0	10	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	4-(1-methyl-2-pyrrolidinyl)-3-oxobutanoate	WDFDPXMELFXBFU-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	Ag⁺	FOIXSVOLVBLSDH-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	CO₂	CURLTUGMZLYLDI-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	Cu²⁺	JPVYNHNXODAKFH-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Disaccharides	0	1	1
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Flavones	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Monosaccharides	0	1	1
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Polysaccharides	0	6	1
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	Hg²⁺	BQPIGGFYSBELGY-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	L-arginine	ODKSFYDXXFIFQN-BYPYZUCNSA-O	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	L-ornithine	AHLPHDHHMVZTML-BYPYZUCNSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	L-phenylalanine	COLNVLDHVKWLRT-QMMMGPOBSA-N	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	L-tyrosine	OUYCCCASQSFEME-QMMMGPOBSA-N	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	Mn²⁺	WAEMQWOKJMHJLA-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	N-methylaminobutanal	PJZBKCVVFPTFAW-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	N-methylputrescine	RMIVMBYMDISYFZ-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	NADH	BOPGDPNILDQYTO-NNYOXOHSSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	NADPH	ACFIXJIJDZMPPO-NNYOXOHSSA-J		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	NADP⁺	XJLXINKUBYWONI-NNYOXOHSSA-K		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	NAD⁺	BAWFJGJZGIEFAR-NNYOXOHSSA-M		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	S-adenosyl-L-homocysteine	ZJUKTBDSGOFHSH-WFMPWKQPSA-N	https://enpkg.commons-lab.org/kg/npc_Purine_nucleostides	0	4	4
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	S-adenosyl-L-methionine	MEFKEPWMEQBLKI-FCKMPRQPSA-O	https://enpkg.commons-lab.org/kg/npc_unknown	0	602	367
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	UDP	XCCTYIAWTASOJW-XVFCMESISA-K		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	UDP-α-D-glucose	HSCJRCZFDFQWRP-JZMIEXBBSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	Zn²⁺	PTFCDOFLOPIGGS-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	ammonium	QGZKDVFQNNGYKY-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	cadaverine	VHRGRCVQAFMJIZ-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	coenzyme A	RGJOEKWQDUBAIZ-IBOSZNHHSA-J		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	cyclohexylamine	PAFZNILMFXTMIY-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	diethylpyrocarbonate	FFYPMLJYZAEMQB-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	dioxygen	MYMOFIZGZYHOMD-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	hydrogen peroxide	MHAJPDPJQMAIIY-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	hygrine	ADKXZIOQKHHDNQ-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	littorine	FNRXUEYLFZLOEZ-FXUDXRNXSA-O	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	4	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	malonyl-CoA	LTYOQGRJFJAKNA-DVVLENMVSA-I		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	n-butylamine	HQABUPZFAYXKJW-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	p-chloromercuribenzoate	YFZOUMNUDGGHIW-UHFFFAOYSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	putrescine	KIDHWZJUCRJVML-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	scopolamine	STECJAGHUSJQJN-FWXGHANASA-N	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	6	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	succinate	KDYFGRWQOYBRFD-UHFFFAOYSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	tropine	CYHOMWAPJJPNMW-JIGDXULJSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	tropinone	QQXLDOJGLXJCSE-KNVOCYPGSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis	urea	XSQUKJJJFZCRTK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	CO₂	CURLTUGMZLYLDI-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	L-arginine	ODKSFYDXXFIFQN-BYPYZUCNSA-O	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	L-ornithine	AHLPHDHHMVZTML-BYPYZUCNSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	N-carbamoylputrescine	YANFYYGANIYHGI-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	S-adenosyl 3-(methylsulfanyl)propylamine	ZUNBITIXDCPNSD-LSRJEVITSA-O	https://enpkg.commons-lab.org/kg/npc_unknown	0	602	367
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	S-adenosyl-L-methionine	MEFKEPWMEQBLKI-FCKMPRQPSA-O	https://enpkg.commons-lab.org/kg/npc_unknown	0	602	367
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	S-methyl-5'-thioadenosine	WUUGFSXJNOTRMR-IOSLPCCCSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	agmatine	QYPPJABKJHAVHS-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	ammonium	QGZKDVFQNNGYKY-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	putrescine	KIDHWZJUCRJVML-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	spermidine	ATHGHQPFGPMSJY-UHFFFAOYSA-Q		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	spermine	PFNFFQXMRSDOHW-UHFFFAOYSA-R		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of polyamine biosynthesis II	urea	XSQUKJJJFZCRTK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	CO₂	CURLTUGMZLYLDI-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	L-arginine	ODKSFYDXXFIFQN-BYPYZUCNSA-O	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	L-ornithine	AHLPHDHHMVZTML-BYPYZUCNSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	agmatine	QYPPJABKJHAVHS-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	putrescine	KIDHWZJUCRJVML-UHFFFAOYSA-P		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	superpathway of putrescine biosynthesis	urea	XSQUKJJJFZCRTK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	(6S)-hydroxyhyoscyamine	WTQYWNWRJNXDEG-RBZJEDDUSA-O	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	1	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	(R)-3-(phenyl)lactate	VOXXWSYKYCBWHO-MRVPVSSYSA-M		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	(R)-3-(phenyl)lactate glucoside	DQDHUJRGSAIBJC-LREAXHOUSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	(S)-atropine	RKUNBYITZUJHSG-FXUDXRNXSA-O	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	4	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	1-methylpyrrolinium	FDWZAOGDOVQOLD-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	2-oxoglutarate	KPGXRSRHYNQIFN-UHFFFAOYSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	3-(4-hydroxyphenyl)pyruvate	KKADPXVIOXHVKN-UHFFFAOYSA-M	https://enpkg.commons-lab.org/kg/npc_unknown	0	602	367
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	3-phenyl-2-oxopropanoate	BTNMPGBKDVTSJY-UHFFFAOYSA-M	https://enpkg.commons-lab.org/kg/npc_Cinnamic_acids_and_derivatives	0	10	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	4-(1-methyl-2-pyrrolidinyl)-3-oxobutanoate	WDFDPXMELFXBFU-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	CO₂	CURLTUGMZLYLDI-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	Cu²⁺	JPVYNHNXODAKFH-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Disaccharides	0	1	1
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Flavones	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Monosaccharides	0	1	1
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	D-glucopyranose	WQZGKKKJIJFFOK-GASJEMHNSA-N	https://enpkg.commons-lab.org/kg/npc_Polysaccharides	0	6	1
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	Hg²⁺	BQPIGGFYSBELGY-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	H⁺	GPRLSGONYQIRFK-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	H₂O	XLYOFNOQVPJJNP-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	L-phenylalanine	COLNVLDHVKWLRT-QMMMGPOBSA-N	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	L-tyrosine	OUYCCCASQSFEME-QMMMGPOBSA-N	https://enpkg.commons-lab.org/kg/npc_Aminoacids	0	9	7
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	NADH	BOPGDPNILDQYTO-NNYOXOHSSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	NADPH	ACFIXJIJDZMPPO-NNYOXOHSSA-J		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	NADP⁺	XJLXINKUBYWONI-NNYOXOHSSA-K		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	NAD⁺	BAWFJGJZGIEFAR-NNYOXOHSSA-M		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	UDP	XCCTYIAWTASOJW-XVFCMESISA-K		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	UDP-α-D-glucose	HSCJRCZFDFQWRP-JZMIEXBBSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	coenzyme A	RGJOEKWQDUBAIZ-IBOSZNHHSA-J		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	diethylpyrocarbonate	FFYPMLJYZAEMQB-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	dioxygen	MYMOFIZGZYHOMD-UHFFFAOYSA-N		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	hygrine	ADKXZIOQKHHDNQ-UHFFFAOYSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	littorine	FNRXUEYLFZLOEZ-FXUDXRNXSA-O	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	4	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	malonyl-CoA	LTYOQGRJFJAKNA-DVVLENMVSA-I		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	p-chloromercuribenzoate	YFZOUMNUDGGHIW-UHFFFAOYSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	scopolamine	STECJAGHUSJQJN-FWXGHANASA-N	https://enpkg.commons-lab.org/kg/npc_Tropane_alkaloids	6	75	39
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	succinate	KDYFGRWQOYBRFD-UHFFFAOYSA-L		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	tropine	CYHOMWAPJJPNMW-JIGDXULJSA-O		0	0	0
+Datura stramonium	species	http://purl.obolibrary.org/obo/NCBITaxon_4076	tropane alkaloids biosynthesis	tropinone	QQXLDOJGLXJCSE-KNVOCYPGSA-O		0	0	0

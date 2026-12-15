@@ -1,0 +1,38 @@
+# Endpoint ENPKG, federated with PlantMetWiki.
+# Pathways, genes and proteins PlantMetWiki records for the taxa matched to ENPKG taxa.
+# The ENPKG part keeps only taxa that have raw materials and counts them.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?enpkgTaxon ?wikidata ?matchLevel ?plantmetwikiTaxon ?plantmetwikiTaxonName
+       ?pathway ?pathwayTitle ?geneOrProtein ?geneOrProteinLabel ?geneOrProteinType
+       (COUNT(DISTINCT ?material) AS ?enpkgMaterials)
+WHERE {
+  VALUES (?wikidata ?plantmetwikiTaxon ?matchLevel) {
+    (<http://www.wikidata.org/entity/Q30959> <http://purl.obolibrary.org/obo/NCBITaxon_4076> "species")
+  }
+  ?material enpkg:has_wd_id ?wikidata ;
+            enpkg:submitted_taxon ?enpkgTaxon .
+  SERVICE <https://plantmetwiki.bioinformatics.nl/sparql> {
+    SELECT DISTINCT ?plantmetwikiTaxon ?plantmetwikiTaxonName ?pathway ?pathwayTitle
+                    ?geneOrProtein ?geneOrProteinLabel ?geneOrProteinType
+    WHERE {
+      ?geneOrProtein wp:organism ?plantmetwikiTaxon ;
+                     a ?geneOrProteinType ;
+                     rdfs:label ?geneOrProteinLabel ;
+                     dcterms:isPartOf ?pathway .
+      FILTER(?geneOrProteinType IN (wp:GeneProduct, wp:Protein))
+      ?pathway a wp:Pathway ;
+               dc:title ?pathwayTitle .
+      GRAPH <http://rdf-plantmetwiki.bioinformatics.nl/graph/ncbitaxon> {
+        ?plantmetwikiTaxon rdfs:label ?plantmetwikiTaxonName .
+      }
+    }
+  }
+}
+GROUP BY ?enpkgTaxon ?wikidata ?matchLevel ?plantmetwikiTaxon ?plantmetwikiTaxonName
+         ?pathway ?pathwayTitle ?geneOrProtein ?geneOrProteinLabel ?geneOrProteinType
+ORDER BY ?enpkgTaxon ?plantmetwikiTaxonName ?pathwayTitle ?geneOrProteinLabel

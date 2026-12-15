@@ -1,0 +1,26 @@
+{
+  "command": "query --taxon Desmodium",
+  "generated": "2026-12-15T16:57:01+00:00",
+  "tool_version": "0.1.0",
+  "python": "3.12.8",
+  "queries": [
+    {
+      "query": "pathways.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "24937abdb8131436cf4db6fb54ae057338d03d4dd1825dcf9dd24e9ed97057f8",
+      "rows": 4
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "47a314a39a3aa6afd826ac1f5e6b37473b07a606af8a1167d169e14129dfd062",
+      "rows": 21
+    },
+    {
+      "query": "gene_clusters.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "c0e91af7f627f81b9198bef20225f0383eac5c5f4b40225607fa90a5f4166603",
+      "rows": 0
+    }
+  ]
+}

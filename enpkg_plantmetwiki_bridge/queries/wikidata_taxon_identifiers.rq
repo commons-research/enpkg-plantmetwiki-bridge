@@ -1,0 +1,21 @@
+# Endpoint Wikidata.
+# NCBI taxonomy number of each taxon (P685) and of the genus above it.
+# The genus is the ancestor along "parent taxon" (P171) whose rank (P105) is genus (Q34740).
+# The optimizer hint keeps the written join order. Without it the Wikidata Query Service
+# starts from every genus and runs into its 60 s limit.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX hint: <http://www.bigdata.com/queryHints#>
+
+SELECT ?taxon ?ncbi ?genus ?genusName ?genusNcbi
+WHERE {
+  hint:Query hint:optimizer "None" .
+  VALUES ?taxon { {{taxa}} }
+  OPTIONAL { ?taxon wdt:P685 ?ncbi }
+  OPTIONAL {
+    ?taxon wdt:P171* ?genus .
+    ?genus wdt:P105 wd:Q34740 ;
+           wdt:P225 ?genusName .
+    OPTIONAL { ?genus wdt:P685 ?genusNcbi }
+  }
+}
