@@ -17,17 +17,20 @@
       <nav aria-label="Species">
         <input id="taxon-filter" type="search" placeholder="Filter species" aria-label="Filter species">
         <label class="toggle"><input id="only-with-hits" type="checkbox"> With annotated structures only</label>
-        <p class="legend">annotated / pathway structures</p>
+        <label class="toggle"><input id="show-hypotheses" type="checkbox" checked> Show genus-level hypotheses</label>
+        <p class="legend">annotated / pathway structures. <span class="tag hypothesis">Hypothesis</span> marks what is known for another species of the genus only.</p>
         <ul id="taxa"></ul>
       </nav>
       <main id="view"></main>
     </div>
+    <dialog id="features" aria-label="LC-MS features"></dialog>
     <footer>
       <p>
         Pathways and metabolites from PlantCyc 17.0.0 (Plant Metabolic Network), served as RDF by
         <a href="https://plantmetwiki.bioinformatics.nl/">PlantMetWiki</a>. Annotations from
         <a href="https://enpkg.commons-lab.org/graphdb/">ENPKG</a>, computed by SIRIUS and ISDB, compared without stereochemistry.
-        Structures drawn by the <a href="https://api.naturalproducts.net/latest/docs">naturalproducts.net cheminformatics API</a>.
+        Structures drawn by the <a href="https://api.naturalproducts.net/latest/docs">naturalproducts.net cheminformatics API</a>,
+        spectra by the <a href="https://metabolomics-usi.gnps2.org/">GNPS2 spectrum resolver</a>, molecules linked to <a href="https://www.wikidata.org/">Wikidata</a> by InChIKey.
       </p>
       <p>
         The data is one <a href="https://github.com/caviri/rete">rete</a> file, <a href="survey.rete">survey.rete</a>, queried in this page with SPARQL.
