@@ -108,12 +108,41 @@ export function taxaOf(countRows, observationRows) {
 }
 
 /**
+ * The lines of evidence for a structure in a taxon, in a fixed order, and how many are met.
+ * A pathway of the same species (`level` `species`), a report of the structure in the taxon
+ * in Wikidata (`reported`), and features annotated in ENPKG extracts of the taxon (`features`).
+ */
+export function evidenceOf({ level, reported, features }) {
+  const lines = [
+    level === "species"
+      ? { met: true, text: "Pathway recorded for this species in PlantMetWiki" }
+      : { met: false, text: "Pathway recorded for another species of the genus only" },
+    reported
+      ? { met: true, text: "Reported in this taxon in the literature, according to Wikidata" }
+      : { met: false, text: "No report in this taxon in Wikidata" },
+    features > 0
+      ? { met: true, text: "Annotated in an ENPKG extract of this taxon" }
+      : { met: false, text: "Not annotated in the ENPKG extracts of this taxon" },
+  ];
+  return { stars: lines.filter((line) => line.met).length, lines };
+}
+
+/** URL of the found in taxon statements (P703) of a Wikidata item, each with its references. */
+export function foundInTaxonUrl(item) {
+  return `https://www.wikidata.org/wiki/${item.split("/").pop()}#P703`;
+}
+
+/**
  * Group the rows of one taxon by match, then pathway, then structure.
  * Rows carry `match`, `level`, `plantmetwikiName`, `plantmetwikiTaxon`, `pathway`, `pathwayTitle`,
- * `name`, `firstBlock`, and optionally `smiles`, `wikidata`, `wikidataMatch` and `features`.
+ * `name`, `firstBlock`, and optionally `smiles`, `wikidata`, `wikidataMatch`, `features`,
+ * `report` and `annotatedInTaxa`. A structure is of level `species` as soon as one same-species
+ * pathway of the taxon holds it, in whichever match it is listed.
  * The same-species match comes first, pathways are sorted by title, annotated structures lead.
  */
 export function matchesOf(rows) {
+  const ownBlocks = new Set(rows.filter((row) => row.level === "species").map((row) => row.firstBlock));
+  const withLevel = (structure) => ({ ...structure, level: ownBlocks.has(structure.firstBlock) ? "species" : "genus" });
   const matches = new Map();
   for (const row of rows) {
     if (!matches.has(row.match)) {
@@ -135,7 +164,7 @@ export function matchesOf(rows) {
     .map((match) => ({
       ...match,
       pathways: [...match.pathways.values()]
-        .map((pathway) => ({ ...pathway, structures: sortedStructures(pathway.structures) }))
+        .map((pathway) => ({ ...pathway, structures: sortedStructures(pathway.structures).map(withLevel) }))
         .sort((left, right) => left.title.localeCompare(right.title)),
     }))
     .sort((left, right) => speciesFirst(left, right) || left.plantmetwikiName.localeCompare(right.plantmetwikiName));
@@ -144,9 +173,10 @@ export function matchesOf(rows) {
 /**
  * Group observation rows by structure, each with the taxa it was annotated in.
  * Rows carry `firstBlock`, `name`, `smiles`, `taxon`, `taxonName`, `features`, `level`,
- * and optionally `wikidata` and `wikidataMatch`. For a taxon the level is `species` as soon as
- * one same-species pathway holds the structure. Structures found in the same species come
- * first, by their feature count there, and within a structure the same-species taxa lead.
+ * and optionally `wikidata`, `wikidataMatch`, `report` and `annotatedInTaxa`. For a taxon the
+ * level is `species` as soon as one same-species pathway holds the structure, and `reported`
+ * tells that Wikidata states the structure as found in it. Structures found in the same species
+ * come first, by their feature count there, and within a structure the same-species taxa lead.
  */
 export function annotatedGallery(rows) {
   const structures = new Map();
@@ -156,7 +186,13 @@ export function annotatedGallery(rows) {
     if (!taxa.has(row.firstBlock)) taxa.set(row.firstBlock, new Map());
     const known = taxa.get(row.firstBlock).get(row.taxon);
     const level = known?.level === "species" ? "species" : row.level;
-    taxa.get(row.firstBlock).set(row.taxon, { iri: row.taxon, name: row.taxonName, features: row.features, level });
+    taxa.get(row.firstBlock).set(row.taxon, {
+      iri: row.taxon,
+      name: row.taxonName,
+      features: row.features,
+      level,
+      reported: Boolean(known?.reported || row.report),
+    });
   }
   return [...structures.values()]
     .map((structure) => {
@@ -179,6 +215,26 @@ export function annotatedGallery(rows) {
         right.sameSpeciesFeatures - left.sameSpeciesFeatures ||
         byFeaturesThenName(left, right),
     );
+}
+
+/**
+ * What the gallery shows of the structures of `annotatedGallery`. Without `hypotheses` the
+ * genus-level taxa are dropped, and a structure left with no taxon goes. A structure annotated
+ * in more than `mostTaxa` ENPKG taxa goes too. Each structure gets `best`, its taxon with the
+ * most lines of evidence and that evidence. The best supported structures come first.
+ */
+export function galleryView(gallery, { hypotheses, mostTaxa }) {
+  return gallery
+    .filter((structure) => structure.annotatedInTaxa <= mostTaxa)
+    .map((structure) => ({ ...structure, taxa: structure.taxa.filter((taxon) => hypotheses || taxon.level === "species") }))
+    .filter((structure) => structure.taxa.length > 0)
+    .map((structure) => ({
+      ...structure,
+      best: structure.taxa
+        .map((taxon) => ({ taxon, evidence: evidenceOf(taxon) }))
+        .reduce((best, candidate) => (candidate.evidence.stars > best.evidence.stars ? candidate : best)),
+    }))
+    .sort((left, right) => right.best.evidence.stars - left.best.evidence.stars);
 }
 
 /**
@@ -229,8 +285,8 @@ export function featuresOf(featureRows, annotationRows, comparisonRows) {
 
 /**
  * Gather what the graph holds on one structure from rows carrying `name`, `inchikey`,
- * `pathway`, `pathwayTitle`, `plantmetwikiName`, `plantmetwikiTaxon`, and optionally `smiles`,
- * `wikidata` and `wikidataMatch`. Returns `undefined` when there is no row.
+ * `pathway`, `pathwayTitle`, `plantmetwikiName`, `plantmetwikiTaxon`, `annotatedInTaxa`, and
+ * optionally `smiles`, `wikidata` and `wikidataMatch`. Returns `undefined` when there is no row.
  */
 export function compoundOf(rows) {
   if (rows.length === 0) return undefined;
@@ -246,6 +302,7 @@ export function compoundOf(rows) {
   const byName = (left, right) => left.name.localeCompare(right.name);
   return {
     smiles,
+    annotatedInTaxa: rows[0].annotatedInTaxa,
     metabolites: [...metabolites.values()].sort(byName),
     pathways: [...pathways.values()]
       .map((pathway) => ({ ...pathway, recordedFor: [...pathway.recordedFor.values()].sort(byName) }))
@@ -272,9 +329,17 @@ function speciesFirst(left, right) {
 
 function mergeStructure(structures, row) {
   if (!structures.has(row.firstBlock)) {
-    structures.set(row.firstBlock, { firstBlock: row.firstBlock, smiles: undefined, features: 0, metabolites: new Map() });
+    structures.set(row.firstBlock, {
+      firstBlock: row.firstBlock,
+      smiles: undefined,
+      features: 0,
+      reported: false,
+      annotatedInTaxa: row.annotatedInTaxa ?? 0,
+      metabolites: new Map(),
+    });
   }
   const structure = structures.get(row.firstBlock);
+  structure.reported ||= Boolean(row.report);
   structure.metabolites.set(row.name, { name: row.name, wikidata: row.wikidata, wikidataMatch: row.wikidataMatch });
   structure.smiles ??= row.smiles || undefined;
   structure.features = Math.max(structure.features, row.features ?? 0);
