@@ -50,6 +50,11 @@
     "query": "SELECT DISTINCT ?structure ?name ?inchikey\nWHERE {\n  ?observation a v:Observation ; v:structure ?structure .\n  ?metabolite v:structure ?structure ; rdfs:label ?name ; v:inchikey ?inchikey .\n  FILTER NOT EXISTS { ?metabolite v:wikidata ?item }\n}\nORDER BY ?name"
   },
   {
+    "title": "Missing metabolites whose skeleton Wikidata holds",
+    "description": "Pathway metabolites absent from Wikidata under their InChIKey, beside the Wikidata items of the same first InChIKey block. Such an item is often the compound itself, drawn with another stereochemistry.",
+    "query": "SELECT ?name ?inchikey ?item ?itemName ?itemInchikey\nWHERE {\n  ?metabolite a v:Metabolite ; rdfs:label ?name ; v:inchikey ?inchikey ; v:structure ?structure .\n  FILTER NOT EXISTS { ?metabolite v:wikidata ?held }\n  ?structure v:stereoisomer ?item .\n  ?item v:inchikey ?itemInchikey .\n  OPTIONAL { ?item rdfs:label ?itemName }\n}\nORDER BY ?name ?item"
+  },
+  {
     "title": "Pathways whose description mentions a word",
     "description": "Pathways described with the word alkaloid, and the species PlantMetWiki records them for.",
     "query": "SELECT DISTINCT ?pathway ?title ?recordedFor\nWHERE {\n  ?pathway a v:Pathway ; rdfs:label ?title ; dcterms:description ?description .\n  ?match v:pathway ?pathway ; v:plantmetwikiName ?recordedFor .\n  FILTER(CONTAINS(LCASE(?description), \"alkaloid\"))\n}\nORDER BY ?title ?recordedFor\nLIMIT 200"

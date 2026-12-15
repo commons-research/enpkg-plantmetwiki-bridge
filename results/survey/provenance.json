@@ -1,6 +1,6 @@
 {
   "command": "survey",
-  "generated": "2026-12-15T20:32:52+00:00",
+  "generated": "2026-12-15T22:25:05+00:00",
   "tool_version": "0.1.0",
   "python": "3.12.8",
   "queries": [
@@ -167,6 +167,24 @@
       "rows": 142
     },
     {
+      "query": "wikidata_stereoisomers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "bf8078c424864be35416ea36730cb30e7e21a816b489cc09957b42229ea3df09",
+      "rows": 300
+    },
+    {
+      "query": "wikidata_stereoisomers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "44e30e703e7f70089baa2537e20c3d91eb7e2b6d68fe966e3acf459596696fea",
+      "rows": 301
+    },
+    {
+      "query": "wikidata_stereoisomers.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "bff915e373b64532d6e4c5af4500ef29df519c5f4807b11811ef0afac5f6745d",
+      "rows": 129
+    },
+    {
       "query": "enpkg_structure_taxa.rq",
       "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
       "rendered_sha256": "1dfee2c11565fadd52f6498b33012232fc594b77c6b8e3de7d1c5a949a4725a4",
@@ -312,6 +330,12 @@
     }
   ],
   "services": [
+    {
+      "service": "https://www.wikidata.org/w/api.php",
+      "first_blocks": 411,
+      "requests": 28,
+      "items": 729
+    },
     {
       "service": "https://massbank.eu/MassBank-api/records",
       "searches": 277,

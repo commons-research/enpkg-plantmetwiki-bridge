@@ -1,0 +1,17 @@
+# Endpoint Wikidata.
+# The InChIKey (P235) and English label of each item the Wikidata search returned for the
+# first InChIKey block of a metabolite Wikidata does not hold under its own key.
+# An item is kept only when its InChIKey starts with one of those blocks.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?item ?inchikey ?label
+WHERE {
+  VALUES ?item { {{items}} }
+  ?item wdt:P235 ?inchikey .
+  OPTIONAL {
+    ?item rdfs:label ?label .
+    FILTER(LANG(?label) = "en")
+  }
+}
+ORDER BY ?item ?inchikey

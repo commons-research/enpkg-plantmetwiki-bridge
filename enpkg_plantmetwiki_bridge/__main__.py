@@ -33,6 +33,7 @@ from .reconcile import (
     render_query,
     string_literal,
     taxon_pair_rows,
+    unmatched_first_blocks,
 )
 from .spectra import REFERENCE_FIELDS, Reference, massbank_reference, reference_matches
 from .summary import (
@@ -63,6 +64,11 @@ ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/"
 MASSBANK_RECORDS = "https://massbank.eu/MassBank-api/records"
 MASSBANK_ION_MODES = {"pos": "POSITIVE", "neg": "NEGATIVE"}
 MASSBANK_WORKERS = 4
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+WIKIDATA_ENTITY = "http://www.wikidata.org/entity/"
+WIKIDATA_SEARCH_LIMIT = 500
+WIKIDATA_SEARCH_BATCH_SIZE = 15
+WIKIDATA_SEARCH_PAUSE_SECONDS = 2
 REQUEST_SECONDS = 180
 WIKIDATA_BATCH_SIZE = 150
 WIKIDATA_CHEMICAL_BATCH_SIZE = 300
@@ -172,6 +178,54 @@ def massbank_references(
     return references
 
 
+def wikidata_skeleton_items(record: RunRecord, first_blocks: list[str]) -> list[str]:
+    """Return the IRIs of the Wikidata items whose text holds one of the first InChIKey blocks, sorted.
+
+    The full-text search of Wikidata is asked, because its query service
+    cannot look an InChIKey up by its beginning. Blocks are searched several
+    at a time, joined by `OR`, with a pause between requests, since the search
+    refuses a client that asks too often. A hit is a candidate only.
+    `wikidata_stereoisomers.rq` then reads the InChIKey of each one.
+    """
+    items: set[str] = set()
+    requests = 0
+    for batch in batched(first_blocks, WIKIDATA_SEARCH_BATCH_SIZE):
+        offset = 0
+        while offset is not None:
+            if requests:
+                time.sleep(WIKIDATA_SEARCH_PAUSE_SECONDS)
+            parameters = urllib.parse.urlencode(
+                {
+                    "action": "query",
+                    "list": "search",
+                    "srsearch": " OR ".join(batch),
+                    "srlimit": WIKIDATA_SEARCH_LIMIT,
+                    "sroffset": offset,
+                    "format": "json",
+                }
+            )
+            request = urllib.request.Request(
+                f"{WIKIDATA_API}?{parameters}", headers={"User-Agent": USER_AGENT}
+            )
+            answer = json.loads(fetch(request, "wikidata search"))
+            requests += 1
+            items |= {
+                WIKIDATA_ENTITY + hit["title"]
+                for hit in answer["query"]["search"]
+                if re.fullmatch(r"Q\d+", hit["title"])
+            }
+            offset = answer.get("continue", {}).get("sroffset")
+    record.services.append(
+        {
+            "service": WIKIDATA_API,
+            "first_blocks": len(first_blocks),
+            "requests": requests,
+            "items": len(items),
+        }
+    )
+    return sorted(items)
+
+
 def massbank_first_blocks(massbank_record: dict) -> set[str]:
     """Return the first InChIKey blocks a MassBank record states for its compound."""
     return {
@@ -273,7 +327,7 @@ def survey_matches(arguments: argparse.Namespace) -> None:
             for batch in batched(sorted({row["pathway"] for row in metabolite_rows}), 200)
         ],
     )
-    record.run_batches(
+    chemical_rows = record.run_batches(
         "wikidata_chemicals",
         "wikidata",
         "inchikeys",
@@ -284,6 +338,16 @@ def survey_matches(arguments: argparse.Namespace) -> None:
                 WIKIDATA_CHEMICAL_BATCH_SIZE,
             )
         ],
+    )
+    skeleton_items = wikidata_skeleton_items(
+        record,
+        unmatched_first_blocks((row["inchikey"] for row in metabolite_rows), chemical_rows),
+    )
+    stereoisomer_rows = record.run_batches(
+        "wikidata_stereoisomers",
+        "wikidata",
+        "items",
+        [iri_list(batch) for batch in batched(skeleton_items, WIKIDATA_CHEMICAL_BATCH_SIZE)],
     )
 
     record.run_batches(
@@ -377,6 +441,10 @@ def survey_matches(arguments: argparse.Namespace) -> None:
         f"MassBank reference found for {len(matches)} of "
         f"{len({(row['feature'], row['firstBlock']) for row in feature_rows})} annotated features"
     )
+    print(
+        f"Wikidata holds {len({row['item'] for row in stereoisomer_rows})} items sharing a skeleton "
+        "with a metabolite it does not hold under its InChIKey"
+    )
     for row in evidence:
         print(
             f"pathway of the {'species' if row.match_level == 'species' else 'genus only'}, "
@@ -405,6 +473,7 @@ def build_graph(arguments: argparse.Namespace) -> None:
         references=read_survey_table("reference_matches.tsv"),
         structure_taxa=read_survey_table("enpkg_structure_taxa.tsv"),
         occurrences=read_survey_table("wikidata_occurrences.tsv.gz"),
+        stereoisomers=read_survey_table("wikidata_stereoisomers.tsv"),
     )
     builder = (
         rete_graph.Builder()

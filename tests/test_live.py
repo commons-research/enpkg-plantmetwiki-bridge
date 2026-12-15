@@ -3,7 +3,7 @@
 import os
 import unittest
 
-from enpkg_plantmetwiki_bridge.__main__ import QUERY_DIRECTORY, run_select
+from enpkg_plantmetwiki_bridge.__main__ import QUERY_DIRECTORY, RunRecord, run_select, wikidata_skeleton_items
 from enpkg_plantmetwiki_bridge.reconcile import iri_list, reconcile_taxa, render_query
 
 DESMODIUM_HETEROPHYLLUM = "http://www.wikidata.org/entity/Q10770714"
@@ -48,6 +48,19 @@ class DesmodiumReferenceCase(unittest.TestCase):
         self.assertIn(
             ("2,3-trans-flavanols biosynthesis", "leucoanthocyanidin reductase"),
             {(row["pathwayTitle"], row["geneOrProteinLabel"]) for row in rows},
+        )
+
+
+@unittest.skipUnless(os.environ.get("BRIDGE_LIVE") == "1", "needs the live endpoints")
+class SkeletonReferenceCase(unittest.TestCase):
+    def test_wikidata_holds_30_hydroxy_11_oxo_beta_amyrin_under_another_stereo_key(self):
+        items = wikidata_skeleton_items(RunRecord("test"), ["CJDRUOGAGYHKKD", "JCGXIYQLRYPHDG"])
+        self.assertIn("http://www.wikidata.org/entity/Q27139724", items)
+        self.assertIn("http://www.wikidata.org/entity/Q385858", items)
+        rows = run_template("wikidata_stereoisomers", "wikidata", items=iri_list(items))
+        self.assertIn(
+            ("http://www.wikidata.org/entity/Q27139724", "JCGXIYQLRYPHDG-DQOTWGJISA-N"),
+            {(row["item"], row["inchikey"]) for row in rows},
         )
 
 

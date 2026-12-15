@@ -55,6 +55,7 @@ def survey_triples(
     references: Iterable[Mapping[str, str]],
     structure_taxa: Iterable[Mapping[str, str]],
     occurrences: Iterable[Mapping[str, str]],
+    stereoisomers: Iterable[Mapping[str, str]],
 ) -> list[str]:
     """Return the survey as sorted, distinct N-Triples lines.
 
@@ -62,7 +63,8 @@ def survey_triples(
     (`wikidata` those of `wikidata_chemicals.tsv`, `smiles` those of
     `metabolite_smiles.tsv`, `references` those of `reference_matches.tsv`,
     `structure_taxa` those of `enpkg_structure_taxa.tsv`, `occurrences` those
-    of `wikidata_occurrences.tsv.gz`).
+    of `wikidata_occurrences.tsv.gz`, `stereoisomers` those of
+    `wikidata_stereoisomers.tsv`).
 
     A taxon has one match per PlantMetWiki taxon of its species or genus. A
     match points to the pathways of that PlantMetWiki taxon, a pathway to its
@@ -76,7 +78,8 @@ def survey_triples(
     A structure carries the number of ENPKG taxa it is annotated in, zero
     when `structure_taxa` does not list it. A report ties a taxon to a
     structure of the survey that Wikidata states as found in that taxon, on
-    the item of any stereoisomer.
+    the item of any stereoisomer. A structure with a metabolite Wikidata does
+    not hold points to the Wikidata items of the same first InChIKey block.
 
     Raises `ValueError` for an IRI or an InChIKey that is not well formed.
     """
@@ -165,6 +168,22 @@ def survey_triples(
                 f"{report} {_term('structure')} {_structure(first_block)} .",
                 f"{report} {_term('wikidata')} {bracketed_iri(row['compound'])} .",
             }
+
+    unmatched_blocks = {
+        row["inchikey"][:14] for row in metabolite_rows if row["inchikey"] not in chemicals
+    }
+    for row in stereoisomers:
+        first_block = row["inchikey"][:14]
+        if first_block not in unmatched_blocks:
+            continue
+        item = bracketed_iri(row["item"])
+        triples |= {
+            f"{_structure(first_block)} {_term('stereoisomer')} {item} .",
+            f"{item} {_RDF_TYPE} {_term('Stereoisomer')} .",
+            f"{item} {_term('inchikey')} {_literal(row['inchikey'])} .",
+        }
+        if row["label"]:
+            triples.add(f"{item} {_RDFS_LABEL} {_literal(row['label'])} .")
 
     for row in descriptions:
         if row["pathway"] in pathways:

@@ -127,13 +127,22 @@ h1 {
   cursor: help;
 }
 
-.results .actions,
 .results .key {
   white-space: nowrap;
 }
 
-.curation td:first-child {
+.curation td:first-child,
+.curation td:nth-child(3) {
   min-width: 13rem;
+}
+
+.source.item {
+  display: inline-block;
+  max-width: 17rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 .results .actions .form {
