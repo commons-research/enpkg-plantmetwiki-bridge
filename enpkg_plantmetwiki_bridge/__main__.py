@@ -38,7 +38,9 @@ from .spectra import REFERENCE_FIELDS, Reference, massbank_reference, reference_
 from .summary import (
     ANNOTATED_FIELDS,
     COVERAGE_FIELDS,
+    EVIDENCE_FIELDS,
     annotated_metabolites,
+    evidence_counts,
     taxon_coverage,
 )
 
@@ -65,6 +67,8 @@ REQUEST_SECONDS = 180
 WIKIDATA_BATCH_SIZE = 150
 WIKIDATA_CHEMICAL_BATCH_SIZE = 300
 SURVEY_BATCH_SIZE = 50
+STRUCTURE_BATCH_SIZE = 400
+OCCURRENCE_BATCH_SIZE = 25
 
 
 class EndpointError(Exception):
@@ -282,6 +286,28 @@ def survey_matches(arguments: argparse.Namespace) -> None:
         ],
     )
 
+    record.run_batches(
+        "enpkg_structure_taxa",
+        "enpkg",
+        "structures",
+        [
+            iri_list(ENPKG_NAMESPACE + first_block for first_block in batch)
+            for batch in batched(
+                sorted({row["inchikey"][:14] for row in metabolite_rows}), STRUCTURE_BATCH_SIZE
+            )
+        ],
+    )
+    occurrence_rows = record.run_batches(
+        "wikidata_occurrences",
+        "wikidata",
+        "taxa",
+        [
+            iri_list(batch)
+            for batch in batched(sorted({match.wikidata for match in matched}), OCCURRENCE_BATCH_SIZE)
+        ],
+        compress=True,
+    )
+
     annotated = annotated_metabolites(metabolite_rows)
     wikidata_of = {match.enpkg_taxon: match.wikidata for match in matched}
     feature_rows = record.run_batches(
@@ -334,6 +360,10 @@ def survey_matches(arguments: argparse.Namespace) -> None:
     write_table(
         directory / "coverage.tsv", COVERAGE_FIELDS, (astuple(row) for row in coverage)
     )
+    evidence = evidence_counts(matched, metabolite_rows, occurrence_rows)
+    write_table(
+        directory / "evidence_counts.tsv", EVIDENCE_FIELDS, (astuple(row) for row in evidence)
+    )
     record.write(directory)
 
     for level, meaning in (("species", "same species"), ("genus", "same genus only")):
@@ -347,6 +377,12 @@ def survey_matches(arguments: argparse.Namespace) -> None:
         f"MassBank reference found for {len(matches)} of "
         f"{len({(row['feature'], row['firstBlock']) for row in feature_rows})} annotated features"
     )
+    for row in evidence:
+        print(
+            f"pathway of the {'species' if row.match_level == 'species' else 'genus only'}, "
+            f"{'reported' if row.reported else 'not reported'} in Wikidata, "
+            f"{'annotated' if row.annotated else 'not annotated'} in ENPKG: {row.pairs} pairs of taxon and structure"
+        )
     print(f"Results written to {directory}/")
 
 
@@ -367,6 +403,8 @@ def build_graph(arguments: argparse.Namespace) -> None:
         descriptions=read_survey_table("pathway_descriptions.tsv"),
         wikidata=read_survey_table("wikidata_chemicals.tsv"),
         references=read_survey_table("reference_matches.tsv"),
+        structure_taxa=read_survey_table("enpkg_structure_taxa.tsv"),
+        occurrences=read_survey_table("wikidata_occurrences.tsv.gz"),
     )
     builder = (
         rete_graph.Builder()
@@ -379,7 +417,8 @@ def build_graph(arguments: argparse.Namespace) -> None:
                 "the same genus, the PlantMetWiki pathways, their metabolites, and the "
                 "LC-MS features of ENPKG extracts annotated as one of them. A match of "
                 "level genus transfers pathways from another species and is a "
-                "hypothesis. Pathways and metabolites come from PlantCyc 17.0.0 (Plant "
+                "hypothesis. A report marks a structure Wikidata states as found in the "
+                "taxon. Pathways and metabolites come from PlantCyc 17.0.0 (Plant "
                 "Metabolic Network), served as RDF by PlantMetWiki, and are selected by "
                 f"taxon without other change. Terms of each source are listed at {REPOSITORY}."
             ),

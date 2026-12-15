@@ -39,9 +39,24 @@
     rdfs:label "Comparison" ;
     rdfs:comment "The fragmentation spectrum of a feature compared with the most similar MassBank record of a structure it is annotated as, for the same ion." .
 
+:Report a rdfs:Class ;
+    rdfs:label "Report" ;
+    rdfs:comment "A structure that Wikidata states as found in the taxon (property P703), on the item of any of its stereoisomers. Most of these statements were contributed by the LOTUS initiative and carry the reference of the publication. ISDB rewards candidates already reported in the taxon of the extract, so a report and an ISDB annotation of the same structure are not independent." .
+
 :wikidata a rdf:Property ;
     rdfs:label "Wikidata item" ;
-    rdfs:comment "The Wikidata item ENPKG resolved a taxon name to, or the item holding the InChIKey of a metabolite." .
+    rdfs:comment "The Wikidata item ENPKG resolved a taxon name to, the item holding the InChIKey of a metabolite, or a chemical item whose found in taxon statement makes a report." .
+
+:annotatedInTaxa a rdf:Property ;
+    rdfs:label "annotated in taxa" ;
+    rdfs:domain :Structure ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of ENPKG taxa with a feature annotated as the structure, counted over the whole of ENPKG, which holds many more taxa than this graph. A structure annotated in most taxa says little about a pathway." .
+
+:taxaWithAnnotations a rdf:Property ;
+    rdfs:label "taxa with annotations" ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Carried by the survey file itself. Number of ENPKG taxa with any annotated feature, the most a structure can be annotated in." .
 
 :wikidataMatch a rdf:Property ;
     rdfs:label "Wikidata match" ;
@@ -96,7 +111,7 @@
 :structure a rdf:Property ;
     rdfs:label "structure" ;
     rdfs:range :Structure ;
-    rdfs:comment "The structure of a metabolite, or the structure an observation is about." .
+    rdfs:comment "The structure of a metabolite, or the structure an observation, a comparison or a report is about." .
 
 :inchikeyFirstBlock a rdf:Property ;
     rdfs:label "InChIKey first block" ;
@@ -106,7 +121,7 @@
 :taxon a rdf:Property ;
     rdfs:label "taxon" ;
     rdfs:range :Taxon ;
-    rdfs:comment "The ENPKG taxon of a match or of an observation." .
+    rdfs:comment "The ENPKG taxon of a match, of an observation or of a report." .
 
 :features a rdf:Property ;
     rdfs:label "features" ;

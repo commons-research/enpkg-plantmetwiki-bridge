@@ -1,0 +1,26 @@
+# Endpoint ENPKG.
+# Number of ENPKG taxa with an LC-MS feature annotated as each structure (SIRIUS or ISDB),
+# over the whole of ENPKG. A structure annotated in most taxa says little about a pathway.
+# A taxon is counted by the Wikidata item ENPKG resolved it to. allTaxa is the number of taxa
+# with any annotated feature. A structure annotated nowhere returns no row.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+
+SELECT ?firstBlock (COUNT(DISTINCT ?wikidata) AS ?taxa) ?allTaxa
+WHERE {
+  {
+    SELECT (COUNT(DISTINCT ?anyWikidata) AS ?allTaxa)
+    WHERE {
+      ?anyMaterial enpkg:has_wd_id ?anyWikidata ;
+                   enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?anyFeature .
+      ?anyFeature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?anyAnnotation .
+    }
+  }
+  VALUES ?structure { {{structures}} }
+  ?annotation enpkg:has_InChIkey2D ?structure .
+  ?feature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?annotation .
+  ?material enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?feature ;
+            enpkg:has_wd_id ?wikidata .
+  BIND(STRAFTER(STR(?structure), STR(enpkg:)) AS ?firstBlock)
+}
+GROUP BY ?firstBlock ?allTaxa
+ORDER BY ?firstBlock
