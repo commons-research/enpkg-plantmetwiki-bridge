@@ -13,7 +13,7 @@
       <div class="brand">
         <h1>ENPKG × PlantMetWiki</h1>
         <p>Pathway metabolites annotated in plant extracts</p>
-        <p class="views"><a href="#">Browse</a> <a href="#query">Query the graph</a> <button id="theme" type="button"></button></p>
+        <p class="views"><a href="#">Browse</a> <a href="#query">Query the graph</a> <a href="#curation">To curate <span id="curation-count" class="count"></span></a> <button id="theme" type="button"></button></p>
       </div>
       <div id="totals" class="stats"><p>Loading the graph and its query engine…</p></div>
       <noscript><p>This page needs JavaScript. The data is also available as tables in the repository.</p></noscript>
@@ -44,7 +44,7 @@
         Structures drawn by the <a href="https://api.naturalproducts.net/latest/docs">naturalproducts.net cheminformatics API</a>,
         spectra by the <a href="https://metabolomics-usi.gnps2.org/">GNPS2 spectrum resolver</a>, reference spectra from <a href="https://massbank.eu/">MassBank</a>.
         The barcode beside a name opens its <a href="https://www.wikidata.org/">Wikidata</a> item, found by InChIKey for molecules.
-        Where Wikidata holds no such item, the compound page offers to mint it through the curation page of the <a href="https://lotus-initiative.github.io/lotus-explore-rs/">LOTUS Explorer</a>, which writes the statements for the curator to review and run.
+        Where Wikidata holds no such item, the name is marked to curate, the <a href="#curation">To curate</a> page lists it, and its compound page offers to mint it through the curation page of the <a href="https://lotus-initiative.github.io/lotus-explore-rs/">LOTUS Explorer</a>, which writes the statements for the curator to review and run.
         On a plant page and on a compound page, the ENPKG and PlantMetWiki buttons open the same plant or molecule in each source graph.
         Literature reports are the found in taxon statements of Wikidata, most of them contributed by <a href="https://lotus.naturalproducts.net/">LOTUS</a>.
         ISDB favours candidates already reported in the taxon, so a report and an ISDB annotation are not independent.

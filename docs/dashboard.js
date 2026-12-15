@@ -5,6 +5,8 @@ import {
   SPREAD_POSITIONS,
   annotatedGallery,
   compoundOf,
+  curationList,
+  curationOf,
   depictionUrl,
   descriptionParts,
   enpkgStructureUrl,
@@ -139,10 +141,19 @@ WHERE {
   OPTIONAL { ?metabolite v:wikidata ?wikidata ; v:wikidataMatch ?wikidataMatch }
 }`;
 
+const CURATION_QUERY = `${PREFIXES}
+SELECT ?name ?inchikey ?smiles ?firstBlock ?annotatedInTaxa
+WHERE {
+  ?metabolite a v:Metabolite ; rdfs:label ?name ; v:inchikey ?inchikey ; v:structure ?structure .
+  ?structure v:inchikeyFirstBlock ?firstBlock ; v:annotatedInTaxa ?annotatedInTaxa .
+  OPTIONAL { ?metabolite v:smiles ?smiles }
+  FILTER NOT EXISTS { ?metabolite v:wikidata ?item }
+}`;
+
 const reportsQuery = (structure) => `${PREFIXES}
 SELECT ?taxon ?item WHERE { ?report a v:Report ; v:structure <${structure}> ; v:taxon ?taxon ; v:wikidata ?item } ORDER BY ?item`;
 
-const state = { graph: undefined, taxa: [], observations: [], enpkgTaxa: 0, selected: undefined, examples: undefined };
+const state = { graph: undefined, taxa: [], observations: [], curation: [], enpkgTaxa: 0, selected: undefined, examples: undefined };
 const element = (id) => document.getElementById(id);
 const slug = (taxon) => taxon.split("/").pop();
 const showHypotheses = () => element("show-hypotheses").checked;
@@ -255,35 +266,54 @@ function metaboliteWikidata(metabolite) {
 }
 
 /**
- * What a compound page offers for a metabolite Wikidata does not hold. An InChIKey ending in N
- * carries no added or removed proton, so the structure can be handed to the LOTUS Explorer as
- * it is. A charged form is left to the curator, who mints the neutral compound.
+ * What is offered for a metabolite Wikidata does not hold, by its state from `curationOf`.
+ * A structure without added or removed proton goes to the LOTUS Explorer as it is. A charged
+ * form is left to the curator, who mints the neutral compound.
  */
 function missingFromWikidata(metabolite, firstBlock) {
-  if (metabolite.wikidata) return [];
+  const needed = curationOf(metabolite);
+  if (!needed) return [];
   const others = sourceLink(
     "same skeleton in Wikidata",
     wikidataSkeletonUrl(firstBlock),
     "Search Wikidata for items with the same connectivity. PlantCyc often writes the stereochemistry of a known compound differently.",
   );
-  if (!metabolite.inchikey.endsWith("N")) {
-    return [" ", node("span", { class: "form", text: "charged form, not in Wikidata" }), " ", others];
+  if (needed === "mint") {
+    return [
+      " ",
+      sourceLink(
+        "mint in Wikidata",
+        lotusCurationUrl(metabolite),
+        "Wikidata holds no item with this InChIKey. Opens the LOTUS Explorer with this compound queued. Press Generate QuickStatements there. It checks Wikidata again and writes the statements that create the compound.",
+      ),
+      " ",
+      others,
+    ];
   }
+  const why = needed === "charged" ? "charged form, not in Wikidata" : "no SMILES recorded, not in Wikidata";
+  return [" ", node("span", { class: "form", text: why }), " ", others];
+}
+
+/** The mark a card puts beside a metabolite Wikidata does not hold. */
+function curationMark(metabolite) {
+  if (metabolite.wikidata) return [];
   return [
     " ",
-    sourceLink(
-      "mint in Wikidata",
-      lotusCurationUrl(metabolite),
-      "Wikidata holds no item with this InChIKey. Opens the LOTUS Explorer with this compound queued. Press Generate QuickStatements there. It checks Wikidata again and writes the statements that create the compound.",
-    ),
-    " ",
-    others,
+    node("span", {
+      class: "tag curate",
+      title: "Wikidata holds no item for this metabolite. Its compound page says what can be done.",
+      text: "to curate",
+    }),
   ];
 }
 
 /** The name of a metabolite, opening the page of its structure, with its Wikidata link beside it. */
 function metaboliteLine(metabolite, firstBlock) {
-  return node("li", {}, [node("a", { href: `#structure=${firstBlock}`, text: metabolite.name }), ...metaboliteWikidata(metabolite)]);
+  return node("li", {}, [
+    node("a", { href: `#structure=${firstBlock}`, text: metabolite.name }),
+    ...metaboliteWikidata(metabolite),
+    ...curationMark(metabolite),
+  ]);
 }
 
 /** Three stars, one per line of evidence in the order of `evidenceOf`, filled when the line is met. */
@@ -666,6 +696,50 @@ function runQuery(text, status, output) {
   );
 }
 
+/** The page listing every metabolite Wikidata does not hold, those annotated in a plant first. */
+function renderCuration() {
+  const annotated = state.curation.filter((entry) => entry.plants.length > 0);
+  const onlyAnnotated = node("input", { type: "checkbox", id: "curation-annotated" });
+  onlyAnnotated.checked = true;
+  const shown = node("span", { class: "legend" });
+  const body = node("tbody");
+  const line = (entry) =>
+    node("tr", {}, [
+      node("td", {}, [node("a", { href: `#structure=${entry.firstBlock}`, text: entry.name })]),
+      node("td", { class: "key", text: entry.inchikey }),
+      node(
+        "td",
+        {},
+        entry.plants.length === 0
+          ? ["none"]
+          : entry.plants.flatMap((plant, index) => [index > 0 ? ", " : "", node("a", { href: `#taxon=${slug(plant.iri)}`, text: plant.name })]),
+      ),
+      node("td", { class: "actions" }, missingFromWikidata(entry, entry.firstBlock)),
+    ]);
+  const draw = () => {
+    const entries = onlyAnnotated.checked ? annotated : state.curation;
+    shown.textContent = `${entries.length} of ${state.curation.length} listed`;
+    body.replaceChildren(...entries.map(line));
+  };
+  onlyAnnotated.addEventListener("change", draw);
+  element("view").replaceChildren(
+    node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]),
+    node("h2", { text: "Metabolites to curate in Wikidata" }),
+    node("p", {
+      class: "lead",
+      text: `Wikidata holds no item for ${state.curation.length} pathway metabolites, under their InChIKey or its neutral form. ${annotated.length} of them are annotated in a plant shown here and come first. Many are known compounds whose stereochemistry PlantCyc writes differently, so look at the same skeleton in Wikidata before minting.`,
+    }),
+    node("p", { class: "run-line" }, [node("label", { class: "toggle" }, [onlyAnnotated, " Annotated in a plant only"]), " ", shown]),
+    node("div", { class: "results" }, [
+      node("table", { class: "curation" }, [
+        node("thead", {}, [node("tr", {}, ["Metabolite", "InChIKey", "Annotated in", "What can be done"].map((title) => node("th", { text: title })))]),
+        body,
+      ]),
+    ]),
+  );
+  draw();
+}
+
 async function renderQuery() {
   state.examples ??= await (await fetch("query-examples.json")).json();
   const editor = node("textarea", { id: "sparql", spellcheck: "false", rows: "16", "aria-label": "SPARQL query" });
@@ -793,6 +867,7 @@ function route() {
   if (taxon) renderTaxon(taxon);
   else if (wanted.has("structure")) renderCompound(wanted.get("structure"));
   else if (wanted.has("query")) renderQuery();
+  else if (wanted.has("curation")) renderCuration();
   else renderGallery();
 }
 
@@ -821,7 +896,10 @@ function watchTheme() {
   const system = matchMedia("(prefers-color-scheme: dark)");
   const night = () => (document.documentElement.dataset.theme || (system.matches ? "dark" : "light")) === "dark";
   const label = () => {
-    element("theme").textContent = night() ? "☀ Day mode" : "☾ Night mode";
+    const offer = night() ? "Switch to day colours" : "Switch to night colours";
+    element("theme").textContent = night() ? "☀" : "☾";
+    element("theme").title = offer;
+    element("theme").setAttribute("aria-label", offer);
   };
   element("theme").addEventListener("click", () => {
     const chosen = night() ? "light" : "dark";
@@ -842,6 +920,8 @@ async function start() {
     state.observations = select(OBSERVATIONS_QUERY);
     state.taxa = taxaOf(select(COUNTS_QUERY), state.observations);
     [{ taxa: state.enpkgTaxa }] = select(ENPKG_TAXA_QUERY);
+    state.curation = curationList(select(CURATION_QUERY), state.observations);
+    element("curation-count").textContent = state.curation.length;
     renderTotals();
     element("taxon-filter").addEventListener("input", renderTaxa);
     element("only-with-hits").addEventListener("change", renderTaxa);
