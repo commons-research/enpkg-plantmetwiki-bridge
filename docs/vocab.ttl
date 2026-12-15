@@ -5,7 +5,11 @@
 
 :Taxon a rdfs:Class ;
     rdfs:label "Taxon" ;
-    rdfs:comment "A taxon submitted to ENPKG whose species PlantMetWiki also holds." .
+    rdfs:comment "A taxon submitted to ENPKG whose species or genus PlantMetWiki also holds." .
+
+:Match a rdfs:Class ;
+    rdfs:label "Match" ;
+    rdfs:comment "An ENPKG taxon paired with one PlantMetWiki taxon of the same species or of the same genus." .
 
 :Pathway a rdfs:Class ;
     rdfs:label "Pathway" ;
@@ -23,19 +27,34 @@
     rdfs:label "Observation" ;
     rdfs:comment "A structure annotated on LC-MS features in ENPKG extracts of a taxon." .
 
+:Feature a rdfs:Class ;
+    rdfs:label "Feature" ;
+    rdfs:comment "An LC-MS feature of ENPKG with a fragmentation spectrum, identified by its ENPKG IRI." .
+
 :wikidata a rdf:Property ;
     rdfs:label "Wikidata item" ;
-    rdfs:domain :Taxon ;
-    rdfs:comment "The Wikidata item ENPKG resolved the taxon name to." .
+    rdfs:comment "The Wikidata item ENPKG resolved a taxon name to, or the item holding the InChIKey of a metabolite." .
+
+:wikidataMatch a rdf:Property ;
+    rdfs:label "Wikidata match" ;
+    rdfs:domain :Metabolite ;
+    rdfs:range xsd:string ;
+    rdfs:comment "exact when Wikidata holds the InChIKey itself, neutral form when it holds the same structure without added or removed protons." .
+
+:level a rdf:Property ;
+    rdfs:label "level" ;
+    rdfs:domain :Match ;
+    rdfs:range xsd:string ;
+    rdfs:comment "species when both graphs hold the same species. genus when PlantMetWiki holds another species of the genus, which makes every pathway of the match a hypothesis for the ENPKG taxon." .
 
 :plantmetwikiTaxon a rdf:Property ;
     rdfs:label "PlantMetWiki taxon" ;
-    rdfs:domain :Taxon ;
+    rdfs:domain :Match ;
     rdfs:comment "The NCBITaxon class PlantMetWiki annotates its pathway nodes with." .
 
 :plantmetwikiName a rdf:Property ;
     rdfs:label "PlantMetWiki name" ;
-    rdfs:domain :Taxon ;
+    rdfs:domain :Match ;
     rdfs:range xsd:string .
 
 :annotatedFeatures a rdf:Property ;
@@ -46,9 +65,9 @@
 
 :pathway a rdf:Property ;
     rdfs:label "pathway" ;
-    rdfs:domain :Taxon ;
+    rdfs:domain :Match ;
     rdfs:range :Pathway ;
-    rdfs:comment "A pathway in which PlantMetWiki records a gene or protein of the taxon." .
+    rdfs:comment "A pathway in which PlantMetWiki records a gene or protein of the PlantMetWiki taxon of the match." .
 
 :metabolite a rdf:Property ;
     rdfs:label "metabolite" ;
@@ -78,11 +97,63 @@
 
 :taxon a rdf:Property ;
     rdfs:label "taxon" ;
-    rdfs:domain :Observation ;
-    rdfs:range :Taxon .
+    rdfs:range :Taxon ;
+    rdfs:comment "The ENPKG taxon of a match or of an observation." .
 
 :features a rdf:Property ;
     rdfs:label "features" ;
     rdfs:domain :Observation ;
     rdfs:range xsd:integer ;
     rdfs:comment "Number of LC-MS features annotated as the structure." .
+
+:observation a rdf:Property ;
+    rdfs:label "observation" ;
+    rdfs:domain :Feature ;
+    rdfs:range :Observation ;
+    rdfs:comment "The observation a feature supports." .
+
+:usi a rdf:Property ;
+    rdfs:label "spectrum USI" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Universal Spectrum Identifier of the fragmentation spectrum, resolvable by GNPS2." .
+
+:fileUsi a rdf:Property ;
+    rdfs:label "file USI" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Universal Spectrum Identifier of the LC-MS file the feature was detected in." .
+
+:ionization a rdf:Property ;
+    rdfs:label "ionization mode" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:string .
+
+:precursorMz a rdf:Property ;
+    rdfs:label "precursor m/z" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:double .
+
+:retentionTime a rdf:Property ;
+    rdfs:label "retention time" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:double ;
+    rdfs:comment "In minutes." .
+
+:annotatedBy a rdf:Property ;
+    rdfs:label "annotated by" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The tool that proposed the structure, SIRIUS or ISDB." .
+
+:sample a rdf:Property ;
+    rdfs:label "sample" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The ENPKG extract the feature was measured in." .
+
+:organ a rdf:Property ;
+    rdfs:label "organ" ;
+    rdfs:domain :Feature ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The plant organ the extract was made from." .

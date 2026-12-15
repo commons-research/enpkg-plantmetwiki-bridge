@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[Open the dashboard](https://commons-research.github.io/enpkg-plantmetwiki-bridge/)** to browse the species-level results with drawn structures.
+**[Open the dashboard](https://commons-research.github.io/enpkg-plantmetwiki-bridge/)** to browse the results per plant, with drawn structures, pathway descriptions, Wikidata links and the spectrum behind each annotation.
 
 Reconciles the taxa of the [ENPKG](https://enpkg.commons-lab.org/graphdb/) knowledge graph (LC-MS features and their annotations, per plant extract) with those of [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) (PlantCyc pathways, enzymes and biosynthetic gene clusters), then runs federated SPARQL queries across both. For a plant in ENPKG it returns the pathways, genes and gene clusters PlantMetWiki knows for the same species or genus, and tells which pathway metabolites were annotated in the extracts.
 
@@ -25,7 +25,7 @@ Python 3.10 or later, standard library only.
 ```sh
 python -m enpkg_plantmetwiki_bridge map                      # all ENPKG taxa against PlantMetWiki
 python -m enpkg_plantmetwiki_bridge query --taxon Desmodium  # one taxon, by start of its ENPKG name
-python -m enpkg_plantmetwiki_bridge survey                   # every taxon matched at species level
+python -m enpkg_plantmetwiki_bridge survey                   # every taxon matched at species or genus level
 uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph   # the file the dashboard reads
 ```
 
@@ -39,9 +39,19 @@ uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph   # the file 
 | `*.rq` | the exact queries that were sent. Paste them into the endpoint named on their first line to rerun them by hand |
 | `provenance.json` | date, endpoints, hash of each query and row counts |
 
-`survey` writes to `results/species_level/`. `annotated_metabolites.tsv` lists the pathway structures annotated in ENPKG extracts of the same species, and `coverage.tsv` gives the counts per taxon.
+`survey` writes to `results/survey/`. Every table carries the match level, so same-species results and genus-level hypotheses stay apart.
 
-`graph` turns the survey tables into `docs/survey.rete`, one RDF graph in a [rete](https://github.com/caviri/rete) file. The dashboard in `docs/` is a static page that queries this file with SPARQL in the browser and draws each structure through the [naturalproducts.net cheminformatics API](https://api.naturalproducts.net/latest/docs). Serve it locally with `python -m http.server -d docs`.
+| File | Content |
+|---|---|
+| `coverage.tsv` | counts per pair of ENPKG taxon and PlantMetWiki taxon |
+| `annotated_metabolites.tsv` | pathway structures annotated in ENPKG extracts of the taxon. A structure is listed at genus level only when no pathway of the same species holds it |
+| `metabolites.tsv.gz` | every pathway metabolite of every match |
+| `features.tsv` | the LC-MS features behind each annotation, with their [USI](https://www.psidev.info/usi), precursor m/z, retention time, sample, organ and annotation tool |
+| `pathway_descriptions.tsv` | the PlantCyc description of each pathway |
+| `wikidata_chemicals.tsv` | the Wikidata item of each metabolite, found by InChIKey. `neutral form` marks an item found for the uncharged form, because PlantCyc mostly records the charged one |
+| `metabolite_smiles.tsv` | the SMILES the structures are drawn from |
+
+`graph` turns the survey tables into `docs/survey.rete`, one RDF graph in a [rete](https://github.com/caviri/rete) file. The dashboard in `docs/` is a static page that queries this file with SPARQL in the browser. It draws each structure through the [naturalproducts.net cheminformatics API](https://api.naturalproducts.net/latest/docs) and each fragmentation spectrum through the [GNPS2 spectrum resolver](https://metabolomics-usi.gnps2.org/), and links each feature to its LC-MS file in the [GNPS2 dashboard](https://dashboard.gnps2.org/), opened on the ion of the feature. Genus-level results carry a `Hypothesis` tag and can be hidden. Serve the page locally with `python -m http.server -d docs`.
 
 `BRIDGE_LIVE=1 python -m unittest discover -s tests` reruns the Desmodium reference case against the live endpoints.
 
@@ -51,7 +61,9 @@ uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph   # the file 
 
 **Datura stramonium, species-level match.** Five pathways are returned, among them tropane alkaloid biosynthesis. Scopolamine (6 features), atropine (4), littorine (4) and 6-hydroxyhyoscyamine (1) are annotated as such in the ENPKG extracts.
 
-**All species-level matches.** Across all 1,026 ENPKG taxa, 56 have the same species in PlantMetWiki, 144 only another species of their genus, and 826 nothing. For the species-level matches, 72 of the 1,428 pathway structures are annotated in ENPKG extracts of the same species, across 28 taxa. They are mostly the known specialised metabolites of each plant, such as benzylisoquinoline alkaloids in *Argemone mexicana* and isoflavones in *Pueraria montana*.
+**All species-level matches.** Across all 1,029 ENPKG taxa, 57 have the same species in PlantMetWiki, 144 only another species of their genus, and 828 nothing. For the species-level matches, 72 of the 1,428 pathway structures are annotated in ENPKG extracts of the same species, across 28 taxa, on 179 features. They are mostly the known specialised metabolites of each plant, such as benzylisoquinoline alkaloids in *Argemone mexicana* and isoflavones in *Pueraria montana*.
+
+**All genus-level matches, as hypotheses.** Pathways of another species of the genus bring 2,102 structures. 194 of them are annotated in an ENPKG taxon whose own species pathways do not hold them, across 70 taxa, on 1,157 features. *Solanum* dominates, because PlantMetWiki holds tomato and potato pathways and ENPKG holds many other *Solanum* species (*S. melongena* 54 structures, *S. macrocarpon* 51). Many of these structures are widespread metabolites such as α-linolenate and naringenin, whose annotation says little about the pathway.
 
 ## Limits
 
@@ -69,9 +81,10 @@ The code is under the [MIT licence](LICENSE). The files under `mappings/` and `r
 
 | Source | What is taken from it | Terms |
 |---|---|---|
-| [PlantCyc 17.0.0](https://plantcyc.org/), Plant Metabolic Network, title held by the Carnegie Institution and its licensors. Served as RDF by [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) ([conversion pipeline](https://doi.org/10.5281/zenodo.18404067)) | pathway titles, gene, protein and metabolite names and identifiers | [PMN open database licence](https://plantcyc.org/?webform=license-agreement) |
+| [PlantCyc 17.0.0](https://plantcyc.org/), Plant Metabolic Network, title held by the Carnegie Institution and its licensors. Served as RDF by [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) ([conversion pipeline](https://doi.org/10.5281/zenodo.18404067)) | pathway titles and descriptions, gene, protein and metabolite names and identifiers | [PMN open database licence](https://plantcyc.org/?webform=license-agreement) |
 | MIBiG 4.0 and plantiSMASH v2, served by PlantMetWiki | gene cluster and gene identifiers | CC BY 4.0 and GPL 3.0 |
-| [ENPKG](https://enpkg.commons-lab.org/graphdb/) | taxon names, Wikidata items, counts of annotated features | vocabulary under CC BY-NC-SA 4.0 |
-| [Wikidata](https://www.wikidata.org/) | NCBI taxonomy IDs and genus of each taxon | CC0 |
+| [ENPKG](https://enpkg.commons-lab.org/graphdb/) | taxon names, Wikidata items, annotated features with their USI, m/z, retention time, sample and organ | vocabulary under CC BY-NC-SA 4.0 |
+| [Wikidata](https://www.wikidata.org/) | NCBI taxonomy IDs and genus of each taxon, item of each metabolite | CC0 |
+| [GNPS2](https://gnps2.org/) and [MassIVE](https://massive.ucsd.edu/) datasets `MSV000087728` and `MSV000093464` | nothing is copied. The dashboard asks GNPS2 for the spectrum images and links to the LC-MS files | terms of the datasets |
 
-Modifications to the PlantCyc data are limited to selecting the rows of the matched taxa and adding ENPKG taxon names and feature counts beside them.
+Modifications to the PlantCyc data are limited to selecting the rows of the matched taxa, adding ENPKG taxon names and feature counts beside them, and stripping the markup of the pathway descriptions shown in the dashboard.

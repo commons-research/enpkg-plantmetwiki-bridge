@@ -7,6 +7,8 @@
   --border: #dcdfd8;
   --accent: #1f7a4d;
   --accent-soft: #e2f3e9;
+  --hypothesis: #8a5a00;
+  --hypothesis-soft: #fdf0d2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,6 +20,8 @@
     --border: #343c37;
     --accent: #6fd39b;
     --accent-soft: #1f3a2c;
+    --hypothesis: #f0c060;
+    --hypothesis-soft: #3d3014;
   }
 }
 
@@ -177,10 +181,120 @@ h3 {
   font-size: 0.85rem;
 }
 
-.card h4 {
+.names {
   margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
   font-size: 0.95rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.names .wikidata {
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tag.hypothesis {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: var(--hypothesis-soft);
+  color: var(--hypothesis);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.match {
+  margin-top: 1.2rem;
+}
+
+.match.hypothesis {
+  padding: 0.2rem 0.9rem 0.9rem;
+  border: 1px dashed var(--hypothesis);
+  border-radius: 8px;
+}
+
+.match h3 {
+  margin: 0.8rem 0 0.3rem;
+}
+
+.match h4 {
+  margin: 1.1rem 0 0.3rem;
+  font-size: 0.98rem;
+}
+
+.note {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--hypothesis);
+  font-size: 0.9rem;
+}
+
+.about {
+  margin: 0 0 0.6rem;
+  max-width: 60rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.about summary {
+  cursor: pointer;
+}
+
+button.badge {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.badge:hover {
+  outline: 2px solid var(--accent);
+}
+
+dialog {
+  width: min(56rem, 94vw);
+  max-height: 90vh;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+dialog .close {
+  float: right;
+}
+
+.feature {
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.feature h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.spectrum {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.links {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
 }
 
 .key {
@@ -206,10 +320,20 @@ h3 {
 }
 
 .found-in {
+  max-height: 11rem;
   margin: 0.4rem 0 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
   font-size: 0.85rem;
+}
+
+.found-in li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.35rem;
+  margin: 0.2rem 0;
 }
 
 .found-in a {
