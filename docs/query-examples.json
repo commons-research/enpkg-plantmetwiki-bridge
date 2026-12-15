@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Plants with the most confirmed pathway metabolites",
+    "description": "Pathway structures annotated in an extract of the same species, counted per plant.",
+    "query": "SELECT ?taxon ?plant (COUNT(DISTINCT ?structure) AS ?annotatedStructures)\nWHERE {\n  ?match a v:Match ; v:level \"species\" ; v:taxon ?taxon ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure .\n}\nGROUP BY ?taxon ?plant\nORDER BY DESC(?annotatedStructures) ?plant\nLIMIT 25"
+  },
+  {
+    "title": "Best covered pathways",
+    "description": "Pathways with the most structures annotated in a plant of the species PlantMetWiki records them for.",
+    "query": "SELECT ?plant ?pathway ?title (COUNT(DISTINCT ?structure) AS ?annotatedStructures)\nWHERE {\n  ?match a v:Match ; v:level \"species\" ; v:taxon ?taxon ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway rdfs:label ?title ; v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure .\n}\nGROUP BY ?plant ?pathway ?title\nORDER BY DESC(?annotatedStructures) ?plant ?title\nLIMIT 30"
+  },
+  {
+    "title": "Where is scopolamine annotated?",
+    "description": "Every plant with features annotated as one metabolite. Change the name to ask for another.",
+    "query": "SELECT DISTINCT ?taxon ?plant ?level ?features\nWHERE {\n  ?metabolite rdfs:label \"scopolamine\" ; v:structure ?structure .\n  ?observation a v:Observation ; v:structure ?structure ; v:taxon ?taxon ; v:features ?features .\n  ?taxon rdfs:label ?plant .\n  ?match v:taxon ?taxon ; v:level ?level ; v:pathway ?pathway .\n  ?pathway v:metabolite ?metabolite .\n}\nORDER BY DESC(?level) DESC(?features)"
+  },
+  {
+    "title": "Features behind an annotation, with their scores",
+    "description": "The LC-MS features annotated as scopolamine in Datura stramonium, one row per tool.",
+    "query": "SELECT ?sample ?organ ?precursorMz ?retentionTime ?tool ?adduct ?cosmicScore ?spectralScore ?usi\nWHERE {\n  ?taxon rdfs:label \"Datura stramonium\" .\n  ?metabolite rdfs:label \"scopolamine\" ; v:structure ?structure .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure .\n  ?annotation v:observation ?observation ; v:feature ?feature ; v:tool ?tool .\n  ?feature v:sample ?sample ; v:precursorMz ?precursorMz ; v:retentionTime ?retentionTime ; v:usi ?usi .\n  OPTIONAL { ?feature v:organ ?organ }\n  OPTIONAL { ?annotation v:adduct ?adduct }\n  OPTIONAL { ?annotation v:cosmicScore ?cosmicScore }\n  OPTIONAL { ?annotation v:spectralScore ?spectralScore }\n}\nORDER BY ?sample ?precursorMz ?tool"
+  },
+  {
+    "title": "Annotations backed by a MassBank reference",
+    "description": "Features whose spectrum resembles a reference spectrum of the annotated structure, cosine at least 0.8 on 6 fragments or more.",
+    "query": "SELECT DISTINCT ?plant ?structure ?referenceTitle ?cosine ?matchedPeaks ?reference\nWHERE {\n  ?comparison a v:Comparison ; v:feature ?feature ; v:structure ?structure ; v:reference ?reference ;\n              v:referenceTitle ?referenceTitle ; v:cosine ?cosine ; v:matchedPeaks ?matchedPeaks .\n  ?annotation v:feature ?feature ; v:observation ?observation .\n  ?observation v:structure ?structure ; v:taxon ?taxon .\n  ?taxon rdfs:label ?plant .\n  FILTER(?cosine >= 0.8 && ?matchedPeaks >= 6)\n}\nORDER BY DESC(?cosine)\nLIMIT 100"
+  },
+  {
+    "title": "Annotations SIRIUS is most confident about",
+    "description": "Features with a COSMIC confidence of at least 0.8, the structure and the plant they come from.",
+    "query": "SELECT DISTINCT ?plant ?structure ?sample ?cosmicScore ?zodiacScore ?usi\nWHERE {\n  ?annotation v:tool \"SIRIUS\" ; v:cosmicScore ?cosmicScore ; v:zodiacScore ?zodiacScore ;\n              v:feature ?feature ; v:observation ?observation .\n  ?observation v:structure ?structure ; v:taxon ?taxon .\n  ?taxon rdfs:label ?plant .\n  ?feature v:sample ?sample ; v:usi ?usi .\n  FILTER(?cosmicScore >= 0.8)\n}\nORDER BY DESC(?cosmicScore)\nLIMIT 100"
+  },
+  {
+    "title": "Features on which SIRIUS and ISDB agree",
+    "description": "Features both tools annotate as the same pathway structure, counted per plant.",
+    "query": "SELECT ?taxon ?plant (COUNT(DISTINCT ?feature) AS ?agreedFeatures)\nWHERE {\n  ?sirius v:tool \"SIRIUS\" ; v:feature ?feature ; v:observation ?observation .\n  ?isdb v:tool \"ISDB\" ; v:feature ?feature ; v:observation ?observation .\n  ?observation v:taxon ?taxon .\n  ?taxon rdfs:label ?plant .\n}\nGROUP BY ?taxon ?plant\nORDER BY DESC(?agreedFeatures) ?plant\nLIMIT 25"
+  },
+  {
+    "title": "Genus-level hypotheses with a reference match",
+    "description": "Structures of pathways known from a related species only, whose spectrum matches a MassBank reference with a cosine of at least 0.7.",
+    "query": "SELECT DISTINCT ?plant ?relatedSpecies ?structure ?referenceTitle ?cosine ?matchedPeaks\nWHERE {\n  ?match v:level \"genus\" ; v:taxon ?taxon ; v:plantmetwikiName ?relatedSpecies ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure .\n  ?annotation v:observation ?observation ; v:feature ?feature .\n  ?comparison v:feature ?feature ; v:structure ?structure ; v:referenceTitle ?referenceTitle ;\n              v:cosine ?cosine ; v:matchedPeaks ?matchedPeaks .\n  FILTER(?cosine >= 0.7 && ?matchedPeaks >= 6)\n  FILTER NOT EXISTS {\n    ?sameSpecies v:level \"species\" ; v:taxon ?taxon ; v:pathway ?ownPathway .\n    ?ownPathway v:metabolite ?ownMetabolite .\n    ?ownMetabolite v:structure ?structure .\n  }\n}\nORDER BY DESC(?cosine)\nLIMIT 100"
+  },
+  {
+    "title": "In which organ is a structure annotated?",
+    "description": "Features per plant organ for the pathway structures of one plant, here Datura stramonium.",
+    "query": "SELECT ?structure ?organ (COUNT(DISTINCT ?feature) AS ?features)\nWHERE {\n  ?taxon rdfs:label \"Datura stramonium\" .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure .\n  ?annotation v:observation ?observation ; v:feature ?feature .\n  ?feature v:organ ?organ .\n}\nGROUP BY ?structure ?organ\nORDER BY ?structure DESC(?features)"
+  },
+  {
+    "title": "Annotated metabolites missing from Wikidata",
+    "description": "Pathway metabolites annotated in a plant for which Wikidata holds no item under their InChIKey or its neutral form.",
+    "query": "SELECT DISTINCT ?structure ?name ?inchikey\nWHERE {\n  ?observation a v:Observation ; v:structure ?structure .\n  ?metabolite v:structure ?structure ; rdfs:label ?name ; v:inchikey ?inchikey .\n  FILTER NOT EXISTS { ?metabolite v:wikidata ?item }\n}\nORDER BY ?name"
+  },
+  {
+    "title": "Pathways whose description mentions a word",
+    "description": "Pathways described with the word alkaloid, and the species PlantMetWiki records them for.",
+    "query": "SELECT DISTINCT ?pathway ?title ?recordedFor\nWHERE {\n  ?pathway a v:Pathway ; rdfs:label ?title ; dcterms:description ?description .\n  ?match v:pathway ?pathway ; v:plantmetwikiName ?recordedFor .\n  FILTER(CONTAINS(LCASE(?description), \"alkaloid\"))\n}\nORDER BY ?title ?recordedFor\nLIMIT 200"
+  }
+]

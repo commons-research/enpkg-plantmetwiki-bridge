@@ -4,7 +4,21 @@
  * A match of level `genus` carries pathways of another species of the genus, a hypothesis.
  */
 
+export const BASE = "https://commons-research.github.io/enpkg-plantmetwiki-bridge/";
 const DEPICTION_ENDPOINT = "https://api.naturalproducts.net/latest/depict/2D";
+const SCORES = {
+  ISDB: [
+    ["spectral", "spectralScore", 2],
+    ["taxonomic", "taxonomicScore", 0],
+    ["consistency", "consistencyScore", 0],
+    ["final", "finalScore", 1],
+  ],
+  SIRIUS: [
+    ["COSMIC", "cosmicScore", 2],
+    ["ZODIAC", "zodiacScore", 2],
+    ["SIRIUS", "siriusScore", 1],
+  ],
+};
 const SPECTRUM_RESOLVER = "https://metabolomics-usi.gnps2.org";
 const LCMS_DASHBOARD = "https://dashboard.gnps2.org/";
 const PUBMED_NUMBER = /PMID (\d+)/g;
@@ -23,6 +37,22 @@ export function spectrumImageUrl(usi) {
 /** URL of the interactive GNPS2 page of the spectrum of a USI. */
 export function spectrumPageUrl(usi) {
   return `${SPECTRUM_RESOLVER}/dashinterface/?${new URLSearchParams({ usi1: usi })}`;
+}
+
+/** URL of the mirror plot of a spectrum above a reference spectrum, drawn as SVG by the GNPS2 spectrum resolver. */
+export function mirrorImageUrl(usi, referenceUsi) {
+  return `${SPECTRUM_RESOLVER}/svg/mirror/?${new URLSearchParams({ usi1: usi, usi2: referenceUsi })}`;
+}
+
+/** URL of the interactive GNPS2 page comparing a spectrum with a reference spectrum. */
+export function mirrorPageUrl(usi, referenceUsi) {
+  return `${SPECTRUM_RESOLVER}/dashinterface/?${new URLSearchParams({ usi1: usi, usi2: referenceUsi })}`;
+}
+
+/** Dashboard page of a taxon or structure IRI of the graph, `undefined` for any other IRI. */
+export function pageOf(iri) {
+  const found = iri.startsWith(BASE) && /^(taxon|structure)\/([^/]+)$/.exec(iri.slice(BASE.length));
+  return found ? `#${found[1]}=${found[2]}` : undefined;
 }
 
 /**
@@ -152,21 +182,75 @@ export function annotatedGallery(rows) {
 }
 
 /**
- * Merge the rows of the features of one observation, one row per annotating tool.
- * Features come back sorted by sample, then precursor m/z.
+ * Gather the features of one observation, sorted by sample, then precursor m/z.
+ * Each feature gets its `annotations`, one per tool with the adducts, the number of tied
+ * candidates and the formatted scores, and its `reference` when a comparison row names one.
  */
-export function featuresOf(rows) {
+export function featuresOf(featureRows, annotationRows, comparisonRows) {
   const features = new Map();
-  for (const row of rows) {
-    if (!features.has(row.feature)) {
-      const { feature, annotatedBy, ...rest } = row;
-      features.set(row.feature, { iri: feature, ...rest, annotatedBy: new Set() });
+  for (const { feature, ...rest } of featureRows) {
+    features.set(feature, { iri: feature, ...rest, annotations: new Map(), reference: undefined });
+  }
+  for (const row of annotationRows) {
+    const annotations = features.get(row.feature)?.annotations;
+    if (!annotations) continue;
+    if (!annotations.has(row.annotation)) {
+      annotations.set(row.annotation, {
+        tool: row.tool,
+        adducts: new Set(),
+        candidates: row.candidates,
+        scores: SCORES[row.tool]
+          .filter(([, column]) => row[column] !== undefined)
+          .map(([label, column, digits]) => ({ label, value: row[column].toFixed(digits) })),
+      });
     }
-    features.get(row.feature).annotatedBy.add(row.annotatedBy);
+    if (row.adduct) annotations.get(row.annotation).adducts.add(row.adduct);
+  }
+  for (const row of comparisonRows) {
+    const feature = features.get(row.feature);
+    if (!feature) continue;
+    feature.reference = {
+      usi: row.referenceUsi,
+      page: row.reference,
+      title: row.referenceTitle,
+      cosine: row.cosine,
+      matchedPeaks: row.matchedPeaks,
+    };
   }
   return [...features.values()]
-    .map((feature) => ({ ...feature, annotatedBy: [...feature.annotatedBy].sort() }))
+    .map((feature) => ({
+      ...feature,
+      annotations: [...feature.annotations.values()]
+        .map((annotation) => ({ ...annotation, adducts: [...annotation.adducts].sort() }))
+        .sort((left, right) => left.tool.localeCompare(right.tool)),
+    }))
     .sort((left, right) => left.sample.localeCompare(right.sample) || left.precursorMz - right.precursorMz);
+}
+
+/**
+ * Gather what the graph holds on one structure from rows carrying `name`, `inchikey`,
+ * `pathway`, `pathwayTitle`, `plantmetwikiName`, `plantmetwikiTaxon`, and optionally `smiles`,
+ * `wikidata` and `wikidataMatch`. Returns `undefined` when there is no row.
+ */
+export function compoundOf(rows) {
+  if (rows.length === 0) return undefined;
+  const metabolites = new Map();
+  const pathways = new Map();
+  let smiles;
+  for (const row of rows) {
+    metabolites.set(row.inchikey, { name: row.name, inchikey: row.inchikey, wikidata: row.wikidata, wikidataMatch: row.wikidataMatch });
+    smiles ??= row.smiles || undefined;
+    if (!pathways.has(row.pathway)) pathways.set(row.pathway, { iri: row.pathway, title: row.pathwayTitle, recordedFor: new Map() });
+    pathways.get(row.pathway).recordedFor.set(row.plantmetwikiTaxon, { iri: row.plantmetwikiTaxon, name: row.plantmetwikiName });
+  }
+  const byName = (left, right) => left.name.localeCompare(right.name);
+  return {
+    smiles,
+    metabolites: [...metabolites.values()].sort(byName),
+    pathways: [...pathways.values()]
+      .map((pathway) => ({ ...pathway, recordedFor: [...pathway.recordedFor.values()].sort(byName) }))
+      .sort((left, right) => left.title.localeCompare(right.title)),
+  };
 }
 
 /** Split a pathway description into text parts, those naming a PubMed number carrying its link. */

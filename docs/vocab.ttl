@@ -31,6 +31,14 @@
     rdfs:label "Feature" ;
     rdfs:comment "An LC-MS feature of ENPKG with a fragmentation spectrum, identified by its ENPKG IRI." .
 
+:Annotation a rdfs:Class ;
+    rdfs:label "Annotation" ;
+    rdfs:comment "The structure proposal of one tool, SIRIUS or ISDB, for one feature, identified by its ENPKG IRI. An ISDB annotation can hold several tied candidate structures, which then share its scores." .
+
+:Comparison a rdfs:Class ;
+    rdfs:label "Comparison" ;
+    rdfs:comment "The fragmentation spectrum of a feature compared with the most similar MassBank record of a structure it is annotated as, for the same ion." .
+
 :wikidata a rdf:Property ;
     rdfs:label "Wikidata item" ;
     rdfs:comment "The Wikidata item ENPKG resolved a taxon name to, or the item holding the InChIKey of a metabolite." .
@@ -108,9 +116,108 @@
 
 :observation a rdf:Property ;
     rdfs:label "observation" ;
-    rdfs:domain :Feature ;
+    rdfs:domain :Annotation ;
     rdfs:range :Observation ;
-    rdfs:comment "The observation a feature supports." .
+    rdfs:comment "An observation the annotation supports." .
+
+:feature a rdf:Property ;
+    rdfs:label "feature" ;
+    rdfs:range :Feature ;
+    rdfs:comment "The feature an annotation or a comparison is about." .
+
+:tool a rdf:Property ;
+    rdfs:label "tool" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:string ;
+    rdfs:comment "SIRIUS or ISDB." .
+
+:adduct a rdf:Property ;
+    rdfs:label "adduct" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:string .
+
+:candidates a rdf:Property ;
+    rdfs:label "candidates" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of candidate structures ENPKG holds on the annotation. Above 1 they are tied." .
+
+:siriusScore a rdf:Property ;
+    rdfs:label "SIRIUS score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "Score SIRIUS gives the molecular formula from the isotope pattern and the fragmentation tree. Higher is better." .
+
+:zodiacScore a rdf:Property ;
+    rdfs:label "ZODIAC score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "ZODIAC probability of the molecular formula, from 0 to 1." .
+
+:cosmicScore a rdf:Property ;
+    rdfs:label "COSMIC score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "COSMIC confidence in the structure proposed by CSI:FingerID, from 0 to 1." .
+
+:spectralScore a rdf:Property ;
+    rdfs:label "ISDB spectral score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "Cosine between the spectrum and the in-silico spectrum of the candidate, from 0 to 1. 0 marks a candidate kept on its mass alone." .
+
+:taxonomicScore a rdf:Property ;
+    rdfs:label "ISDB taxonomic score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "Reward for a candidate already reported in the taxon of the extract or close to it. Higher is closer." .
+
+:consistencyScore a rdf:Property ;
+    rdfs:label "ISDB consistency score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "Reward for a candidate whose chemical class agrees with that of its neighbours in the molecular network." .
+
+:finalScore a rdf:Property ;
+    rdfs:label "ISDB final score" ;
+    rdfs:domain :Annotation ;
+    rdfs:range xsd:double ;
+    rdfs:comment "The score on which ISDB ranks its candidates once the taxonomic and consistency rewards are applied." .
+
+:reference a rdf:Property ;
+    rdfs:label "reference" ;
+    rdfs:domain :Comparison ;
+    rdfs:comment "The page of the MassBank record." .
+
+:referenceUsi a rdf:Property ;
+    rdfs:label "reference USI" ;
+    rdfs:domain :Comparison ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Universal Spectrum Identifier of the MassBank record, resolvable by GNPS2." .
+
+:referenceTitle a rdf:Property ;
+    rdfs:label "reference title" ;
+    rdfs:domain :Comparison ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Title of the MassBank record, naming the compound, the instrument type, the collision energy and the ion." .
+
+:referenceLicence a rdf:Property ;
+    rdfs:label "reference licence" ;
+    rdfs:domain :Comparison ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Licence of the MassBank record." .
+
+:cosine a rdf:Property ;
+    rdfs:label "cosine" ;
+    rdfs:domain :Comparison ;
+    rdfs:range xsd:double ;
+    rdfs:comment "Cosine similarity of the two spectra on square-rooted intensities, fragments paired within 0.1 m/z, peaks from 17 m/z below the precursor upwards left out." .
+
+:matchedPeaks a rdf:Property ;
+    rdfs:label "matched peaks" ;
+    rdfs:domain :Comparison ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of fragments the two spectra share." .
 
 :usi a rdf:Property ;
     rdfs:label "spectrum USI" ;
@@ -139,12 +246,6 @@
     rdfs:domain :Feature ;
     rdfs:range xsd:double ;
     rdfs:comment "In minutes." .
-
-:annotatedBy a rdf:Property ;
-    rdfs:label "annotated by" ;
-    rdfs:domain :Feature ;
-    rdfs:range xsd:string ;
-    rdfs:comment "The tool that proposed the structure, SIRIUS or ISDB." .
 
 :sample a rdf:Property ;
     rdfs:label "sample" ;
