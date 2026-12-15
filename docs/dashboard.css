@@ -856,9 +856,33 @@ footer p {
   font-size: 0.72rem;
 }
 
+.source {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 0.2em;
+}
+
+.source:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
 .plants .source {
   flex: none;
   color: var(--accent);
-  font-size: 0.78rem;
   font-style: normal;
+}
+
+main > .legend {
+  max-width: 60rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.82rem;
 }

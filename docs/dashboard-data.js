@@ -22,6 +22,14 @@ const SCORES = {
 const SPECTRUM_RESOLVER = "https://metabolomics-usi.gnps2.org";
 const LCMS_DASHBOARD = "https://dashboard.gnps2.org/";
 const PUBMED_NUMBER = /PMID (\d+)/g;
+const ENPKG_RESOURCE = "https://enpkg.commons-lab.org/graphdb/resource";
+const ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/";
+const PLANTMETWIKI_ENDPOINT = "https://plantmetwiki.bioinformatics.nl/sparql";
+const PLANTMETWIKI_PREFIXES = `PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+`;
 
 /** URL of the 2D drawing of a SMILES, served as SVG by the naturalproducts.net cheminformatics API. */
 export function depictionUrl(smiles, size) {
@@ -125,6 +133,48 @@ export function evidenceOf({ level, reported, features }) {
       : { met: false, text: "Not annotated in the ENPKG extracts of this taxon" },
   ];
   return { stars: lines.filter((line) => line.met).length, lines };
+}
+
+/** URL of the page of the ENPKG workbench on a structure, the node its annotations point to. */
+export function enpkgStructureUrl(firstBlock) {
+  return `${ENPKG_RESOURCE}?${new URLSearchParams({ repositoryId: "ENPKG", uri: ENPKG_NAMESPACE + firstBlock })}`;
+}
+
+/** URL of the page of the ENPKG workbench listing what points to the Wikidata item of a taxon, its raw materials. */
+export function enpkgTaxonUrl(wikidata) {
+  return `${ENPKG_RESOURCE}?${new URLSearchParams({ repositoryId: "ENPKG", uri: wikidata, role: "object" })}`;
+}
+
+/** URL asking the PlantMetWiki endpoint, as a web page, for the pathways of a metabolite and the taxa they are recorded for. */
+export function plantmetwikiMetaboliteUrl(inchikey) {
+  return plantmetwikiResults(`SELECT DISTINCT ?pathway ?title ?recordedFor
+WHERE {
+  <https://identifiers.org/inchikey/${inchikey}> dcterms:isPartOf ?pathway .
+  ?pathway a wp:Pathway ;
+           dc:title ?title .
+  OPTIONAL {
+    ?node dcterms:isPartOf ?pathway ;
+          wp:organism ?taxon .
+    GRAPH <http://rdf-plantmetwiki.bioinformatics.nl/graph/ncbitaxon> { ?taxon rdfs:label ?recordedFor }
+  }
+}
+ORDER BY ?title ?recordedFor`);
+}
+
+/** URL asking the PlantMetWiki endpoint, as a web page, for the pathways recorded for a taxon, given by its NCBITaxon IRI. */
+export function plantmetwikiTaxonUrl(taxon) {
+  return plantmetwikiResults(`SELECT DISTINCT ?pathway ?title
+WHERE {
+  ?node wp:organism <${taxon}> ;
+        dcterms:isPartOf ?pathway .
+  ?pathway a wp:Pathway ;
+           dc:title ?title .
+}
+ORDER BY ?title`);
+}
+
+function plantmetwikiResults(query) {
+  return `${PLANTMETWIKI_ENDPOINT}?${new URLSearchParams({ query: PLANTMETWIKI_PREFIXES + query, format: "text/html" })}`;
 }
 
 /** URL of the found in taxon statements (P703) of a Wikidata item, each with its references. */

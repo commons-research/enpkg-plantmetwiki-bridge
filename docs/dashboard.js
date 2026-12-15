@@ -6,6 +6,8 @@ import {
   compoundOf,
   depictionUrl,
   descriptionParts,
+  enpkgStructureUrl,
+  enpkgTaxonUrl,
   evidenceOf,
   featuresOf,
   foundInTaxonUrl,
@@ -15,6 +17,8 @@ import {
   mirrorImageUrl,
   mirrorPageUrl,
   pageOf,
+  plantmetwikiMetaboliteUrl,
+  plantmetwikiTaxonUrl,
   spectrumImageUrl,
   spectrumPageUrl,
   taxaOf,
@@ -227,6 +231,11 @@ function wikidataLink(item, title) {
   return link;
 }
 
+/** A small external link that opens a molecule or a taxon in one of the two source graphs. */
+function sourceLink(label, href, title) {
+  return node("a", { class: "source", href, target: "_blank", rel: "noopener", title, text: `${label} ↗` });
+}
+
 /** The Wikidata link of a metabolite and its note, empty when Wikidata holds no item for it. */
 function metaboliteWikidata(metabolite) {
   if (!metabolite.wikidata) return [];
@@ -255,15 +264,20 @@ function evidenceStars(evidence, context = "") {
 }
 
 /** In how many ENPKG taxa a structure is annotated, the measure the widespread structures are hidden on. */
-function spreadLine(annotatedInTaxa) {
-  return node("p", {
-    class: "spread",
-    title: "Number of ENPKG taxa with a feature annotated as this structure. A structure annotated in most taxa says little about a pathway.",
-    text:
+function spreadLine(annotatedInTaxa, extra = []) {
+  return node(
+    "p",
+    {
+      class: "spread",
+      title: "Number of ENPKG taxa with a feature annotated as this structure. A structure annotated in most taxa says little about a pathway.",
+    },
+    [
       annotatedInTaxa > 0
         ? `annotated in ${annotatedInTaxa.toLocaleString("en-US")} of ${state.enpkgTaxa.toLocaleString("en-US")} ENPKG taxa`
         : "annotated in no ENPKG taxon",
-  });
+      ...extra,
+    ],
+  );
 }
 
 function featuresButton(taxon, structure, count) {
@@ -518,17 +532,30 @@ function renderCompound(firstBlock) {
           "ul",
           { class: "names title" },
           compound.metabolites.map((metabolite) =>
-            node("li", {}, [node("span", { text: metabolite.name }), ...metaboliteWikidata(metabolite), node("span", { class: "key", text: metabolite.inchikey })]),
+            node("li", {}, [
+              node("span", { text: metabolite.name }),
+              ...metaboliteWikidata(metabolite),
+              " ",
+              sourceLink("PlantMetWiki", plantmetwikiMetaboliteUrl(metabolite.inchikey), `The pathways of ${metabolite.name} in the PlantMetWiki endpoint`),
+              node("span", { class: "key", text: metabolite.inchikey }),
+            ]),
           ),
         ),
         node("p", {
           class: "lead",
           text: `One structure without stereochemistry, in ${compound.pathways.length} PlantMetWiki pathway${compound.pathways.length > 1 ? "s" : ""}, annotated in ${plants.length} of the plants shared with PlantMetWiki.`,
         }),
-        spreadLine(compound.annotatedInTaxa),
+        spreadLine(compound.annotatedInTaxa, [
+          " ",
+          sourceLink("ENPKG", enpkgStructureUrl(firstBlock), "This structure in the ENPKG graph, where annotations point to it"),
+        ]),
       ]),
     ]),
-    node("h3", { text: "Annotated in" }),
+    node("h3", { text: "Annotated in these ENPKG plants" }),
+    node("p", {
+      class: "legend",
+      text: `Plants of ENPKG with a feature annotated as this structure in their extracts. ${HYPOTHESIS} marks a plant for which PlantMetWiki holds the structure in a pathway of another species of the genus only.`,
+    }),
     plants.length === 0
       ? node("p", { class: "legend", text: "No ENPKG extract of the matched plants carries a feature annotated as this structure." })
       : node(
@@ -540,14 +567,11 @@ function renderCompound(firstBlock) {
               ...(taxon.level === "genus" ? [hypothesisTag("In a pathway of another species of the genus")] : []),
               ...(reportedOn.has(taxon.iri)
                 ? [
-                    node("a", {
-                      class: "source",
-                      href: foundInTaxonUrl(reportedOn.get(taxon.iri)),
-                      target: "_blank",
-                      rel: "noopener",
-                      title: "The found in taxon statements of the Wikidata item, with their references",
-                      text: "literature",
-                    }),
+                    sourceLink(
+                      "literature",
+                      foundInTaxonUrl(reportedOn.get(taxon.iri)),
+                      "The found in taxon statements of the Wikidata item, with their references",
+                    ),
                   ]
                 : []),
               evidenceStars(evidenceOf(taxon)),
@@ -555,13 +579,20 @@ function renderCompound(firstBlock) {
             ]),
           ),
         ),
-    node("h3", { text: "Pathways" }),
+    node("h3", { text: "PlantMetWiki pathways holding it" }),
+    node("p", {
+      class: "legend",
+      text: "The taxa named under a pathway are those of PlantMetWiki, which records a gene or protein of the pathway for them. Only the taxa matched to an ENPKG plant, as the same species or through the genus, are listed. Each name opens its pathways in the PlantMetWiki endpoint.",
+    }),
     ...compound.pathways.map((pathway) =>
       node("section", { class: "pathway" }, [
         node("h4", {}, [node("a", { href: pathway.iri, text: pathway.title })]),
         node("p", { class: "legend" }, [
           "Recorded by PlantMetWiki for ",
-          ...pathway.recordedFor.flatMap((taxon, index) => [index > 0 ? ", " : "", node("a", { href: taxon.iri, text: taxon.name })]),
+          ...pathway.recordedFor.flatMap((taxon, index) => [
+            index > 0 ? ", " : "",
+            node("a", { href: plantmetwikiTaxonUrl(taxon.iri), target: "_blank", rel: "noopener", text: taxon.name }),
+          ]),
         ]),
         aboutPathway(pathway),
       ]),
@@ -660,7 +691,13 @@ function renderTaxon(taxon) {
       }));
     sections.replaceChildren(
       ...shown.map((match) => {
-        const source = node("a", { href: match.plantmetwikiTaxon, text: match.plantmetwikiName });
+        const source = node("a", {
+          href: plantmetwikiTaxonUrl(match.plantmetwikiTaxon),
+          target: "_blank",
+          rel: "noopener",
+          title: `The pathways of ${match.plantmetwikiName} in the PlantMetWiki endpoint`,
+          text: `${match.plantmetwikiName} ↗`,
+        });
         const heading =
           match.level === "species"
             ? node("h3", {}, ["Pathways PlantMetWiki records for this species, as ", source])
@@ -696,7 +733,13 @@ function renderTaxon(taxon) {
   }
   element("view").replaceChildren(
     node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]),
-    node("h2", {}, [node("em", { text: taxon.name }), " ", wikidataLink(taxon.wikidata, `${taxon.name} in Wikidata`)]),
+    node("h2", {}, [
+      node("em", { text: taxon.name }),
+      " ",
+      wikidataLink(taxon.wikidata, `${taxon.name} in Wikidata`),
+      " ",
+      sourceLink("ENPKG", enpkgTaxonUrl(taxon.wikidata), `The raw materials of ${taxon.name} in the ENPKG graph`),
+    ]),
     node("p", { class: "lead" }, [
       ...counts,
       `ENPKG holds ${taxon.annotatedFeatures.toLocaleString("en-US")} annotated features for this taxon.`,
