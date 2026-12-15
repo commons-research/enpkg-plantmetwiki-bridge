@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ENPKG and PlantMetWiki, pathway metabolites annotated per species</title>
+    <meta name="description" content="Browse the PlantMetWiki pathway metabolites that ENPKG annotated in extracts of the same plant species.">
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <header>
+      <h1>ENPKG × PlantMetWiki</h1>
+      <p id="totals">Loading the graph and its query engine (about 3 MB, cached afterwards)…</p>
+      <noscript><p>This page needs JavaScript. The data is also available as tables in the repository.</p></noscript>
+    </header>
+    <div class="layout">
+      <nav aria-label="Species">
+        <input id="taxon-filter" type="search" placeholder="Filter species" aria-label="Filter species">
+        <label class="toggle"><input id="only-with-hits" type="checkbox"> With annotated structures only</label>
+        <p class="legend">annotated / pathway structures</p>
+        <ul id="taxa"></ul>
+      </nav>
+      <main id="view"></main>
+    </div>
+    <footer>
+      <p>
+        Pathways and metabolites from PlantCyc 17.0.0 (Plant Metabolic Network), served as RDF by
+        <a href="https://plantmetwiki.bioinformatics.nl/">PlantMetWiki</a>. Annotations from
+        <a href="https://enpkg.commons-lab.org/graphdb/">ENPKG</a>, computed by SIRIUS and ISDB, compared without stereochemistry.
+        Structures drawn by the <a href="https://api.naturalproducts.net/latest/docs">naturalproducts.net cheminformatics API</a>.
+      </p>
+      <p>
+        The data is one <a href="https://github.com/caviri/rete">rete</a> file, <a href="survey.rete">survey.rete</a>, queried in this page with SPARQL.
+        <a href="https://caviri.github.io/rete/docs/playground.html#url=https://commons-research.github.io/enpkg-plantmetwiki-bridge/survey.rete&amp;mode=sparql">Query it yourself in the rete playground</a>,
+        read its <a href="vocab.ttl">vocabulary</a>, or see the
+        <a href="https://github.com/commons-research/enpkg-plantmetwiki-bridge">code and method</a>.
+      </p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/rete-graph@0.8.1/dist/rete-graph.min.js"></script>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
