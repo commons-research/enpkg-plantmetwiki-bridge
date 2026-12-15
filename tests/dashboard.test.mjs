@@ -16,11 +16,14 @@ import {
   matchesOf,
   mirrorImageUrl,
   mirrorPageUrl,
+  SPREAD_POSITIONS,
   pageOf,
   plantmetwikiMetaboliteUrl,
   plantmetwikiTaxonUrl,
   spectrumImageUrl,
   spectrumPageUrl,
+  spreadCaption,
+  spreadCeiling,
   taxaOf,
 } from "../docs/dashboard-data.js";
 
@@ -199,6 +202,20 @@ test("galleryView hides hypotheses and widespread structures, and ranks by the b
     ["scopolamine", "Datura stramonium", 3, ["Datura stramonium"]],
     ["(S)-atropine", "Datura stramonium", 2, ["Datura stramonium"]],
   ]);
+});
+
+test("spreadCeiling hides nothing at the first slider position and tightens with each step", () => {
+  assert.equal(spreadCeiling(0), Infinity);
+  const ceilings = Array.from({ length: SPREAD_POSITIONS }, (_, position) => spreadCeiling(position));
+  assert.ok(ceilings.every((ceiling, position) => position === 0 || ceiling < ceilings[position - 1]));
+  assert.equal(ceilings.at(-1), 1);
+  assert.ok(ceilings.includes(10));
+});
+
+test("spreadCaption says in plain words what the slider keeps", () => {
+  assert.equal(spreadCaption(Infinity, 1023), "All structures are shown, however many of the 1,023 ENPKG plants they are annotated in.");
+  assert.equal(spreadCaption(10, 1023), "Only structures annotated in 10 or fewer of the 1,023 ENPKG plants are shown.");
+  assert.equal(spreadCaption(1, 1023), "Only structures annotated in a single one of the 1,023 ENPKG plants are shown.");
 });
 
 test("ENPKG links open the GraphDB workbench on the ENPKG repository", () => {
