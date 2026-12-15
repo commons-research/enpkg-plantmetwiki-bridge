@@ -1,0 +1,115 @@
+# Endpoint ENPKG, federated with PlantMetWiki.
+# Metabolites of the pathways PlantMetWiki records for the matched taxa, against the
+# LC-MS features ENPKG annotated in extracts of the ENPKG taxon.
+# Structures are compared on the first block of the InChIKey (connectivity only), which is
+# what MS annotation resolves.
+# featuresSameStructure counts features annotated as the pathway metabolite itself.
+# featuresSameClass counts features annotated as any structure of the same NPClassifier class.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?enpkgTaxon ?matchLevel ?plantmetwikiTaxon ?pathwayTitle ?metaboliteLabel ?inchikey ?npcClass
+       (COUNT(DISTINCT ?sameStructureFeature) AS ?featuresSameStructure)
+       (COUNT(DISTINCT ?sameClassFeature) AS ?featuresSameClass)
+       (COUNT(DISTINCT ?sameClassStructure) AS ?structuresSameClass)
+WHERE {
+  VALUES (?wikidata ?plantmetwikiTaxon ?matchLevel) {
+    (<http://www.wikidata.org/entity/Q163522> <http://purl.obolibrary.org/obo/NCBITaxon_3625> "species")
+    (<http://www.wikidata.org/entity/Q23485> <http://purl.obolibrary.org/obo/NCBITaxon_4679> "species")
+    (<http://www.wikidata.org/entity/Q23400> <http://purl.obolibrary.org/obo/NCBITaxon_4682> "species")
+    (<http://www.wikidata.org/entity/Q42285> <http://purl.obolibrary.org/obo/NCBITaxon_4683> "species")
+    (<http://www.wikidata.org/entity/Q683404> <http://purl.obolibrary.org/obo/NCBITaxon_54796> "species")
+    (<http://www.wikidata.org/entity/Q1308044> <http://purl.obolibrary.org/obo/NCBITaxon_35608> "species")
+    (<http://www.wikidata.org/entity/Q156091> <http://purl.obolibrary.org/obo/NCBITaxon_33113> "species")
+    (<http://www.wikidata.org/entity/Q26726> <http://purl.obolibrary.org/obo/NCBITaxon_3483> "species")
+    (<http://www.wikidata.org/entity/Q1380> <http://purl.obolibrary.org/obo/NCBITaxon_4072> "species")
+    (<http://www.wikidata.org/entity/Q147096> <http://purl.obolibrary.org/obo/NCBITaxon_43166> "species")
+    (<http://www.wikidata.org/entity/Q312265> <http://purl.obolibrary.org/obo/NCBITaxon_43366> "species")
+    (<http://www.wikidata.org/entity/Q11291736> <http://purl.obolibrary.org/obo/NCBITaxon_3442> "species")
+    (<http://www.wikidata.org/entity/Q81602> <http://purl.obolibrary.org/obo/NCBITaxon_3656> "species")
+    (<http://www.wikidata.org/entity/Q42562> <http://purl.obolibrary.org/obo/NCBITaxon_136217> "species")
+    (<http://www.wikidata.org/entity/Q30959> <http://purl.obolibrary.org/obo/NCBITaxon_4076> "species")
+    (<http://www.wikidata.org/entity/Q157555> <http://purl.obolibrary.org/obo/NCBITaxon_4164> "species")
+    (<http://www.wikidata.org/entity/Q2043064> <http://purl.obolibrary.org/obo/NCBITaxon_97234> "species")
+    (<http://www.wikidata.org/entity/Q41505> <http://purl.obolibrary.org/obo/NCBITaxon_32224> "species")
+    (<http://www.wikidata.org/entity/Q160578> <http://purl.obolibrary.org/obo/NCBITaxon_4307> "species")
+    (<http://www.wikidata.org/entity/Q160578> <http://purl.obolibrary.org/obo/NCBITaxon_4307> "species")
+    (<http://www.wikidata.org/entity/Q43284> <http://purl.obolibrary.org/obo/NCBITaxon_3311> "species")
+    (<http://www.wikidata.org/entity/Q1196166> <http://purl.obolibrary.org/obo/NCBITaxon_74613> "species")
+    (<http://www.wikidata.org/entity/Q310124> <http://purl.obolibrary.org/obo/NCBITaxon_29729> "species")
+    (<http://www.wikidata.org/entity/Q11577> <http://purl.obolibrary.org/obo/NCBITaxon_4513> "species")
+    (<http://www.wikidata.org/entity/Q159219> <http://purl.obolibrary.org/obo/NCBITaxon_23110> "species")
+    (<http://www.wikidata.org/entity/Q162117> <http://purl.obolibrary.org/obo/NCBITaxon_35883> "species")
+    (<http://www.wikidata.org/entity/Q46871> <http://purl.obolibrary.org/obo/NCBITaxon_51240> "species")
+    (<http://www.wikidata.org/entity/Q35905> <http://purl.obolibrary.org/obo/NCBITaxon_3866> "species")
+    (<http://www.wikidata.org/entity/Q45108> <http://purl.obolibrary.org/obo/NCBITaxon_4006> "species")
+    (<http://www.wikidata.org/entity/Q15592453> <http://purl.obolibrary.org/obo/NCBITaxon_34254> "species")
+    (<http://www.wikidata.org/entity/Q158596> <http://purl.obolibrary.org/obo/NCBITaxon_47082> "species")
+    (<http://www.wikidata.org/entity/Q161426> <http://purl.obolibrary.org/obo/NCBITaxon_4530> "species")
+    (<http://www.wikidata.org/entity/Q182881> <http://purl.obolibrary.org/obo/NCBITaxon_4054> "species")
+    (<http://www.wikidata.org/entity/Q50846435> <http://purl.obolibrary.org/obo/NCBITaxon_59788> "species")
+    (<http://www.wikidata.org/entity/Q1044186> <http://purl.obolibrary.org/obo/NCBITaxon_77912> "species")
+    (<http://www.wikidata.org/entity/Q43084> <http://purl.obolibrary.org/obo/NCBITaxon_13216> "species")
+    (<http://www.wikidata.org/entity/Q3025990> <http://purl.obolibrary.org/obo/NCBITaxon_122308> "species")
+    (<http://www.wikidata.org/entity/Q257757> <http://purl.obolibrary.org/obo/NCBITaxon_28511> "species")
+    (<http://www.wikidata.org/entity/Q158469> <http://purl.obolibrary.org/obo/NCBITaxon_39358> "species")
+    (<http://www.wikidata.org/entity/Q157763> <http://purl.obolibrary.org/obo/NCBITaxon_102107> "species")
+    (<http://www.wikidata.org/entity/Q15198502> <http://purl.obolibrary.org/obo/NCBITaxon_3893> "species")
+    (<http://www.wikidata.org/entity/Q13188> <http://purl.obolibrary.org/obo/NCBITaxon_22663> "species")
+    (<http://www.wikidata.org/entity/Q7224565> <http://purl.obolibrary.org/obo/NCBITaxon_3726> "species")
+    (<http://www.wikidata.org/entity/Q1109580> <http://purl.obolibrary.org/obo/NCBITaxon_137221> "species")
+    (<http://www.wikidata.org/entity/Q133617> <http://purl.obolibrary.org/obo/NCBITaxon_74647> "species")
+    (<http://www.wikidata.org/entity/Q803769> <http://purl.obolibrary.org/obo/NCBITaxon_65409> "species")
+    (<http://www.wikidata.org/entity/Q3205665> <http://purl.obolibrary.org/obo/NCBITaxon_88036> "species")
+    (<http://www.wikidata.org/entity/Q267749> <http://purl.obolibrary.org/obo/NCBITaxon_3999> "species")
+    (<http://www.wikidata.org/entity/Q7540> <http://purl.obolibrary.org/obo/NCBITaxon_4111> "species")
+    (<http://www.wikidata.org/entity/Q31795573> <http://purl.obolibrary.org/obo/NCBITaxon_49840> "species")
+    (<http://www.wikidata.org/entity/Q847006> <http://purl.obolibrary.org/obo/NCBITaxon_3677> "species")
+    (<http://www.wikidata.org/entity/Q161098> <http://purl.obolibrary.org/obo/NCBITaxon_4565> "species")
+    (<http://www.wikidata.org/entity/Q380279> <http://purl.obolibrary.org/obo/NCBITaxon_3914> "species")
+    (<http://www.wikidata.org/entity/Q24851904> <http://purl.obolibrary.org/obo/NCBITaxon_101473> "species")
+    (<http://www.wikidata.org/entity/Q11575> <http://purl.obolibrary.org/obo/NCBITaxon_4577> "species")
+    (<http://www.wikidata.org/entity/Q35625> <http://purl.obolibrary.org/obo/NCBITaxon_94328> "species")
+    (<http://www.wikidata.org/entity/Q60980> <http://purl.obolibrary.org/obo/NCBITaxon_311405> "species")
+  }
+  SERVICE <https://plantmetwiki.bioinformatics.nl/sparql> {
+    SELECT DISTINCT ?plantmetwikiTaxon ?pathwayTitle ?metabolite ?metaboliteLabel
+    WHERE {
+      ?node wp:organism ?plantmetwikiTaxon ;
+            dcterms:isPartOf ?pathway .
+      ?pathway a wp:Pathway ;
+               dc:title ?pathwayTitle .
+      ?metabolite a wp:Metabolite ;
+                  dcterms:isPartOf ?pathway ;
+                  rdfs:label ?metaboliteLabel .
+      FILTER(STRSTARTS(STR(?metabolite), "https://identifiers.org/inchikey/"))
+    }
+  }
+  BIND(STRAFTER(STR(?metabolite), "https://identifiers.org/inchikey/") AS ?inchikey)
+  BIND(IRI(CONCAT(STR(enpkg:), SUBSTR(?inchikey, 1, 14))) AS ?pathwayStructure)
+  {
+    SELECT DISTINCT ?wikidata ?enpkgTaxon
+    WHERE { ?anyMaterial enpkg:has_wd_id ?wikidata ; enpkg:submitted_taxon ?enpkgTaxon }
+  }
+  OPTIONAL {
+    ?sameStructureMaterial enpkg:has_wd_id ?wikidata ;
+      enpkg:submitted_taxon ?enpkgTaxon ;
+      enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?sameStructureFeature .
+    ?sameStructureFeature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?sameStructureAnnotation .
+    ?sameStructureAnnotation enpkg:has_InChIkey2D ?pathwayStructure .
+  }
+  OPTIONAL {
+    ?pathwayStructure enpkg:has_npc_class ?npcClass .
+    ?sameClassMaterial enpkg:has_wd_id ?wikidata ;
+      enpkg:submitted_taxon ?enpkgTaxon ;
+      enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?sameClassFeature .
+    ?sameClassFeature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?sameClassAnnotation .
+    ?sameClassAnnotation enpkg:has_InChIkey2D ?sameClassStructure .
+    ?sameClassStructure enpkg:has_npc_class ?npcClass .
+  }
+}
+GROUP BY ?enpkgTaxon ?matchLevel ?plantmetwikiTaxon ?pathwayTitle ?metaboliteLabel ?inchikey ?npcClass
+ORDER BY ?enpkgTaxon ?pathwayTitle ?metaboliteLabel ?npcClass

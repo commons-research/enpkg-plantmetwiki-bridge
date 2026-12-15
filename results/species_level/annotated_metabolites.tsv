@@ -1,0 +1,75 @@
+enpkg_taxon	inchikey_first_block	metabolites	features	pathways
+Allium cepa	OVSQVDMCBVZWGM	quercetin-3-O-β-D-glucoside	2	flavonol acylglucoside biosynthesis III-quercetin derivatives | flavonol glucosylation I | quercetin gentiotetraside biosynthesis | quercetin glucoside biosynthesis (Allium) | quercetin glycoside biosynthesis (Arabidopsis) | quercetin triglucoside biosynthesis | rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Allium cepa	REFJWTPEDVJJIY	quercetin	4	eupatolitin 3-O-glucoside biosynthesis | flavonol acylglucoside biosynthesis III-quercetin derivatives | flavonol glucosylation I | quercetin gentiotetraside biosynthesis | quercetin glucoside biosynthesis (Allium) | quercetin glucoside degradation (Allium) | quercetin glycoside biosynthesis (Arabidopsis) | quercetin triglucoside biosynthesis | rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Allium sativum	XUHLIQGRKRUKPH	alliin	1	alliin metabolism | superpathway of Allium flavor precursors
+Argemone mexicana	BHLYRWXGMIUIHG	(S)-reticuline	1	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | noscapine biosynthesis | sanguinarine and macarpine biosynthesis
+Argemone mexicana	GPTFURBXHJWNHR	protopine	2	sanguinarine and macarpine biosynthesis
+Argemone mexicana	HYBRYAPKQCZIAE	allocryptopine	3	chelerythrine biosynthesis
+Argemone mexicana	INVGWHRKADIJHF	sanguinarine	5	sanguinarine and macarpine biosynthesis
+Argemone mexicana	LLEJIEBFSOEYIV	chelerythrine	5	chelerythrine biosynthesis
+Argemone mexicana	PQECCKIOFCWGRJ	(S)-nandinine	1	sanguinarine and macarpine biosynthesis
+Argemone mexicana	RTVFIUBAXAZKSU	dihydromacarpine	1	sanguinarine and macarpine biosynthesis
+Argemone mexicana	UXYJCYXWJGAKQY	(S)-stylopine	2	coptisine biosynthesis | sanguinarine and macarpine biosynthesis
+Argemone mexicana	VZTUIEROBZXUFA	(S)-canadine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis
+Argemone mexicana	YBHILYKTIRIUTE	berberine	2	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | noscapine biosynthesis | sanguinarine and macarpine biosynthesis
+Artemisia annua	BBMLTTOFEBDQIR	8-epi-inunolide | inunolide	1	costunolide biosynthesis
+Atropa belladonna	RKUNBYITZUJHSG	(S)-atropine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Capsicum annuum	CDOSHBSSFJOMGT	(3R)-linalool | (3S)-linalool	1	(3R)-linalool biosynthesis | (3S)-linalool biosynthesis | linalool biosynthesis I | superpathway of linalool biosynthesis
+Capsicum annuum	COLNVLDHVKWLRT	L-phenylalanine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis
+Citrus aurantium	AIONOLUJZLIMTK	(2S)-hesperetin	1	hesperitin glycoside biosynthesis
+Citrus aurantium	DLIKSSGEMUFQOK	prunin	1	naringenin glycoside biosynthesis
+Citrus aurantium	FTVWIRXFELQLPI	(2S)-naringenin	2	naringenin glycoside biosynthesis
+Citrus aurantium	HXTFHSYLYXVTHC	narirutin	1	naringenin glycoside biosynthesis
+Coptis japonica	AEQDJSLRWYMAQI	(S)-tetrahydropalmatine	1	palmatine biosynthesis
+Coptis japonica	ALZAZMCIBRHMFF	dihydrochelerythrine	2	chelerythrine biosynthesis
+Coptis japonica	BOKVLBSSPUTWLV	(S)-N-methylcoclaurine	1	(S)-reticuline biosynthesis I
+Coptis japonica	KDFKJOFJHSVROC	(S)-tetrahydrocolumbamine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Coptis japonica	MXTLAHSTUOXGQF	jatrorrhizine	1	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Coptis japonica	YYFOFDHQVIODOQ	columbamine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Curcuma longa	YXAKCQIIROBKOP	bisdemethoxycurcumin	5	RXN-11223 | curcuminoid biosynthesis
+Curcuma longa	ZIUSSTSXXLLKKK	curcumin	3	RXN-11226 | curcuminoid biosynthesis
+Curcuma longa	ZJUKTBDSGOFHSH	S-adenosyl-L-homocysteine	2	curcuminoid biosynthesis
+Datura stramonium	FNRXUEYLFZLOEZ	littorine	4	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	RKUNBYITZUJHSG	(S)-atropine	4	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	STECJAGHUSJQJN	scopolamine	6	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	WTQYWNWRJNXDEG	(6S)-hydroxyhyoscyamine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Digitalis purpurea	CERUVRSAHAFOLZ	digitoxigenin didigitoxoside	1	cardenolide glucosides biosynthesis
+Eriobotrya japonica	CWVRJTMFETXNAD	chlorogenate	2	monolignol biosynthesis
+Ginkgo biloba	IYRMWMYZSQPJKC	kaempferol	2	flavonoid biosynthesis (in equisetum) | flavonol biosynthesis | superpathway of flavones and derivatives biosynthesis
+Ginkgo biloba	IZQSVPBOUDKVDZ	isorhamnetin	1	superpathway of flavones and derivatives biosynthesis
+Ginkgo biloba	REFJWTPEDVJJIY	quercetin	2	flavonoid biosynthesis (in equisetum) | flavonol biosynthesis | rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Hordeum vulgare	AKIHYQWCLCDMMI	4-coumaroylagmatine	2	hordatine biosynthesis
+Linum usitatissimum	SBLKVIQSIHEQOF	α,ω-9Z-octadecenedioate	1	suberin monomers biosynthesis
+Melilotus albus	CJBDUOMQLFKVQC	melilotate	6	coumarin metabolism (to melilotic acid)
+Melilotus albus	PMOWTIHVNWZYFI	cis-2-coumarate | trans-2-coumarate	2	coumarin biosynthesis (via 2-coumarate)
+Melilotus albus	VMUXSMXIQBNMGZ	3,4-dihydrocoumarin	7	coumarin metabolism (to melilotic acid)
+Melilotus albus	ZYGHJZDHTFUPRJ	coumarin	1	coumarin biosynthesis (via 2-coumarate) | coumarin metabolism (to melilotic acid)
+Oryza sativa	DTOSIQBPPRVQHS	α-linolenate	1	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Panax ginseng	GZYPWOGIYAIIPV	ginsenoside Rb1	2	ginsenosides biosynthesis
+Panax ginseng	RLDVZILFNVRJTL	ginsenoside Rd	2	ginsenosides biosynthesis
+Piper nigrum	MXXWOMGUGJBKIW	piperine	2	piperine biosynthesis
+Plumbago indica	MXAXVWCKFBLVSU	1,8-dihydroxy-3-methylnaphthalene	1	plumbagin biosynthesis
+Pogostemon cablin	YHAJBLWYOIUHHM	δ-guaiene	1	δ-guaiene biosynthesis
+Pueraria montana var. lobata	HKQYGTCOTHHOMP	formononetin	2	formononetin biosynthesis | superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana var. lobata	LNIQZRIHAMVRJA	isoformononetin	1	isoflavonoid biosynthesis I
+Pueraria montana var. lobata	TZBJGXHYKVUXJN	genistein	5	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana var. lobata	WUADCCWRTIWANL	biochanin-A	1	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana var. lobata	ZQSIJRDFPHDXIC	daidzein	3	formononetin biosynthesis | isoflavonoid biosynthesis I | superpathway of pterocarpan biosynthesis (via daidzein) | superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana var. lobata	ZZAJQOPSWWVMBI	calycosin	2	superpathway of pterocarpan biosynthesis (via formononetin)
+Scutellaria baicalensis	FXNFHKRTJBSTCS	baicalein	3	baicalein degradation (hydrogen peroxide detoxification) | baicalein metabolism
+Scutellaria baicalensis	IKIIZLYTISPENI	baicalin	2	baicalein degradation (hydrogen peroxide detoxification) | baicalein metabolism
+Scutellaria baicalensis	RTIXKCRFFJGDFG	chrysin	1	baicalein metabolism
+Scutellaria baicalensis	XLTFNNCXVBYBSX	wogonin	2	wogonin metabolism
+Solanum melongena	HVYWMOMLDIMFJA	cholesterol	2	superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum melongena	KWVISVAMQJWJSZ	dehydrotomatidine | solasodine	16	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum melongena	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	11	superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum melongena	XMLLJGHZPHTUKK	solasodine 3-O-β-D-galactoside | solasodine 3-O-β-D-glucoside	4	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum melongena	XYNPYHXGMWJBLV	soladulcidine | tomatidine	3	superpathway of glycoalkaloid metabolism (Solanaceae)
+Sophora flavescens	LPEPZZAVFJPLNZ	sophoraflavanone B	1	sophoraflavanone G biosynthesis
+Sophora flavescens	VBOYLFNGTSLAAZ	leachianone G	1	sophoraflavanone G biosynthesis
+Sophora flavescens	XRYVAQQLDYTHCL	sophoraflavanone G	1	sophoraflavanone G biosynthesis
+Triticum aestivum	XHMJOUIAFHJHBW	D-glucosamine 6-phosphate	1	UDP-N-acetyl-D-glucosamine biosynthesis II
+Zingiber officinale	NLDDIKRKFXEWBK	6-gingerol	4	6-gingerol biosynthesis
+Zingiber officinale	QYRSUDCXGPMNSS	1-(3,4-dihydroxyphenyl)-5-hydroxy-3-decanone	1	6-gingerol biosynthesis
+Zingiber officinale	XMRKUJJDDKYUHV	(+)-germacrene A	1	germacrene biosynthesis
+Zingiber zerumbet	GIHNTRQPEMKFKO	zerumbone	4	zerumbone biosynthesis

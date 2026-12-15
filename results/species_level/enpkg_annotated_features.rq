@@ -1,0 +1,18 @@
+# Endpoint ENPKG.
+# Number of LC-MS features carrying a structural annotation (SIRIUS or ISDB), per taxon.
+# It bounds how many pathway metabolites can be found in the extracts of that taxon.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+
+SELECT ?wikidata ?taxon (COUNT(DISTINCT ?feature) AS ?annotatedFeatures)
+WHERE {
+  VALUES ?wikidata { <http://www.wikidata.org/entity/Q1044186> <http://www.wikidata.org/entity/Q1109580> <http://www.wikidata.org/entity/Q11291736> <http://www.wikidata.org/entity/Q11575> <http://www.wikidata.org/entity/Q11577> <http://www.wikidata.org/entity/Q1196166> <http://www.wikidata.org/entity/Q1308044> <http://www.wikidata.org/entity/Q13188> <http://www.wikidata.org/entity/Q133617> <http://www.wikidata.org/entity/Q1380> <http://www.wikidata.org/entity/Q147096> <http://www.wikidata.org/entity/Q15198502> <http://www.wikidata.org/entity/Q15592453> <http://www.wikidata.org/entity/Q156091> <http://www.wikidata.org/entity/Q157555> <http://www.wikidata.org/entity/Q157763> <http://www.wikidata.org/entity/Q158469> <http://www.wikidata.org/entity/Q158596> <http://www.wikidata.org/entity/Q159219> <http://www.wikidata.org/entity/Q160578> <http://www.wikidata.org/entity/Q161098> <http://www.wikidata.org/entity/Q161426> <http://www.wikidata.org/entity/Q162117> <http://www.wikidata.org/entity/Q163522> <http://www.wikidata.org/entity/Q182881> <http://www.wikidata.org/entity/Q2043064> <http://www.wikidata.org/entity/Q23400> <http://www.wikidata.org/entity/Q23485> <http://www.wikidata.org/entity/Q24851904> <http://www.wikidata.org/entity/Q257757> <http://www.wikidata.org/entity/Q26726> <http://www.wikidata.org/entity/Q267749> <http://www.wikidata.org/entity/Q3025990> <http://www.wikidata.org/entity/Q30959> <http://www.wikidata.org/entity/Q310124> <http://www.wikidata.org/entity/Q312265> <http://www.wikidata.org/entity/Q31795573> <http://www.wikidata.org/entity/Q3205665> <http://www.wikidata.org/entity/Q35625> <http://www.wikidata.org/entity/Q35905> <http://www.wikidata.org/entity/Q380279> <http://www.wikidata.org/entity/Q41505> <http://www.wikidata.org/entity/Q42285> <http://www.wikidata.org/entity/Q42562> <http://www.wikidata.org/entity/Q43084> <http://www.wikidata.org/entity/Q43284> <http://www.wikidata.org/entity/Q45108> <http://www.wikidata.org/entity/Q46871> <http://www.wikidata.org/entity/Q50846435> <http://www.wikidata.org/entity/Q60980> <http://www.wikidata.org/entity/Q683404> <http://www.wikidata.org/entity/Q7224565> <http://www.wikidata.org/entity/Q7540> <http://www.wikidata.org/entity/Q803769> <http://www.wikidata.org/entity/Q81602> <http://www.wikidata.org/entity/Q847006> }
+  ?material enpkg:has_wd_id ?wikidata ;
+            enpkg:submitted_taxon ?taxon .
+  OPTIONAL {
+    ?material enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?feature .
+    ?feature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?annotation .
+    ?annotation enpkg:has_InChIkey2D ?structure .
+  }
+}
+GROUP BY ?wikidata ?taxon
+ORDER BY ?taxon
