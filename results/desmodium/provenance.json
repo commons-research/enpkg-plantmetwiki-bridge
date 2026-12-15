@@ -1,6 +1,6 @@
 {
   "command": "query --taxon Desmodium",
-  "generated": "2026-12-15T16:57:01+00:00",
+  "generated": "2026-12-15T17:10:21+00:00",
   "tool_version": "0.1.0",
   "python": "3.12.8",
   "queries": [
@@ -13,7 +13,7 @@
     {
       "query": "metabolites.rq",
       "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
-      "rendered_sha256": "47a314a39a3aa6afd826ac1f5e6b37473b07a606af8a1167d169e14129dfd062",
+      "rendered_sha256": "964d3819d77a8a2d2d7e075fe4c0f3dbc5daed79e9b9b0038cba8a973331c316",
       "rows": 21
     },
     {

@@ -40,6 +40,7 @@ WHERE {
   }
   OPTIONAL {
     ?sameStructureMaterial enpkg:has_wd_id ?wikidata ;
+      enpkg:submitted_taxon ?enpkgTaxon ;
       enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?sameStructureFeature .
     ?sameStructureFeature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?sameStructureAnnotation .
     ?sameStructureAnnotation enpkg:has_InChIkey2D ?pathwayStructure .
@@ -47,6 +48,7 @@ WHERE {
   OPTIONAL {
     ?pathwayStructure enpkg:has_npc_class ?npcClass .
     ?sameClassMaterial enpkg:has_wd_id ?wikidata ;
+      enpkg:submitted_taxon ?enpkgTaxon ;
       enpkg:has_lab_process/enpkg:has_LCMS/enpkg:has_lcms_feature_list/enpkg:has_lcms_feature ?sameClassFeature .
     ?sameClassFeature enpkg:has_sirius_annotation|enpkg:has_isdb_annotation ?sameClassAnnotation .
     ?sameClassAnnotation enpkg:has_InChIkey2D ?sameClassStructure .
