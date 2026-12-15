@@ -1,22 +1,22 @@
-/**
- * The dashboard. It loads `survey.rete`, answers every view with a SPARQL query run in the
- * browser by the rete engine, draws structures through the naturalproducts.net API and
- * spectra through the GNPS2 spectrum resolver.
- */
+/** The dashboard, every view answered by a SPARQL query the rete engine runs in the browser on `survey.rete`. */
 
 import {
+  BASE,
   annotatedGallery,
+  compoundOf,
   depictionUrl,
   descriptionParts,
   featuresOf,
   lcmsDashboardUrl,
   matchesOf,
+  mirrorImageUrl,
+  mirrorPageUrl,
+  pageOf,
   spectrumImageUrl,
   spectrumPageUrl,
   taxaOf,
 } from "./dashboard-data.js";
 
-const BASE = "https://commons-research.github.io/enpkg-plantmetwiki-bridge/";
 const PREFIXES = `PREFIX v: <${BASE}vocab.ttl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
@@ -26,6 +26,9 @@ const IMAGE_CONCURRENCY = 4;
 const IMAGE_ATTEMPTS = 4;
 const RETRY_MILLISECONDS = 1500;
 const HYPOTHESIS = "Hypothesis";
+const SHOWN_ROWS = 500;
+const WIKIDATA_ICON =
+  '<svg viewBox="0 0 20 14" width="14" height="10" aria-hidden="true"><path fill="currentColor" d="M0 0h2v14H0zM3 0h1v14H3zM6 0h3v14H6zM10 0h1v14h-1zM12 0h2v14h-2zM15 0h1v14h-1zM17 0h3v14h-3z"/></svg>';
 
 const COUNTS_QUERY = `${PREFIXES}
 SELECT ?taxon ?name ?wikidata ?annotatedFeatures ?level
@@ -75,14 +78,49 @@ const descriptionQuery = (pathway) => `${PREFIXES}
 SELECT ?description WHERE { <${pathway}> dcterms:description ?description }`;
 
 const featuresQuery = (observation) => `${PREFIXES}
-SELECT ?feature ?usi ?fileUsi ?ionization ?precursorMz ?retentionTime ?annotatedBy ?sample ?organ
+SELECT DISTINCT ?feature ?usi ?fileUsi ?ionization ?precursorMz ?retentionTime ?sample ?organ
 WHERE {
-  ?feature v:observation <${observation}> ; v:usi ?usi ; v:fileUsi ?fileUsi ; v:ionization ?ionization ;
-           v:precursorMz ?precursorMz ; v:retentionTime ?retentionTime ; v:annotatedBy ?annotatedBy ; v:sample ?sample .
+  ?annotation v:observation <${observation}> ; v:feature ?feature .
+  ?feature v:usi ?usi ; v:fileUsi ?fileUsi ; v:ionization ?ionization ;
+           v:precursorMz ?precursorMz ; v:retentionTime ?retentionTime ; v:sample ?sample .
   OPTIONAL { ?feature v:organ ?organ }
 }`;
 
-const state = { graph: undefined, taxa: [], observations: [], selected: undefined };
+const annotationsQuery = (observation) => `${PREFIXES}
+SELECT ?annotation ?feature ?tool ?candidates ?adduct ?siriusScore ?zodiacScore ?cosmicScore
+       ?spectralScore ?taxonomicScore ?consistencyScore ?finalScore
+WHERE {
+  ?annotation v:observation <${observation}> ; v:feature ?feature ; v:tool ?tool ; v:candidates ?candidates .
+  OPTIONAL { ?annotation v:adduct ?adduct }
+  OPTIONAL { ?annotation v:siriusScore ?siriusScore }
+  OPTIONAL { ?annotation v:zodiacScore ?zodiacScore }
+  OPTIONAL { ?annotation v:cosmicScore ?cosmicScore }
+  OPTIONAL { ?annotation v:spectralScore ?spectralScore }
+  OPTIONAL { ?annotation v:taxonomicScore ?taxonomicScore }
+  OPTIONAL { ?annotation v:consistencyScore ?consistencyScore }
+  OPTIONAL { ?annotation v:finalScore ?finalScore }
+}`;
+
+const comparisonsQuery = (observation, structure) => `${PREFIXES}
+SELECT DISTINCT ?feature ?reference ?referenceUsi ?referenceTitle ?cosine ?matchedPeaks
+WHERE {
+  ?annotation v:observation <${observation}> ; v:feature ?feature .
+  ?comparison v:feature ?feature ; v:structure <${structure}> ; v:reference ?reference ;
+              v:referenceUsi ?referenceUsi ; v:referenceTitle ?referenceTitle ;
+              v:cosine ?cosine ; v:matchedPeaks ?matchedPeaks .
+}`;
+
+const compoundQuery = (structure) => `${PREFIXES}
+SELECT ?name ?inchikey ?smiles ?wikidata ?wikidataMatch ?pathway ?pathwayTitle ?plantmetwikiName ?plantmetwikiTaxon
+WHERE {
+  ?metabolite v:structure <${structure}> ; rdfs:label ?name ; v:inchikey ?inchikey .
+  ?pathway v:metabolite ?metabolite ; rdfs:label ?pathwayTitle .
+  ?match v:pathway ?pathway ; v:plantmetwikiName ?plantmetwikiName ; v:plantmetwikiTaxon ?plantmetwikiTaxon .
+  OPTIONAL { ?metabolite v:smiles ?smiles }
+  OPTIONAL { ?metabolite v:wikidata ?wikidata ; v:wikidataMatch ?wikidataMatch }
+}`;
+
+const state = { graph: undefined, taxa: [], observations: [], selected: undefined, examples: undefined };
 const element = (id) => document.getElementById(id);
 const slug = (taxon) => taxon.split("/").pop();
 const showHypotheses = () => element("show-hypotheses").checked;
@@ -169,20 +207,28 @@ function queuedImage(source, attributes) {
   return image;
 }
 
-/** The name of a metabolite, a link to its Wikidata item when it has one. */
-function metaboliteLine(metabolite) {
-  if (!metabolite.wikidata) return node("li", { text: metabolite.name });
-  const viaNeutralForm = metabolite.wikidataMatch === "neutral form";
-  const link = node("a", {
-    href: metabolite.wikidata,
-    target: "_blank",
-    rel: "noopener",
-    title: viaNeutralForm
-      ? "Opens the Wikidata item of the neutral form. PlantMetWiki records a charged form of this structure."
-      : "Opens the Wikidata item with the same InChIKey",
-    text: metabolite.name,
-  });
-  return node("li", {}, viaNeutralForm ? [link, " ", node("span", { class: "form", text: "neutral form" })] : [link]);
+/** The small external link to a Wikidata item that sits beside a name. */
+function wikidataLink(item, title) {
+  const link = node("a", { class: "wikidata", href: item, target: "_blank", rel: "noopener", title, "aria-label": title });
+  link.innerHTML = WIKIDATA_ICON;
+  return link;
+}
+
+/** The Wikidata link of a metabolite and its note, empty when Wikidata holds no item for it. */
+function metaboliteWikidata(metabolite) {
+  if (!metabolite.wikidata) return [];
+  if (metabolite.wikidataMatch !== "neutral form") return [" ", wikidataLink(metabolite.wikidata, `${metabolite.name} in Wikidata`)];
+  return [
+    " ",
+    wikidataLink(metabolite.wikidata, `Neutral form of ${metabolite.name} in Wikidata. PlantMetWiki records a charged form.`),
+    " ",
+    node("span", { class: "form", text: "neutral form" }),
+  ];
+}
+
+/** The name of a metabolite, opening the page of its structure, with its Wikidata link beside it. */
+function metaboliteLine(metabolite, firstBlock) {
+  return node("li", {}, [node("a", { href: `#structure=${firstBlock}`, text: metabolite.name }), ...metaboliteWikidata(metabolite)]);
 }
 
 function featuresButton(taxon, structure, count) {
@@ -213,16 +259,58 @@ function structureCard(structure, { taxon, extra = [] } = {}) {
   }
   return node("article", { class: structure.features > 0 ? "card annotated" : "card" }, [
     node("div", { class: "drawing" }, [drawing]),
-    node("ul", { class: "names" }, structure.metabolites.map(metaboliteLine)),
+    node("ul", { class: "names" }, structure.metabolites.map((metabolite) => metaboliteLine(metabolite, structure.firstBlock))),
     node("p", { class: "key", text: structure.firstBlock }),
     badge,
     ...extra,
   ]);
 }
 
+function annotationLine(annotation) {
+  const tied = annotation.candidates > 1 ? [`tied with ${annotation.candidates - 1} other candidate${annotation.candidates > 2 ? "s" : ""}`] : [];
+  return node("li", {}, [
+    node("strong", { text: annotation.tool }),
+    ` ${[...annotation.adducts, ...annotation.scores.map((score) => `${score.label} ${score.value}`), ...tied].join(" · ")}`,
+  ]);
+}
+
+/** The spectrum of a feature, mirrored against its MassBank reference when it has one. */
+function spectrumOf(feature) {
+  const links = (spectrumPage) =>
+    node("p", { class: "links" }, [
+      node("a", { href: spectrumPage, target: "_blank", rel: "noopener", text: "Spectrum in GNPS2" }),
+      " · ",
+      node("a", { href: lcmsDashboardUrl(feature), target: "_blank", rel: "noopener", text: "LC-MS file in the GNPS2 dashboard, on this ion" }),
+    ]);
+  if (!feature.reference) {
+    return [
+      queuedImage(spectrumImageUrl(feature.usi), { alt: `Fragmentation spectrum ${feature.usi}`, class: "spectrum" }),
+      node("p", { class: "caption", text: "MassBank holds no reference spectrum of this structure for this ion." }),
+      links(spectrumPageUrl(feature.usi)),
+    ];
+  }
+  const { reference } = feature;
+  return [
+    queuedImage(mirrorImageUrl(feature.usi, reference.usi), {
+      alt: `Mirror plot of ${feature.usi} above ${reference.usi}`,
+      class: "spectrum",
+    }),
+    node("p", { class: "caption" }, [
+      "Below the axis, the most similar MassBank reference, ",
+      node("a", { href: reference.page, target: "_blank", rel: "noopener", text: reference.title }),
+      `. Cosine ${reference.cosine.toFixed(2)} on ${reference.matchedPeaks} shared fragment${reference.matchedPeaks === 1 ? "" : "s"}, precursor region left out.`,
+    ]),
+    links(mirrorPageUrl(feature.usi, reference.usi)),
+  ];
+}
+
 function showFeatures(taxon, structure) {
   const observation = `${BASE}observation/${slug(taxon.iri)}/${structure.firstBlock}`;
-  const features = featuresOf(select(featuresQuery(observation)));
+  const features = featuresOf(
+    select(featuresQuery(observation)),
+    select(annotationsQuery(observation)),
+    select(comparisonsQuery(observation, `${BASE}structure/${structure.firstBlock}`)),
+  );
   const names = structure.metabolites.map((metabolite) => metabolite.name).join(" / ");
   const close = node("button", { type: "button", class: "close", text: "Close" });
   close.addEventListener("click", () => element("features").close());
@@ -231,7 +319,7 @@ function showFeatures(taxon, structure) {
     node("h2", { text: `${names} in ${taxon.name}` }),
     node("p", {
       class: "lead",
-      text: `${features.length} LC-MS feature${features.length > 1 ? "s" : ""} of ENPKG annotated as this structure by SIRIUS or ISDB. The annotation is computational and ignores stereochemistry. Spectra are drawn by GNPS2.`,
+      text: `${features.length} LC-MS feature${features.length > 1 ? "s" : ""} of ENPKG annotated as this structure by SIRIUS or ISDB. The annotation is computational and ignores stereochemistry. COSMIC and ZODIAC run from 0 to 1. The ISDB spectral score is a cosine against an in-silico spectrum, and 0 means a match on the mass alone. Spectra are drawn by GNPS2.`,
     }),
     ...features.map((feature) =>
       node("section", { class: "feature" }, [
@@ -242,17 +330,12 @@ function showFeatures(taxon, structure) {
             `${feature.ionization} mode`,
             `m/z ${feature.precursorMz.toFixed(4)}`,
             `${feature.retentionTime.toFixed(2)} min`,
-            feature.annotatedBy.join(" and "),
           ]
             .filter(Boolean)
             .join(" · "),
         }),
-        queuedImage(spectrumImageUrl(feature.usi), { alt: `Fragmentation spectrum ${feature.usi}`, class: "spectrum" }),
-        node("p", { class: "links" }, [
-          node("a", { href: spectrumPageUrl(feature.usi), target: "_blank", rel: "noopener", text: "Spectrum in GNPS2" }),
-          " · ",
-          node("a", { href: lcmsDashboardUrl(feature), target: "_blank", rel: "noopener", text: "LC-MS file in the GNPS2 dashboard, on this ion" }),
-        ]),
+        node("ul", { class: "annotations" }, feature.annotations.map(annotationLine)),
+        ...spectrumOf(feature),
         node("p", { class: "key", text: feature.usi }),
       ]),
     ),
@@ -323,7 +406,8 @@ function renderGallery() {
   );
 }
 
-function pathwaySection(pathway, taxon) {
+/** The fold-out holding the description of a pathway, read from the graph when first opened. */
+function aboutPathway(pathway) {
   const about = node("details", { class: "about" }, [node("summary", { text: "About this pathway" })]);
   about.addEventListener(
     "toggle",
@@ -343,11 +427,149 @@ function pathwaySection(pathway, taxon) {
     },
     { once: true },
   );
+  return about;
+}
+
+function pathwaySection(pathway, taxon) {
   return node("section", {}, [
     node("h4", {}, [node("a", { href: pathway.iri, text: pathway.title })]),
-    about,
+    aboutPathway(pathway),
     node("div", { class: "cards" }, pathway.structures.map((structure) => structureCard(structure, { taxon }))),
   ]);
+}
+
+function renderCompound(firstBlock) {
+  const back = node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]);
+  const compound = compoundOf(select(compoundQuery(`${BASE}structure/${firstBlock}`)));
+  if (!compound) {
+    element("view").replaceChildren(back, node("p", { class: "lead", text: `The graph holds no structure ${firstBlock}.` }));
+    return;
+  }
+  const structure = { firstBlock, metabolites: compound.metabolites };
+  const taxonOf = new Map(state.taxa.map((taxon) => [taxon.iri, taxon]));
+  const [observed] = annotatedGallery(state.observations.filter((row) => row.firstBlock === firstBlock));
+  const plants = (observed?.taxa ?? []).filter((taxon) => showHypotheses() || taxon.level === "species");
+  const drawing = compound.smiles
+    ? queuedImage(depictionUrl(compound.smiles, STRUCTURE_SIZE), {
+        alt: `Structure of ${compound.metabolites[0].name}`,
+        width: STRUCTURE_SIZE,
+        height: STRUCTURE_SIZE,
+      })
+    : node("p", { class: "no-drawing", text: "No SMILES recorded" });
+  element("view").replaceChildren(
+    back,
+    node("div", { class: "compound" }, [
+      node("div", { class: "drawing" }, [drawing]),
+      node("div", {}, [
+        node(
+          "ul",
+          { class: "names title" },
+          compound.metabolites.map((metabolite) =>
+            node("li", {}, [node("span", { text: metabolite.name }), ...metaboliteWikidata(metabolite), node("span", { class: "key", text: metabolite.inchikey })]),
+          ),
+        ),
+        node("p", {
+          class: "lead",
+          text: `One structure without stereochemistry, in ${compound.pathways.length} PlantMetWiki pathway${compound.pathways.length > 1 ? "s" : ""}, annotated in ${plants.length} ENPKG plant${plants.length === 1 ? "" : "s"}.`,
+        }),
+      ]),
+    ]),
+    node("h3", { text: "Annotated in" }),
+    plants.length === 0
+      ? node("p", { class: "legend", text: "No ENPKG extract of the matched plants carries a feature annotated as this structure." })
+      : node(
+          "ul",
+          { class: "plants" },
+          plants.map((taxon) =>
+            node("li", {}, [
+              node("a", { href: `#taxon=${slug(taxon.iri)}`, text: taxon.name }),
+              featuresButton(taxonOf.get(taxon.iri), structure, taxon.features),
+              ...(taxon.level === "genus" ? [hypothesisTag("In a pathway of another species of the genus")] : []),
+            ]),
+          ),
+        ),
+    node("h3", { text: "Pathways" }),
+    ...compound.pathways.map((pathway) =>
+      node("section", { class: "pathway" }, [
+        node("h4", {}, [node("a", { href: pathway.iri, text: pathway.title })]),
+        node("p", { class: "legend" }, [
+          "Recorded by PlantMetWiki for ",
+          ...pathway.recordedFor.flatMap((taxon, index) => [index > 0 ? ", " : "", node("a", { href: taxon.iri, text: taxon.name })]),
+        ]),
+        aboutPathway(pathway),
+      ]),
+    ),
+  );
+}
+
+/** A cell of a query result, an IRI as a link to its dashboard page when it has one. */
+function resultCell(term) {
+  if (term === undefined) return node("td");
+  if (term.kind !== "iri") return node("td", { text: term.value });
+  const page = pageOf(term.value);
+  const label = term.value.startsWith(BASE) ? term.value.slice(BASE.length) : term.value;
+  return node("td", {}, [node("a", page ? { href: page, text: label } : { href: term.value, target: "_blank", rel: "noopener", text: label })]);
+}
+
+function runQuery(text, status, output) {
+  const started = performance.now();
+  let rows;
+  try {
+    rows = state.graph.query(text);
+  } catch (error) {
+    status.textContent = "";
+    output.replaceChildren(node("p", { class: "error", text: String(error?.message ?? error) }));
+    return;
+  }
+  const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
+  const shown = rows.slice(0, SHOWN_ROWS);
+  status.textContent =
+    `${rows.length.toLocaleString("en-US")} row${rows.length === 1 ? "" : "s"} in ${Math.round(performance.now() - started)} ms` +
+    (rows.length > shown.length ? `, the first ${SHOWN_ROWS} shown` : "");
+  output.replaceChildren(
+    node("table", {}, [
+      node("thead", {}, [node("tr", {}, columns.map((column) => node("th", { text: column })))]),
+      node("tbody", {}, shown.map((row) => node("tr", {}, columns.map((column) => resultCell(row[column]))))),
+    ]),
+  );
+}
+
+async function renderQuery() {
+  state.examples ??= await (await fetch("query-examples.json")).json();
+  const editor = node("textarea", { id: "sparql", spellcheck: "false", rows: "16", "aria-label": "SPARQL query" });
+  const status = node("span", { class: "legend" });
+  const output = node("div", { class: "results" });
+  const run = node("button", { type: "button", class: "run", text: "Run" });
+  const launch = () => runQuery(editor.value, status, output);
+  run.addEventListener("click", launch);
+  editor.addEventListener("keydown", (pressed) => {
+    if (pressed.key === "Enter" && (pressed.ctrlKey || pressed.metaKey)) launch();
+  });
+  const examples = state.examples.map((example) => {
+    const button = node("button", { type: "button", class: "example" }, [
+      node("strong", { text: example.title }),
+      node("span", { text: example.description }),
+    ]);
+    button.addEventListener("click", () => {
+      editor.value = `${PREFIXES}\n${example.query}`;
+      launch();
+    });
+    return node("li", {}, [button]);
+  });
+  element("view").replaceChildren(
+    node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]),
+    node("h2", { text: "Query the graph" }),
+    node("p", { class: "lead" }, [
+      "The whole dashboard is one RDF graph, queried with SPARQL in this page. Pick an example, change it, and run it with the button or Ctrl+Enter. The terms are described in the ",
+      node("a", { href: "vocab.ttl", text: "vocabulary" }),
+      ".",
+    ]),
+    node("div", { class: "query" }, [
+      node("ul", { class: "examples" }, examples),
+      node("div", {}, [editor, node("p", { class: "run-line" }, [run, " ", status]), output]),
+    ]),
+  );
+  examples[0].firstChild.click();
 }
 
 function renderTaxon(taxon) {
@@ -405,12 +627,10 @@ function renderTaxon(taxon) {
   }
   element("view").replaceChildren(
     node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]),
-    node("h2", { text: taxon.name }),
+    node("h2", {}, [node("em", { text: taxon.name }), " ", wikidataLink(taxon.wikidata, `${taxon.name} in Wikidata`)]),
     node("p", { class: "lead" }, [
       ...counts,
-      `ENPKG holds ${taxon.annotatedFeatures.toLocaleString("en-US")} annotated features for this taxon. `,
-      node("a", { href: taxon.wikidata, text: "Wikidata item" }),
-      ".",
+      `ENPKG holds ${taxon.annotatedFeatures.toLocaleString("en-US")} annotated features for this taxon.`,
     ]),
     node("label", { class: "toggle" }, [onlyAnnotated, " Annotated structures only"]),
     sections,
@@ -419,11 +639,13 @@ function renderTaxon(taxon) {
 }
 
 function route() {
-  const wanted = new URLSearchParams(location.hash.slice(1)).get("taxon");
-  const taxon = state.taxa.find((candidate) => slug(candidate.iri) === wanted);
+  const wanted = new URLSearchParams(location.hash.slice(1));
+  const taxon = state.taxa.find((candidate) => slug(candidate.iri) === wanted.get("taxon"));
   state.selected = taxon?.iri;
   renderTaxa();
   if (taxon) renderTaxon(taxon);
+  else if (wanted.has("structure")) renderCompound(wanted.get("structure"));
+  else if (wanted.has("query")) renderQuery();
   else renderGallery();
 }
 
@@ -455,7 +677,10 @@ async function start() {
     element("taxon-filter").addEventListener("input", renderTaxa);
     element("only-with-hits").addEventListener("change", renderTaxa);
     element("show-hypotheses").addEventListener("change", route);
-    window.addEventListener("hashchange", route);
+    window.addEventListener("hashchange", () => {
+      route();
+      window.scrollTo(0, 0);
+    });
     route();
   } catch (error) {
     element("view").replaceChildren(node("p", { class: "error", text: `The graph could not be loaded. ${error.message}` }));

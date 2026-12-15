@@ -3,11 +3,15 @@ import test from "node:test";
 
 import {
   annotatedGallery,
+  compoundOf,
   depictionUrl,
   descriptionParts,
   featuresOf,
   lcmsDashboardUrl,
   matchesOf,
+  mirrorImageUrl,
+  mirrorPageUrl,
+  pageOf,
   spectrumImageUrl,
   spectrumPageUrl,
   taxaOf,
@@ -150,22 +154,107 @@ test("annotatedGallery marks a structure as hypothesis only where no same-specie
   );
 });
 
-test("featuresOf merges the tools that annotated a feature and sorts by sample then mass", () => {
-  const feature = (overrides) => ({ feature: "f/1", usi: USI, fileUsi: "mzspec:X:file", ionization: "pos", precursorMz: 304.15, retentionTime: 1.01, annotatedBy: "SIRIUS", sample: "VGF151_E05", organ: "leaves", ...overrides });
-  const features = featuresOf([
-    feature({ feature: "f/2", sample: "VGF151_E05", precursorMz: 326.13, annotatedBy: "ISDB", organ: undefined }),
-    feature({}),
-    feature({ annotatedBy: "ISDB" }),
-    feature({ feature: "f/3", sample: "VGF100_A01" }),
-  ]);
-  assert.deepEqual(
-    features.map((item) => [item.iri, item.sample, item.annotatedBy, item.organ ?? null]),
+test("mirror links carry the spectrum and its reference to the GNPS2 spectrum resolver", () => {
+  const reference = "mzspec:MASSBANK::accession:MSBNK-ACES_SU-AS000770";
+  const image = new URL(mirrorImageUrl(USI, reference));
+  assert.equal(image.origin + image.pathname, "https://metabolomics-usi.gnps2.org/svg/mirror/");
+  assert.equal(image.searchParams.get("usi1"), USI);
+  assert.equal(image.searchParams.get("usi2"), reference);
+  const page = new URL(mirrorPageUrl(USI, reference));
+  assert.equal(page.origin + page.pathname, "https://metabolomics-usi.gnps2.org/dashinterface/");
+  assert.equal(page.searchParams.get("usi2"), reference);
+});
+
+test("featuresOf gives each feature its annotations with their scores and its reference, sorted by sample then mass", () => {
+  const feature = (overrides) => ({ feature: "f/1", usi: USI, fileUsi: "mzspec:X:file", ionization: "pos", precursorMz: 304.15, retentionTime: 1.01, sample: "VGF151_E05", organ: "leaves", ...overrides });
+  const features = featuresOf(
+    [feature({ feature: "f/2", precursorMz: 326.13, organ: undefined }), feature({}), feature({ feature: "f/3", sample: "VGF100_A01" })],
     [
-      ["f/3", "VGF100_A01", ["SIRIUS"], "leaves"],
-      ["f/1", "VGF151_E05", ["ISDB", "SIRIUS"], "leaves"],
-      ["f/2", "VGF151_E05", ["ISDB"], null],
+      { annotation: "a/sirius/1", feature: "f/1", tool: "SIRIUS", candidates: 1, adduct: "[M+H]+", siriusScore: 84.98032, zodiacScore: 0.99547, cosmicScore: 0.91419 },
+      { annotation: "a/isdb/1", feature: "f/1", tool: "ISDB", candidates: 3, adduct: "[M+H]+", spectralScore: 0.68690795, taxonomicScore: 8, consistencyScore: 3, finalScore: 12.2476 },
+      { annotation: "a/isdb/1", feature: "f/1", tool: "ISDB", candidates: 3, adduct: "[2M+H]+", spectralScore: 0.68690795, taxonomicScore: 8, consistencyScore: 3, finalScore: 12.2476 },
+      { annotation: "a/isdb/2", feature: "f/2", tool: "ISDB", candidates: 1, spectralScore: 0, taxonomicScore: 8, consistencyScore: 3, finalScore: 9.5 },
+    ],
+    [{ feature: "f/1", reference: "https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-A", referenceUsi: "mzspec:MASSBANK::accession:MSBNK-A", referenceTitle: "Scopolamine; LC-ESI-QFT", cosine: 0.8312, matchedPeaks: 7 }],
+  );
+  assert.deepEqual(
+    features.map((item) => [item.iri, item.sample, item.organ ?? null, item.annotations.map((annotation) => annotation.tool), item.reference?.cosine ?? null]),
+    [
+      ["f/3", "VGF100_A01", "leaves", [], null],
+      ["f/1", "VGF151_E05", "leaves", ["ISDB", "SIRIUS"], 0.8312],
+      ["f/2", "VGF151_E05", null, ["ISDB"], null],
     ],
   );
+  assert.deepEqual(features[1].annotations, [
+    {
+      tool: "ISDB",
+      adducts: ["[2M+H]+", "[M+H]+"],
+      candidates: 3,
+      scores: [
+        { label: "spectral", value: "0.69" },
+        { label: "taxonomic", value: "8" },
+        { label: "consistency", value: "3" },
+        { label: "final", value: "12.2" },
+      ],
+    },
+    {
+      tool: "SIRIUS",
+      adducts: ["[M+H]+"],
+      candidates: 1,
+      scores: [
+        { label: "COSMIC", value: "0.91" },
+        { label: "ZODIAC", value: "1.00" },
+        { label: "SIRIUS", value: "85.0" },
+      ],
+    },
+  ]);
+  assert.equal(features[1].reference.title, "Scopolamine; LC-ESI-QFT");
+  assert.equal(features[2].annotations[0].scores[0].value, "0.00");
+});
+
+test("compoundOf gathers the names of a structure and the pathways holding it", () => {
+  const found = (overrides) => ({
+    name: "scopolamine",
+    inchikey: "STECJAGHUSJQJN-USLFZFAMSA-N",
+    smiles: "C",
+    wikidata: "http://www.wikidata.org/entity/Q337188",
+    wikidataMatch: "exact",
+    pathway: "p/tropane",
+    pathwayTitle: "tropane alkaloids biosynthesis",
+    plantmetwikiName: "Datura stramonium",
+    plantmetwikiTaxon: "t/4076",
+    ...overrides,
+  });
+  const compound = compoundOf([
+    found({ pathway: "p/super", pathwayTitle: "superpathway of scopolamine biosynthesis", plantmetwikiName: "Hyoscyamus niger", plantmetwikiTaxon: "t/4079" }),
+    found({}),
+    found({ plantmetwikiName: "Atropa belladonna", plantmetwikiTaxon: "t/33113" }),
+    found({ name: "(-)-scopolamine", inchikey: "STECJAGHUSJQJN-FWXGHANASA-N", smiles: undefined, wikidata: undefined, wikidataMatch: undefined }),
+  ]);
+  assert.equal(compound.smiles, "C");
+  assert.deepEqual(
+    compound.metabolites.map((metabolite) => [metabolite.name, metabolite.inchikey, metabolite.wikidata ?? null]),
+    [
+      ["(-)-scopolamine", "STECJAGHUSJQJN-FWXGHANASA-N", null],
+      ["scopolamine", "STECJAGHUSJQJN-USLFZFAMSA-N", "http://www.wikidata.org/entity/Q337188"],
+    ],
+  );
+  assert.deepEqual(
+    compound.pathways.map((pathway) => [pathway.title, pathway.recordedFor.map((taxon) => taxon.name)]),
+    [
+      ["superpathway of scopolamine biosynthesis", ["Hyoscyamus niger"]],
+      ["tropane alkaloids biosynthesis", ["Atropa belladonna", "Datura stramonium"]],
+    ],
+  );
+  assert.equal(compoundOf([]), undefined);
+});
+
+test("pageOf gives the dashboard page of a taxon or a structure of the graph", () => {
+  const base = "https://commons-research.github.io/enpkg-plantmetwiki-bridge/";
+  assert.equal(pageOf(`${base}taxon/datura-stramonium`), "#taxon=datura-stramonium");
+  assert.equal(pageOf(`${base}structure/STECJAGHUSJQJN`), "#structure=STECJAGHUSJQJN");
+  assert.equal(pageOf(`${base}observation/datura-stramonium/STECJAGHUSJQJN`), undefined);
+  assert.equal(pageOf("http://www.wikidata.org/entity/Q337188"), undefined);
 });
 
 test("descriptionParts turns PubMed numbers into links and leaves the rest as text", () => {

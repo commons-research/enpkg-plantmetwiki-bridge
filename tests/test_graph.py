@@ -1,6 +1,7 @@
 """Offline tests of the RDF graph built from the survey tables."""
 
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,11 @@ SCOPOLAMINE = "STECJAGHUSJQJN-USLFZFAMSA-N"
 FEATURE = "https://enpkg.commons-lab.org/kg/lcms_feature_mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4"
 DATURA = "http://purl.obolibrary.org/obo/NCBITaxon_4076"
 SURVEY_DIRECTORY = Path(__file__).parent.parent / "results" / "survey"
+DASHBOARD_DIRECTORY = Path(__file__).parent.parent / "docs"
+EXAMPLE_PREFIXES = f"""PREFIX v: <{VOCABULARY}>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+"""
 
 
 def coverage_row(
@@ -322,6 +328,19 @@ class PlainDescriptionTest(unittest.TestCase):
 
     def test_frame_without_a_name_keeps_its_identifier(self):
         self.assertEqual(plain_description("made from |FRAME: NICOTINE|"), "made from NICOTINE")
+
+
+@unittest.skipUnless(importlib.util.find_spec("rete_graph"), "needs the rete-graph package")
+class ExampleQueriesTest(unittest.TestCase):
+    def test_every_example_of_the_dashboard_finds_rows_in_the_published_graph(self):
+        import rete_graph
+
+        graph = rete_graph.open(str(DASHBOARD_DIRECTORY / "survey.rete"))
+        examples = json.loads((DASHBOARD_DIRECTORY / "query-examples.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(examples), 0)
+        for example in examples:
+            with self.subTest(example["title"]):
+                self.assertGreater(len(graph.query(EXAMPLE_PREFIXES + example["query"])), 0)
 
 
 @unittest.skipUnless(importlib.util.find_spec("rete_graph"), "needs the rete-graph package")

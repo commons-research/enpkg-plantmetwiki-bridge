@@ -86,10 +86,33 @@ h1 {
   font-size: 0.85rem;
 }
 
+.brand .views {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
 .stats {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 2rem;
+}
+
+.wikidata {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.24rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  line-height: 1;
+  vertical-align: 0.08em;
+}
+
+.wikidata:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .stat {
@@ -323,17 +346,210 @@ dialog .close:hover {
   overflow-wrap: anywhere;
 }
 
-.names a {
+.names a:not(.wikidata) {
   color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--text) 40%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 
-.names a:hover {
+.names a:not(.wikidata):hover {
   color: var(--accent);
-  text-decoration-color: var(--accent);
+}
+
+.names.title {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.names.title li {
+  margin-bottom: 0.35rem;
+}
+
+.names.title .key {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.compound {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.compound .drawing {
+  border: 1px solid var(--border);
+}
+
+.plants {
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plants li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.plants a {
+  flex: 1;
+  color: var(--text);
+  font-style: italic;
+}
+
+.plants .badge {
+  margin-top: 0;
+}
+
+main > h3 {
+  margin: 1.8rem 0 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.pathway h4 {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+
+.pathway h4 a {
+  color: var(--text);
+}
+
+.pathway .legend {
+  margin: 0.1rem 0 0.2rem;
+}
+
+.pathway .legend a {
+  font-style: italic;
+}
+
+.annotations {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.annotations strong {
+  display: inline-block;
+  min-width: 3.6rem;
+}
+
+.caption {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.query {
+  display: grid;
+  grid-template-columns: 19rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.query > div {
+  min-width: 0;
+}
+
+.examples {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.example span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.example:hover {
+  border-color: var(--accent);
+}
+
+#sparql {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.run-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+.run-line .legend {
+  margin: 0;
+}
+
+.run {
+  padding: 0.35rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.results {
+  overflow-x: auto;
+}
+
+.results table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.results th,
+.results td {
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.results th {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
 .names .form {
@@ -573,7 +789,9 @@ footer p {
 }
 
 @media (max-width: 48rem) {
-  .layout {
+  .layout,
+  .compound,
+  .query {
     grid-template-columns: 1fr;
   }
 
