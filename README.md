@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+**[Open the dashboard](https://commons-research.github.io/enpkg-plantmetwiki-bridge/)** to browse the species-level results with drawn structures.
+
 Reconciles the taxa of the [ENPKG](https://enpkg.commons-lab.org/graphdb/) knowledge graph (LC-MS features and their annotations, per plant extract) with those of [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) (PlantCyc pathways, enzymes and biosynthetic gene clusters), then runs federated SPARQL queries across both. For a plant in ENPKG it returns the pathways, genes and gene clusters PlantMetWiki knows for the same species or genus, and tells which pathway metabolites were annotated in the extracts.
 
 ## How the two graphs are joined
@@ -24,6 +26,7 @@ Python 3.10 or later, standard library only.
 python -m enpkg_plantmetwiki_bridge map                      # all ENPKG taxa against PlantMetWiki
 python -m enpkg_plantmetwiki_bridge query --taxon Desmodium  # one taxon, by start of its ENPKG name
 python -m enpkg_plantmetwiki_bridge survey                   # every taxon matched at species level
+uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph   # the file the dashboard reads
 ```
 
 `map` writes `mappings/taxon_mapping.tsv`, one row per pair of ENPKG taxon and PlantMetWiki taxon. `query` reads it and writes to `results/<taxon>/`.
@@ -37,6 +40,8 @@ python -m enpkg_plantmetwiki_bridge survey                   # every taxon match
 | `provenance.json` | date, endpoints, hash of each query and row counts |
 
 `survey` writes to `results/species_level/`. `annotated_metabolites.tsv` lists the pathway structures annotated in ENPKG extracts of the same species, and `coverage.tsv` gives the counts per taxon.
+
+`graph` turns the survey tables into `docs/survey.rete`, one RDF graph in a [rete](https://github.com/caviri/rete) file. The dashboard in `docs/` is a static page that queries this file with SPARQL in the browser and draws each structure through the [naturalproducts.net cheminformatics API](https://api.naturalproducts.net/latest/docs). Serve it locally with `python -m http.server -d docs`.
 
 `BRIDGE_LIVE=1 python -m unittest discover -s tests` reruns the Desmodium reference case against the live endpoints.
 
