@@ -1,6 +1,6 @@
 {
   "command": "query --taxon Datura stramonium",
-  "generated": "2026-12-15T16:57:01+00:00",
+  "generated": "2026-12-15T17:10:22+00:00",
   "tool_version": "0.1.0",
   "python": "3.12.8",
   "queries": [
@@ -13,7 +13,7 @@
     {
       "query": "metabolites.rq",
       "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
-      "rendered_sha256": "8ed2ce6f20837d3ef0654d329408c4587229aa1d30d7a3aab5c1f33a33572f8b",
+      "rendered_sha256": "5c9fcb59f122bf86ed671e87b961fe8df512411c82aeb1b470c238e8e97a63a2",
       "rows": 120
     },
     {
