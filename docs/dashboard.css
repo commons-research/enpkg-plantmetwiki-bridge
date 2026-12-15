@@ -1,36 +1,26 @@
 :root {
   color-scheme: light dark;
-  --background: #f6f7f9;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --accent: #2456d6;
-  --accent-soft: #eaf0fe;
-  --hypothesis: #92600a;
-  --hypothesis-soft: #fdf3dc;
-  --evidence: #d99a06;
-  --shadow: 0 1px 2px rgb(15 23 42 / 6%);
-  --shadow-raised: 0 8px 24px rgb(15 23 42 / 10%);
+  --background: light-dark(#f6f7f9, #0d1117);
+  --surface: light-dark(#ffffff, #161b22);
+  --text: light-dark(#0f172a, #e6e9ee);
+  --muted: light-dark(#64748b, #8b95a5);
+  --border: light-dark(#e2e8f0, #262d38);
+  --border-strong: light-dark(#cbd5e1, #3a4352);
+  --accent: light-dark(#2456d6, #7aa2ff);
+  --accent-soft: light-dark(#eaf0fe, #1b2740);
+  --hypothesis: light-dark(#92600a, #e6b450);
+  --hypothesis-soft: light-dark(#fdf3dc, #33280f);
+  --evidence: light-dark(#d99a06, #f2c14e);
+  --shadow: 0 1px 2px light-dark(rgb(15 23 42 / 6%), transparent);
+  --shadow-raised: 0 8px 24px light-dark(rgb(15 23 42 / 10%), rgb(0 0 0 / 45%));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d1117;
-    --surface: #161b22;
-    --text: #e6e9ee;
-    --muted: #8b95a5;
-    --border: #262d38;
-    --border-strong: #3a4352;
-    --accent: #7aa2ff;
-    --accent-soft: #1b2740;
-    --hypothesis: #e6b450;
-    --hypothesis-soft: #33280f;
-    --evidence: #f2c14e;
-    --shadow: none;
-    --shadow-raised: 0 8px 24px rgb(0 0 0 / 45%);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -90,9 +80,27 @@ h1 {
 
 .brand .views {
   display: flex;
+  align-items: center;
   gap: 1rem;
   margin-top: 0.3rem;
   font-weight: 600;
+}
+
+.views button {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.views button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .stats {

@@ -783,7 +783,28 @@ function renderTotals() {
   );
 }
 
+/**
+ * The day and night switch. Without a choice the page follows the system. A choice is kept in
+ * the browser and applied by the page head before the first paint.
+ */
+function watchTheme() {
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const night = () => (document.documentElement.dataset.theme || (system.matches ? "dark" : "light")) === "dark";
+  const label = () => {
+    element("theme").textContent = night() ? "☀ Day mode" : "☾ Night mode";
+  };
+  element("theme").addEventListener("click", () => {
+    const chosen = night() ? "light" : "dark";
+    document.documentElement.dataset.theme = chosen;
+    localStorage.setItem("theme", chosen);
+    label();
+  });
+  system.addEventListener("change", label);
+  label();
+}
+
 async function start() {
+  watchTheme();
   try {
     const response = await fetch("survey.rete");
     if (!response.ok) throw new Error(`survey.rete answered HTTP ${response.status}`);
