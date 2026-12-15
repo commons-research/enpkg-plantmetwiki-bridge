@@ -19,12 +19,13 @@ import {
   lcmsDashboardUrl,
   lotusCurationUrl,
   matchesOf,
-  mirrorImageUrl,
+  massbankPeaks,
+  massbankRecordUrl,
   mirrorPageUrl,
   pageOf,
   plantmetwikiMetaboliteUrl,
   plantmetwikiTaxonUrl,
-  spectrumImageUrl,
+  spectrumDrawing,
   spectrumPageUrl,
   spreadCaption,
   spreadCeiling,
@@ -163,12 +164,17 @@ const reportsQuery = (structure) => `${PREFIXES}
 SELECT ?taxon ?item WHERE { ?report a v:Report ; v:structure <${structure}> ; v:taxon ?taxon ; v:wikidata ?item } ORDER BY ?item`;
 
 const SHOWN_STEREOISOMERS = 3;
+const SPECTRA_FILE = "spectra.json";
+const READ_MILLISECONDS = 20000;
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const AXIS_CAPTION_WIDTH = 40;
 const state = {
   graph: undefined,
   taxa: [],
   observations: [],
   curation: [],
   stereoisomers: new Map(),
+  read: new Map(),
   enpkgTaxa: 0,
   selected: undefined,
   examples: undefined,
@@ -202,11 +208,33 @@ function node(tag, attributes = {}, children = []) {
 
 const hypothesisTag = (title) => node("span", { class: "tag hypothesis", title, text: HYPOTHESIS });
 
+function svgNode(name, attributes, children) {
+  const created = document.createElementNS(SVG_NAMESPACE, name);
+  for (const [attribute, value] of Object.entries(attributes)) created.setAttribute(attribute, value);
+  created.append(...children);
+  return created;
+}
+
+/**
+ * Read JSON once per URL, giving up after `READ_MILLISECONDS`. A failed read is forgotten,
+ * so that asking again tries again.
+ */
+function readOnce(url) {
+  if (!state.read.has(url)) {
+    const reading = fetch(url, { signal: AbortSignal.timeout(READ_MILLISECONDS) }).then((response) => {
+      if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+      return response.json();
+    });
+    state.read.set(url, reading);
+    reading.catch(() => state.read.delete(url));
+  }
+  return state.read.get(url);
+}
+
 /**
  * Images load only once they near the viewport, a few at a time, and a failed one is tried
- * again. The depiction API answers 502 when a whole view asks for its drawings at once, and
- * the GNPS2 resolver answers 503 while MassIVE limits its requests. An image that still
- * fails leaves a button to try again.
+ * again. The depiction API answers 502 when a whole view asks for its drawings at once.
+ * An image that still fails leaves a button to try again.
  */
 const images = { waiting: [], loading: 0 };
 const nearViewport = new IntersectionObserver(
@@ -422,6 +450,73 @@ function annotationLine(annotation) {
   ]);
 }
 
+/**
+ * The SVG of a spectrum from the geometry `spectrumDrawing` gives. A tick too close to the
+ * right end keeps its mark and gives up its number to the m/z caption.
+ */
+function spectrumSvg(drawing, description) {
+  const { plot, axis } = drawing;
+  const scale = drawing.height - 12;
+  return svgNode("svg", { viewBox: `0 0 ${drawing.width} ${drawing.height}`, role: "img", "aria-label": description }, [
+    svgNode("line", { class: "axis", x1: plot.left, x2: plot.right, y1: axis, y2: axis }, []),
+    ...drawing.ticks.flatMap((tick) => [
+      svgNode("line", { class: "axis", x1: tick.x, x2: tick.x, y1: scale - 14, y2: scale - 10 }, []),
+      ...(tick.x > plot.right - AXIS_CAPTION_WIDTH ? [] : [svgNode("text", { class: "tick", x: tick.x, y: scale, "text-anchor": "middle" }, [tick.label])]),
+    ]),
+    svgNode("text", { class: "tick", x: plot.right, y: scale, "text-anchor": "end" }, ["m/z"]),
+    ...drawing.sticks.map((stick) =>
+      svgNode("line", { class: `stick${stick.reference ? " reference" : ""}${stick.matched ? " matched" : ""}`, x1: stick.x, x2: stick.x, y1: axis, y2: stick.tip }, [
+        svgNode("title", {}, [`m/z ${stick.mz.toFixed(4)}, ${stick.percent.toFixed(1)} % of the base peak`]),
+      ]),
+    ),
+    ...drawing.sticks
+      .filter((stick) => stick.label)
+      .map((stick) => svgNode("text", { class: "peak", x: stick.x, y: stick.reference ? stick.tip + 11 : stick.tip - 4, "text-anchor": "middle" }, [stick.label])),
+  ]);
+}
+
+/**
+ * The drawing of the spectrum of a feature, from the peaks of `spectra.json`. With a
+ * reference, MassBank is asked for its record and the two are drawn as a mirror plot.
+ * When MassBank does not answer, the spectrum is drawn alone with a button to ask again.
+ */
+function spectrumFigure(feature) {
+  const figure = node("div", { class: "spectrum" });
+  const retry = (message) => {
+    const again = node("button", { type: "button", text: "Try again" });
+    again.addEventListener("click", draw);
+    return node("p", { class: "no-drawing" }, [message, " ", again]);
+  };
+  const draw = async () => {
+    figure.replaceChildren(node("p", { class: "no-drawing", text: "Drawing the spectrum…" }));
+    let peaks;
+    try {
+      peaks = (await readOnce(SPECTRA_FILE))[feature.usi];
+    } catch {
+      figure.replaceChildren(retry("The spectra could not be loaded."));
+      return;
+    }
+    if (!peaks) {
+      figure.replaceChildren(node("p", { class: "no-drawing", text: "ENPKG holds no fragmentation spectrum for this feature." }));
+      return;
+    }
+    const { reference, precursorMz } = feature;
+    let referencePeaks;
+    const notices = [];
+    if (reference) {
+      try {
+        referencePeaks = massbankPeaks(await readOnce(massbankRecordUrl(reference.usi)));
+      } catch {
+        notices.push(retry("MassBank did not answer, so the reference is not drawn."));
+      }
+    }
+    const description = referencePeaks ? `Mirror plot of ${feature.usi} above ${reference.usi}` : `Fragmentation spectrum ${feature.usi}`;
+    figure.replaceChildren(spectrumSvg(spectrumDrawing({ peaks, referencePeaks, precursorMz }), description), ...notices);
+  };
+  draw();
+  return figure;
+}
+
 /** The spectrum of a feature, mirrored against its MassBank reference when it has one. */
 function spectrumOf(feature) {
   const links = (spectrumPage) =>
@@ -432,21 +527,18 @@ function spectrumOf(feature) {
     ]);
   if (!feature.reference) {
     return [
-      queuedImage(spectrumImageUrl(feature.usi), { alt: `Fragmentation spectrum ${feature.usi}`, class: "spectrum" }),
+      spectrumFigure(feature),
       node("p", { class: "caption", text: "MassBank holds no reference spectrum of this structure for this ion." }),
       links(spectrumPageUrl(feature.usi)),
     ];
   }
   const { reference } = feature;
   return [
-    queuedImage(mirrorImageUrl(feature.usi, reference.usi), {
-      alt: `Mirror plot of ${feature.usi} above ${reference.usi}`,
-      class: "spectrum",
-    }),
+    spectrumFigure(feature),
     node("p", { class: "caption" }, [
       "Below the axis, the most similar MassBank reference, ",
       node("a", { href: reference.page, target: "_blank", rel: "noopener", text: reference.title }),
-      `. Cosine ${reference.cosine.toFixed(2)} on ${reference.matchedPeaks} shared fragment${reference.matchedPeaks === 1 ? "" : "s"}, precursor region left out.`,
+      `. Cosine ${reference.cosine.toFixed(2)} on ${reference.matchedPeaks} shared fragment${reference.matchedPeaks === 1 ? "" : "s"}, precursor region left out. Fragments found in both within 0.1 m/z are drawn in colour.`,
     ]),
     links(mirrorPageUrl(feature.usi, reference.usi)),
   ];
@@ -467,7 +559,7 @@ function showFeatures(taxon, structure) {
     node("h2", { text: `${names} in ${taxon.name}` }),
     node("p", {
       class: "lead",
-      text: `${features.length} LC-MS feature${features.length > 1 ? "s" : ""} of ENPKG annotated as this structure by SIRIUS or ISDB. The annotation is computational and ignores stereochemistry. COSMIC and ZODIAC run from 0 to 1. The ISDB spectral score is a cosine against an in-silico spectrum, and 0 means a match on the mass alone. Spectra are drawn by GNPS2.`,
+      text: `${features.length} LC-MS feature${features.length > 1 ? "s" : ""} of ENPKG annotated as this structure by SIRIUS or ISDB. The annotation is computational and ignores stereochemistry. COSMIC and ZODIAC run from 0 to 1. The ISDB spectral score is a cosine against an in-silico spectrum, and 0 means a match on the mass alone. Spectra are drawn from the peaks ENPKG holds, with the base peak at full height.`,
     }),
     ...features.map((feature) =>
       node("section", { class: "feature" }, [

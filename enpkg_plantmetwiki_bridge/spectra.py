@@ -52,6 +52,30 @@ def fragmentation_spectrum(spectra: Iterable[str]) -> list[Peak]:
     return min(parsed, key=lambda peaks: min(mz for mz, _ in peaks), default=[])
 
 
+def dashboard_spectra(
+    features: Iterable[Mapping[str, str]], spectra: Iterable[Mapping[str, str]]
+) -> dict[str, list[Peak]]:
+    """Return the fragmentation spectrum the dashboard draws for each feature, by USI.
+
+    `features` are the rows of `features.tsv` and `spectra` those of
+    `feature_spectra.tsv.gz`. Intensities are given as percent of the base
+    peak. A feature ENPKG holds no fragmentation spectrum for is left out.
+    """
+    texts: defaultdict[str, list[str]] = defaultdict(list)
+    for row in spectra:
+        texts[row["feature"]].append(row["spectrum"])
+    fragments = (
+        (row["usi"], fragmentation_spectrum(texts.get(row["feature"], ()))) for row in features
+    )
+    return {usi: _percent_of_base_peak(peaks) for usi, peaks in fragments if peaks}
+
+
+def _percent_of_base_peak(peaks: Sequence[Peak]) -> list[Peak]:
+    """Round m/z to 4 decimals and give each intensity as percent of the most intense peak."""
+    base = max(intensity for _, intensity in peaks)
+    return [(round(mz, 4), round(100 * intensity / base, 2)) for mz, intensity in peaks]
+
+
 def cosine_similarity(
     query: Sequence[Peak], reference: Sequence[Peak], precursor_mz: float
 ) -> tuple[float, int]:

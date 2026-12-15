@@ -35,7 +35,13 @@ from .reconcile import (
     taxon_pair_rows,
     unmatched_first_blocks,
 )
-from .spectra import REFERENCE_FIELDS, Reference, massbank_reference, reference_matches
+from .spectra import (
+    REFERENCE_FIELDS,
+    Reference,
+    dashboard_spectra,
+    massbank_reference,
+    reference_matches,
+)
 from .summary import (
     ANNOTATED_FIELDS,
     COVERAGE_FIELDS,
@@ -58,6 +64,7 @@ QUERY_DIRECTORY = Path(__file__).parent / "queries"
 MAPPING_PATH = Path("mappings") / "taxon_mapping.tsv"
 SURVEY_DIRECTORY = Path("results") / "survey"
 GRAPH_PATH = Path("docs") / "survey.rete"
+SPECTRA_PATH = Path("docs") / "spectra.json"
 VOCABULARY_PATH = Path("docs") / "vocab.ttl"
 REPOSITORY = "https://github.com/commons-research/enpkg-plantmetwiki-bridge"
 ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/"
@@ -455,7 +462,7 @@ def survey_matches(arguments: argparse.Namespace) -> None:
 
 
 def build_graph(arguments: argparse.Namespace) -> None:
-    """Write the survey tables as one RDF file that the dashboard queries."""
+    """Write the survey tables as one RDF file that the dashboard queries, and the spectra it draws."""
     try:
         import rete_graph
     except ImportError:
@@ -497,6 +504,13 @@ def build_graph(arguments: argparse.Namespace) -> None:
     GRAPH_PATH.parent.mkdir(parents=True, exist_ok=True)
     builder.export(str(GRAPH_PATH))
     print(f"{len(triples)} triples written to {GRAPH_PATH}")
+    spectra = dashboard_spectra(
+        read_survey_table("features.tsv"), read_survey_table("feature_spectra.tsv.gz")
+    )
+    SPECTRA_PATH.write_text(
+        json.dumps(spectra, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(f"{len(spectra)} spectra written to {SPECTRA_PATH}")
 
 
 def read_survey_table(file_name: str) -> list[dict[str, str]]:
@@ -668,7 +682,9 @@ def main() -> None:
     )
     survey_command.set_defaults(handler=survey_matches)
     graph_command = commands.add_parser(
-        "graph", help="write the survey as docs/survey.rete, the file the dashboard queries"
+        "graph",
+        help="write the survey as docs/survey.rete, the file the dashboard queries, "
+        "and docs/spectra.json, the spectra it draws",
     )
     graph_command.set_defaults(handler=build_graph)
     arguments = parser.parse_args()

@@ -20,6 +20,12 @@ const SCORES = {
   ],
 };
 const SPECTRUM_RESOLVER = "https://metabolomics-usi.gnps2.org";
+const MASSBANK_RECORDS = "https://massbank.eu/MassBank-api/records";
+const FRAGMENT_TOLERANCE = 0.1;
+const PRECURSOR_WINDOW = 17;
+const LABELLED_FRAGMENTS = 5;
+const SPECTRUM_WIDTH = 720;
+const SPECTRUM_HEIGHT = 170;
 const LCMS_DASHBOARD = "https://dashboard.gnps2.org/";
 const PUBMED_NUMBER = /PMID (\d+)/g;
 const SPREAD_CEILINGS = [Infinity, 500, 200, 100, 50, 20, 10, 5, 2, 1];
@@ -40,19 +46,62 @@ export function depictionUrl(smiles, size) {
   return `${DEPICTION_ENDPOINT}?${parameters}`;
 }
 
-/** URL of the fragmentation spectrum of a USI, drawn as SVG by the GNPS2 spectrum resolver. */
-export function spectrumImageUrl(usi) {
-  return `${SPECTRUM_RESOLVER}/svg/?${new URLSearchParams({ usi1: usi })}`;
-}
-
 /** URL of the interactive GNPS2 page of the spectrum of a USI. */
 export function spectrumPageUrl(usi) {
   return `${SPECTRUM_RESOLVER}/dashinterface/?${new URLSearchParams({ usi1: usi })}`;
 }
 
-/** URL of the mirror plot of a spectrum above a reference spectrum, drawn as SVG by the GNPS2 spectrum resolver. */
-export function mirrorImageUrl(usi, referenceUsi) {
-  return `${SPECTRUM_RESOLVER}/svg/mirror/?${new URLSearchParams({ usi1: usi, usi2: referenceUsi })}`;
+/** URL of the MassBank record a reference USI names, as JSON that a web page may read. */
+export function massbankRecordUrl(referenceUsi) {
+  return `${MASSBANK_RECORDS}/${encodeURIComponent(referenceUsi.split("accession:").pop())}`;
+}
+
+/** The peaks of a MassBank record, as pairs of m/z and intensity. */
+export function massbankPeaks(record) {
+  return record.peak.peak.values.map((peak) => [peak.mz, peak.intensity]);
+}
+
+/**
+ * Where to draw a fragmentation spectrum, in the units of an SVG `width` wide and `height`
+ * high. Each stick stands at `x` from the `axis` to its `tip`, scaled to the base peak of
+ * its own spectrum, along an m/z axis starting at zero. With `referencePeaks`, the reference
+ * hangs below the axis as a mirror plot. A stick is `matched` when the other spectrum has a
+ * fragment within 0.1 m/z, both lying more than 17 m/z below `precursorMz`, which is the rule
+ * of the cosine. The most intense fragments of each spectrum carry their m/z as `label`.
+ */
+export function spectrumDrawing({ peaks, referencePeaks, precursorMz }) {
+  const mirrored = referencePeaks !== undefined;
+  const margin = { top: 18, right: 14, bottom: mirrored ? 44 : 30, left: 14 };
+  const plot = { left: margin.left, right: SPECTRUM_WIDTH - margin.right, top: margin.top, bottom: margin.top + SPECTRUM_HEIGHT * (mirrored ? 2 : 1) };
+  const axis = mirrored ? (plot.top + plot.bottom) / 2 : plot.bottom;
+  const everyPeak = [...peaks, ...(referencePeaks ?? [])];
+  const maximumMz = Math.max(precursorMz, ...everyPeak.map(([mz]) => mz)) * 1.05;
+  const step = maximumMz <= 250 ? 50 : maximumMz <= 1200 ? 100 : 200;
+  const across = (mz) => plot.left + (mz / maximumMz) * (plot.right - plot.left);
+  const comparable = (mz) => mz < precursorMz - PRECURSOR_WINDOW;
+  const shared = (mz, others) => comparable(mz) && others.some(([other]) => comparable(other) && Math.abs(other - mz) <= FRAGMENT_TOLERANCE);
+  const sticksOf = (own, others, direction) => {
+    const base = Math.max(...own.map(([, intensity]) => intensity));
+    const labelled = new Set([...own].sort((left, right) => right[1] - left[1]).slice(0, LABELLED_FRAGMENTS));
+    return own.map((peak) => ({
+      mz: peak[0],
+      percent: (100 * peak[1]) / base,
+      x: across(peak[0]),
+      tip: axis + direction * (peak[1] / base) * SPECTRUM_HEIGHT,
+      reference: direction > 0,
+      matched: shared(peak[0], others),
+      label: labelled.has(peak) ? peak[0].toFixed(4) : undefined,
+    }));
+  };
+  return {
+    width: SPECTRUM_WIDTH,
+    height: plot.bottom + margin.bottom,
+    margin,
+    plot,
+    axis,
+    ticks: Array.from({ length: Math.floor(maximumMz / step) + 1 }, (_, index) => ({ x: across(index * step), label: String(index * step) })),
+    sticks: [...sticksOf(peaks, referencePeaks ?? [], -1), ...(mirrored ? sticksOf(referencePeaks, peaks, 1) : [])],
+  };
 }
 
 /** URL of the interactive GNPS2 page comparing a spectrum with a reference spectrum. */
