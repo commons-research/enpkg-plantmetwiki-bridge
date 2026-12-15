@@ -1,0 +1,10 @@
+# Endpoint ENPKG.
+# A feature has two spectra under one property, its isotope pattern and its fragmentation spectrum.
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+
+SELECT ?feature ?spectrum
+WHERE {
+  VALUES ?feature { {{features}} }
+  ?feature enpkg:has_raw_spectrum ?spectrum .
+}
+ORDER BY ?feature ?spectrum

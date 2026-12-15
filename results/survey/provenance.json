@@ -1,6 +1,6 @@
 {
   "command": "survey",
-  "generated": "2026-12-15T17:58:18+00:00",
+  "generated": "2026-12-15T18:54:20+00:00",
   "tool_version": "0.1.0",
   "python": "3.12.8",
   "queries": [
@@ -169,20 +169,70 @@
     {
       "query": "features.rq",
       "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
-      "rendered_sha256": "4303b7e3a8b34ef7bd20d32d2d2e568753e1eba9ad2aac8bd361639c458255b9",
-      "rows": 497
+      "rendered_sha256": "62c7b79c730e5db6b37af2078d1e86b0c88bf4c500a57c5ee8edfcc9c4f4a774",
+      "rows": 501
     },
     {
       "query": "features.rq",
       "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
-      "rendered_sha256": "b1a53b947b60df341d0efdd9ed2729dfee31d6a4a4a2d7e3a898925b7f826fee",
-      "rows": 765
+      "rendered_sha256": "03084f7a4aa8a71e88e967b4d1a9685fdd19d5446a282b33a6e4250a7c30d4be",
+      "rows": 768
     },
     {
       "query": "features.rq",
       "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
-      "rendered_sha256": "1c130a682a12c9b2f4f76c5955af0e7bb42fd7a761b3e81833c02f42614b1125",
-      "rows": 301
+      "rendered_sha256": "16e99823eeac87fb60a1dde6eec6c42047924f4518c9c5232eb05b45fd88103c",
+      "rows": 304
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "a989c159ee027300c348001daf037ca8d611421f775023bd545981963cb896de",
+      "rows": 200
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "c5347a3336695aae29ba7c45e08fa58e6f9a9aa2afdf2781369170cbdf14eea6",
+      "rows": 202
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "330aac9dedd75cd2182548afffc6da7aecd510886a01085ce4d64dede3b2f28d",
+      "rows": 200
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "1d1f51db4119924d697b2117b9c2b3d35a785f65d77ef3651c0f473dd338ea81",
+      "rows": 200
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "d69892d6fa3f06472389909a87849b184fe9805184ce3c35ce094ae66243f0e5",
+      "rows": 200
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "eb4d84964ebf82364cef7967d90dd76f507c32e2dd3391137b312455994b5e16",
+      "rows": 211
+    },
+    {
+      "query": "feature_spectra.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "d234e757bb6039232815cb5e674fbe48cdfbd3157b67247160d11da235090d0c",
+      "rows": 120
+    }
+  ],
+  "services": [
+    {
+      "service": "https://massbank.eu/MassBank-api/records",
+      "searches": 277,
+      "records": 4386,
+      "references": 3870
     }
   ]
 }

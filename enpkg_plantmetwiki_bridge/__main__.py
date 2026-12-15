@@ -16,6 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import astuple
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,7 @@ from .reconcile import (
     string_literal,
     taxon_pair_rows,
 )
+from .spectra import REFERENCE_FIELDS, Reference, massbank_reference, reference_matches
 from .summary import (
     ANNOTATED_FIELDS,
     COVERAGE_FIELDS,
@@ -56,6 +58,9 @@ GRAPH_PATH = Path("docs") / "survey.rete"
 VOCABULARY_PATH = Path("docs") / "vocab.ttl"
 REPOSITORY = "https://github.com/commons-research/enpkg-plantmetwiki-bridge"
 ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/"
+MASSBANK_RECORDS = "https://massbank.eu/MassBank-api/records"
+MASSBANK_ION_MODES = {"pos": "POSITIVE", "neg": "NEGATIVE"}
+MASSBANK_WORKERS = 4
 REQUEST_SECONDS = 180
 WIKIDATA_BATCH_SIZE = 150
 WIKIDATA_CHEMICAL_BATCH_SIZE = 300
@@ -69,15 +74,24 @@ class EndpointError(Exception):
 def run_select(endpoint: str, query: str) -> tuple[list[str], list[dict[str, str]]]:
     """Run a SPARQL `SELECT` on a named endpoint and return its columns and rows.
 
-    The whole exchange is bounded by `REQUEST_SECONDS`. Raises `EndpointError`
-    on an HTTP error, a network failure or an overrun.
+    Raises `EndpointError` as `fetch` does.
     """
-    deadline = time.monotonic() + REQUEST_SECONDS
     request = urllib.request.Request(
         ENDPOINTS[endpoint],
         data=urllib.parse.urlencode({"query": query}).encode(),
         headers={"Accept": "text/csv", "User-Agent": USER_AGENT},
     )
+    reader = csv.DictReader(io.StringIO(fetch(request, endpoint).decode("utf-8")))
+    return list(reader.fieldnames or []), list(reader)
+
+
+def fetch(request: urllib.request.Request, source: str) -> bytes:
+    """Return the body answered to a request, `source` naming the service in errors.
+
+    The whole exchange is bounded by `REQUEST_SECONDS`. Raises `EndpointError`
+    on an HTTP error, a network failure or an overrun.
+    """
+    deadline = time.monotonic() + REQUEST_SECONDS
     chunks: list[bytes] = []
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_SECONDS) as response:
@@ -85,15 +99,82 @@ def run_select(endpoint: str, query: str) -> tuple[list[str], list[dict[str, str
                 chunks.append(chunk)
                 if time.monotonic() > deadline:
                     raise EndpointError(
-                        f"{endpoint} did not finish within {REQUEST_SECONDS} s"
+                        f"{source} did not finish within {REQUEST_SECONDS} s"
                     )
     except urllib.error.HTTPError as error:
         detail = error.read(600).decode("utf-8", "replace").strip()
-        raise EndpointError(f"{endpoint} answered HTTP {error.code}. {detail}") from error
+        raise EndpointError(f"{source} answered HTTP {error.code}. {detail}") from error
     except (urllib.error.URLError, TimeoutError) as error:
-        raise EndpointError(f"{endpoint} could not be reached. {error}") from error
-    reader = csv.DictReader(io.StringIO(b"".join(chunks).decode("utf-8")))
-    return list(reader.fieldnames or []), list(reader)
+        raise EndpointError(f"{source} could not be reached. {error}") from error
+    return b"".join(chunks)
+
+
+def massbank_json(path: str) -> dict:
+    """Return the JSON document MassBank answers for a path below `MASSBANK_RECORDS`."""
+    request = urllib.request.Request(
+        MASSBANK_RECORDS + path,
+        headers={"Accept": "application/json", "User-Agent": USER_AGENT},
+    )
+    return json.loads(fetch(request, "massbank"))
+
+
+def massbank_references(
+    record: RunRecord, pairs: list[tuple[str, str]]
+) -> dict[tuple[str, str], list[Reference]]:
+    """Fetch the MassBank fragmentation spectra of each pair of first InChIKey block and ionization mode.
+
+    A record is kept only when one of its InChIKeys starts with the block.
+    """
+    accessions: dict[tuple[str, str], list[str]] = {}
+    for first_block, ionization in pairs:
+        search = urllib.parse.urlencode(
+            {
+                "inchi_key": first_block,
+                "ion_mode": MASSBANK_ION_MODES[ionization],
+                "ms_type": "MS2",
+            }
+        )
+        found = massbank_json(f"/search?{search}").get("data") or []
+        accessions[first_block, ionization] = sorted(entry["accession"] for entry in found)
+    wanted = sorted({accession for group in accessions.values() for accession in group})
+    with ThreadPoolExecutor(MASSBANK_WORKERS) as pool:
+        fetched = dict(
+            zip(
+                wanted,
+                pool.map(
+                    lambda accession: massbank_json("/" + urllib.parse.quote(accession)),
+                    wanted,
+                ),
+            )
+        )
+    references: dict[tuple[str, str], list[Reference]] = {}
+    for (first_block, ionization), group in accessions.items():
+        references[first_block, ionization] = [
+            reference
+            for accession in group
+            if first_block in massbank_first_blocks(fetched[accession])
+            and (reference := massbank_reference(fetched[accession])) is not None
+        ]
+    record.services.append(
+        {
+            "service": MASSBANK_RECORDS,
+            "searches": len(pairs),
+            "records": len(wanted),
+            "references": len(
+                {reference.accession for group in references.values() for reference in group}
+            ),
+        }
+    )
+    return references
+
+
+def massbank_first_blocks(massbank_record: dict) -> set[str]:
+    """Return the first InChIKey blocks a MassBank record states for its compound."""
+    return {
+        link["identifier"][:14]
+        for link in massbank_record["compound"].get("link") or []
+        if link["database"] == "INCHIKEY"
+    }
 
 
 def build_mapping(arguments: argparse.Namespace) -> None:
@@ -228,6 +309,21 @@ def survey_matches(arguments: argparse.Namespace) -> None:
                 f"ENPKG lists {listed[row.enpkg_taxon, row.inchikey_first_block]} features for "
                 f"{row.inchikey_first_block} in {row.enpkg_taxon}, where the survey counted {row.features}."
             )
+    spectrum_rows = record.run_batches(
+        "feature_spectra",
+        "enpkg",
+        "features",
+        [
+            iri_list(batch)
+            for batch in batched(sorted({row["feature"] for row in feature_rows}), 200)
+        ],
+        compress=True,
+    )
+    references = massbank_references(
+        record, sorted({(row["firstBlock"], row["ionization"]) for row in feature_rows})
+    )
+    matches = reference_matches(feature_rows, spectrum_rows, references)
+    write_table(directory / "reference_matches.tsv", REFERENCE_FIELDS, matches)
 
     coverage = taxon_coverage(matched, metabolite_rows, count_rows)
     write_table(
@@ -247,6 +343,10 @@ def survey_matches(arguments: argparse.Namespace) -> None:
             f"across {len({row.enpkg_taxon for row in rows})} taxa, on "
             f"{sum(row.features for row in rows)} features"
         )
+    print(
+        f"MassBank reference found for {len(matches)} of "
+        f"{len({(row['feature'], row['firstBlock']) for row in feature_rows})} annotated features"
+    )
     print(f"Results written to {directory}/")
 
 
@@ -266,6 +366,7 @@ def build_graph(arguments: argparse.Namespace) -> None:
         features=read_survey_table("features.tsv"),
         descriptions=read_survey_table("pathway_descriptions.tsv"),
         wikidata=read_survey_table("wikidata_chemicals.tsv"),
+        references=read_survey_table("reference_matches.tsv"),
     )
     builder = (
         rete_graph.Builder()
@@ -333,6 +434,7 @@ class RunRecord:
         self.command = command
         self.directory = directory
         self.queries: list[dict[str, object]] = []
+        self.services: list[dict[str, object]] = []
 
     def run(self, name: str, endpoint: str, **blocks: str) -> list[dict[str, str]]:
         """Render the template `name`, run it on `endpoint` and return its rows."""
@@ -407,6 +509,7 @@ class RunRecord:
             "tool_version": __version__,
             "python": platform.python_version(),
             "queries": self.queries,
+            "services": self.services,
         }
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "provenance.json").write_text(
