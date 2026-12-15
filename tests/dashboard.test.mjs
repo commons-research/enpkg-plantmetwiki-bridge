@@ -6,6 +6,8 @@ import {
   compoundOf,
   depictionUrl,
   descriptionParts,
+  enpkgStructureUrl,
+  enpkgTaxonUrl,
   evidenceOf,
   featuresOf,
   foundInTaxonUrl,
@@ -15,6 +17,8 @@ import {
   mirrorImageUrl,
   mirrorPageUrl,
   pageOf,
+  plantmetwikiMetaboliteUrl,
+  plantmetwikiTaxonUrl,
   spectrumImageUrl,
   spectrumPageUrl,
   taxaOf,
@@ -195,6 +199,29 @@ test("galleryView hides hypotheses and widespread structures, and ranks by the b
     ["scopolamine", "Datura stramonium", 3, ["Datura stramonium"]],
     ["(S)-atropine", "Datura stramonium", 2, ["Datura stramonium"]],
   ]);
+});
+
+test("ENPKG links open the GraphDB workbench on the ENPKG repository", () => {
+  const structure = new URL(enpkgStructureUrl("STECJAGHUSJQJN"));
+  assert.equal(structure.origin + structure.pathname, "https://enpkg.commons-lab.org/graphdb/resource");
+  assert.equal(structure.searchParams.get("repositoryId"), "ENPKG");
+  assert.equal(structure.searchParams.get("uri"), "https://enpkg.commons-lab.org/kg/STECJAGHUSJQJN");
+  const taxon = new URL(enpkgTaxonUrl("http://www.wikidata.org/entity/Q30959"));
+  assert.equal(taxon.origin + taxon.pathname, "https://enpkg.commons-lab.org/graphdb/resource");
+  assert.equal(taxon.searchParams.get("repositoryId"), "ENPKG");
+  assert.equal(taxon.searchParams.get("uri"), "http://www.wikidata.org/entity/Q30959");
+  assert.equal(taxon.searchParams.get("role"), "object");
+});
+
+test("PlantMetWiki links ask its endpoint for the pathways of a metabolite or of a taxon, as a web page", () => {
+  const metabolite = new URL(plantmetwikiMetaboliteUrl("STECJAGHUSJQJN-USLFZFAMSA-N"));
+  assert.equal(metabolite.origin + metabolite.pathname, "https://plantmetwiki.bioinformatics.nl/sparql");
+  assert.equal(metabolite.searchParams.get("format"), "text/html");
+  assert.match(metabolite.searchParams.get("query"), /<https:\/\/identifiers\.org\/inchikey\/STECJAGHUSJQJN-USLFZFAMSA-N> dcterms:isPartOf \?pathway/);
+  const taxon = new URL(plantmetwikiTaxonUrl("http://purl.obolibrary.org/obo/NCBITaxon_4076"));
+  assert.equal(taxon.origin + taxon.pathname, "https://plantmetwiki.bioinformatics.nl/sparql");
+  assert.equal(taxon.searchParams.get("format"), "text/html");
+  assert.match(taxon.searchParams.get("query"), /wp:organism <http:\/\/purl\.obolibrary\.org\/obo\/NCBITaxon_4076>/);
 });
 
 test("foundInTaxonUrl opens the found in taxon statements of a Wikidata item", () => {
