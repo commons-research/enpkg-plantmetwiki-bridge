@@ -52,8 +52,25 @@ class TaxonCoverage:
     enpkg_annotated_features: int
 
 
+@dataclass(frozen=True)
+class EvidenceCount:
+    """Number of pairs of ENPKG taxon and pathway structure sharing one combination of evidence.
+
+    `match_level` is `species` when a pathway of the same species holds the
+    structure, and `genus` when only pathways of other species of the genus
+    do. `reported` tells that Wikidata states the structure as found in the
+    taxon, `annotated` that ENPKG annotated it in an extract of the taxon.
+    """
+
+    match_level: str
+    reported: bool
+    annotated: bool
+    pairs: int
+
+
 ANNOTATED_FIELDS = tuple(field.name for field in fields(AnnotatedMetabolite))
 COVERAGE_FIELDS = tuple(field.name for field in fields(TaxonCoverage))
+EVIDENCE_FIELDS = tuple(field.name for field in fields(EvidenceCount))
 
 
 def annotated_metabolites(
@@ -130,6 +147,39 @@ def taxon_coverage(
             ),
         )
         for match in matches
+    ]
+
+
+def evidence_counts(
+    matches: Iterable[TaxonMatch],
+    metabolite_rows: Iterable[Mapping[str, str]],
+    occurrence_rows: Iterable[Mapping[str, str]],
+) -> list[EvidenceCount]:
+    """Count the pairs of taxon and pathway structure per combination of evidence.
+
+    `occurrence_rows` come from `wikidata_occurrences.rq` and carry `taxon`
+    (the Wikidata IRI) and `inchikey`. A report counts whatever the
+    stereoisomer. All eight combinations come back, species level first.
+    """
+    wikidata_of = {match.enpkg_taxon: match.wikidata for match in matches}
+    reported = {(row["taxon"], _first_block(row)) for row in occurrence_rows}
+    level: dict[tuple[str, str], str] = {}
+    annotated: set[tuple[str, str]] = set()
+    for row in metabolite_rows:
+        key = (row["enpkgTaxon"], _first_block(row))
+        if level.get(key) != "species":
+            level[key] = row["matchLevel"]
+        if int(row["featuresSameStructure"]) > 0:
+            annotated.add(key)
+    pairs: dict[tuple[str, bool, bool], int] = defaultdict(int)
+    for (taxon, first_block), match_level in level.items():
+        is_reported = (wikidata_of[taxon], first_block) in reported
+        pairs[match_level, is_reported, (taxon, first_block) in annotated] += 1
+    return [
+        EvidenceCount(match_level, is_reported, is_annotated, pairs[match_level, is_reported, is_annotated])
+        for match_level in ("species", "genus")
+        for is_reported in (True, False)
+        for is_annotated in (True, False)
     ]
 
 

@@ -1,0 +1,13 @@
+# Endpoint Wikidata.
+# Every chemical Wikidata states as found in one of the taxa (P703), with its InChIKey (P235).
+# Most of these statements were contributed by the LOTUS initiative and carry the reference
+# of the publication reporting the occurrence.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?taxon ?compound ?inchikey
+WHERE {
+  VALUES ?taxon { {{taxa}} }
+  ?compound wdt:P703 ?taxon ;
+            wdt:P235 ?inchikey .
+}
+ORDER BY ?taxon ?inchikey ?compound

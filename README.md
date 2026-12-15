@@ -13,6 +13,7 @@ Reconciles the taxa of the [ENPKG](https://enpkg.commons-lab.org/graphdb/) knowl
 | Taxon | Wikidata item (`enpkg:has_wd_id`) | NCBITaxon IRI (`wp:organism`) | Wikidata `P685` (NCBI taxonomy ID), climbing `P171` to the genus when the species differ |
 | Structure | `enpkg:InChIkey2D`, the first InChIKey block | `https://identifiers.org/inchikey/<key>` | first 14 characters of the InChIKey |
 | Chemical class | `enpkg:has_npc_class` (NPClassifier) | none | class of the pathway metabolite, looked up in ENPKG |
+| Literature | Wikidata item of the taxon | none | Wikidata `P703` (found in taxon) on any chemical sharing the first InChIKey block |
 
 A match is `species` when both graphs hold the same NCBI taxon and `genus` when PlantMetWiki holds another species of the same genus. Matching on identifiers also catches synonyms, for example ENPKG `Panicum maximum` and PlantMetWiki `Megathyrsus maximus`.
 
@@ -52,6 +53,9 @@ uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph   # the file 
 | `pathway_descriptions.tsv` | the PlantCyc description of each pathway |
 | `wikidata_chemicals.tsv` | the Wikidata item of each metabolite, found by InChIKey. `neutral form` marks an item found for the uncharged form, because PlantCyc mostly records the charged one |
 | `metabolite_smiles.tsv` | the SMILES the structures are drawn from |
+| `wikidata_occurrences.tsv.gz` | every chemical Wikidata states as found in a matched taxon (`P703`), with its InChIKey. Most of these statements were contributed by [LOTUS](https://lotus.naturalproducts.net/) with their literature reference |
+| `evidence_counts.tsv` | pairs of taxon and pathway structure per combination of three lines of evidence, a pathway of the species or of the genus only, a report in Wikidata, an annotation in ENPKG |
+| `enpkg_structure_taxa.tsv` | for each pathway structure, the number of ENPKG taxa with a feature annotated as it, over the whole of ENPKG |
 
 `graph` turns the survey tables into `docs/survey.rete`, one RDF graph in a [rete](https://github.com/caviri/rete) file. The dashboard in `docs/` is a static page that queries this file with SPARQL in the browser. It draws each structure through the [naturalproducts.net cheminformatics API](https://api.naturalproducts.net/latest/docs) and each fragmentation spectrum through the [GNPS2 spectrum resolver](https://metabolomics-usi.gnps2.org/), as a mirror plot against its MassBank reference when there is one, and links each feature to its LC-MS file in the [GNPS2 dashboard](https://dashboard.gnps2.org/), opened on the ion of the feature. Genus-level results carry a `Hypothesis` tag and can be hidden. "Query the graph" runs SPARQL on the file in the page, starting from the examples of `docs/query-examples.json`. Serve the page locally with `python -m http.server -d docs`.
 
@@ -69,6 +73,23 @@ The cosine of `reference_matches.tsv` is computed on square-rooted intensities, 
 
 **Reference spectra.** MassBank holds a reference of the same structure and ion for 745 of the 1,336 annotated pairs of feature and structure. The cosine reaches 0.7 for 456 of them. Scopolamine in *Datura stramonium* matches its reference with a cosine of 0.98 on 24 fragments.
 
+**Three lines of evidence.** A pathway recorded for the species, a report of the structure in the taxon in Wikidata, and an annotation in ENPKG are compared for each of the 19,112 pairs of taxon and pathway structure.
+
+| Pathway recorded for | Reported in Wikidata | Annotated in ENPKG | Pairs |
+|---|---|---|---|
+| the species | yes | yes | 55 |
+| the species | yes | no | 427 |
+| the species | no | yes | 19 |
+| the species | no | no | 3,185 |
+| another species of the genus | yes | yes | 70 |
+| another species of the genus | yes | no | 414 |
+| another species of the genus | no | yes | 342 |
+| another species of the genus | no | no | 14,600 |
+
+The 55 pairs with all three include scopolamine in *Datura stramonium* and piperine in *Piper nigrum*. The 19 annotated but unreported pairs are candidates for a new occurrence report, for example narirutin in *Citrus aurantium*. The 70 genus-level pairs that are both reported and annotated, such as catharanthine in *Catharanthus ovalis* and quinidine in *Cinchona calisaya*, are the best candidates for extending a pathway to the species.
+
+**Widespread structures.** 978 of the 2,300 pathway structures are annotated somewhere in ENPKG, which holds annotations for 1,023 taxa. α-Linolenate is annotated in 793 of them, scopolamine in 3. Of the 230 structures annotated in a matched taxon, 90 are annotated in at most 10 ENPKG taxa. The dashboard hides the widespread ones on request.
+
 **All genus-level matches, as hypotheses.** Pathways of another species of the genus bring 2,102 structures. 194 of them are annotated in an ENPKG taxon whose own species pathways do not hold them, across 70 taxa, on 1,157 features. *Solanum* dominates, because PlantMetWiki holds tomato and potato pathways and ENPKG holds many other *Solanum* species (*S. melongena* 54 structures, *S. macrocarpon* 51). Many of these structures are widespread metabolites such as α-linolenate and naringenin, whose annotation says little about the pathway.
 
 ## Limits
@@ -76,6 +97,9 @@ The cosine of `reference_matches.tsv` is computed on square-rooted intensities, 
 - PlantMetWiki holds gene clusters for *Arabidopsis thaliana* only, and ENPKG holds no *Arabidopsis*. A cluster is therefore reachable only through a pathway it shares with the queried taxon.
 - A genus-level match transfers knowledge from another species. Read it as a hypothesis.
 - Structures are compared without stereochemistry, and ENPKG annotations are computational (SIRIUS, ISDB).
+- A report and an annotation are not fully independent. ISDB rewards candidates already reported in the taxon of the extract, so an ISDB annotation partly echoes the literature. SIRIUS and the MassBank cosine do not use it.
+- A report is read on the Wikidata item of the taxon itself. A report made on a synonym, a subspecies or a variety with its own item is missed.
+- The number of ENPKG taxa a structure is annotated in also grows with annotation errors. A structure proposed for many unrelated extracts is hidden by the same filter as a truly widespread one.
 - Class-level counts are unreliable for primary metabolites. ENPKG classes β-D-glucopyranose under flavones, which inflates its count.
 - Pathway metabolites that PlantMetWiki identifies by ChEBI or MetaNetX only (generic compounds such as "a proanthocyanidin") are left out.
 - ENPKG taxa whose genus has no NCBI ID in Wikidata stay unmatched (3 taxa have no genus at all, 3 more a genus without NCBI ID).
@@ -90,7 +114,7 @@ The code is under the [MIT licence](LICENSE). The files under `mappings/` and `r
 | [PlantCyc 17.0.0](https://plantcyc.org/), Plant Metabolic Network, title held by the Carnegie Institution and its licensors. Served as RDF by [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) ([conversion pipeline](https://doi.org/10.5281/zenodo.18404067)) | pathway titles and descriptions, gene, protein and metabolite names and identifiers | [PMN open database licence](https://plantcyc.org/?webform=license-agreement) |
 | MIBiG 4.0 and plantiSMASH v2, served by PlantMetWiki | gene cluster and gene identifiers | CC BY 4.0 and GPL 3.0 |
 | [ENPKG](https://enpkg.commons-lab.org/graphdb/) | taxon names, Wikidata items, annotated features with their USI, m/z, retention time, sample, organ, annotation scores and spectra | vocabulary under CC BY-NC-SA 4.0 |
-| [Wikidata](https://www.wikidata.org/) | NCBI taxonomy IDs and genus of each taxon, item of each metabolite | CC0 |
+| [Wikidata](https://www.wikidata.org/) | NCBI taxonomy IDs and genus of each taxon, item of each metabolite, chemicals found in each taxon | CC0 |
 | [GNPS2](https://gnps2.org/) and [MassIVE](https://massive.ucsd.edu/) datasets `MSV000087728` and `MSV000093464` | nothing is copied. The dashboard asks GNPS2 for the spectrum images and links to the LC-MS files | terms of the datasets |
 | [MassBank](https://massbank.eu/) | accession, title and licence of the reference record chosen for a feature. The reference spectra themselves are read to compute the cosine and are not copied | licence of each record, listed in `reference_matches.tsv` (CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA or CC0) |
 

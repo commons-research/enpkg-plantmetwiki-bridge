@@ -89,10 +89,14 @@ def feature_row(annotation: str = "SiriusStructureAnnotation", organ: str = "lea
     }
 
 
+def occurrence_row(item: str, inchikey: str, taxon: str = "http://www.wikidata.org/entity/Q30959") -> dict[str, str]:
+    return {"taxon": taxon, "compound": "http://www.wikidata.org/entity/" + item, "inchikey": inchikey}
+
+
 def triples(**tables) -> list[str]:
     tables.setdefault("coverage", [coverage_row()])
     tables.setdefault("metabolites", [metabolite_row()])
-    for name in ("smiles", "features", "descriptions", "wikidata", "references"):
+    for name in ("smiles", "features", "descriptions", "wikidata", "references", "structure_taxa", "occurrences"):
         tables.setdefault(name, [])
     return survey_triples(**tables)
 
@@ -109,9 +113,11 @@ class SurveyTriplesTest(unittest.TestCase):
         structure = f"<{BASE}structure/STECJAGHUSJQJN>"
         observation = f"<{BASE}observation/datura-stramonium/STECJAGHUSJQJN>"
         self.assertEqual(
-            triples(),
+            triples(structure_taxa=[{"firstBlock": "STECJAGHUSJQJN", "taxa": "3", "allTaxa": "1023"}]),
             sorted(
                 [
+                    f'<{BASE}survey.rete> {vocabulary("taxaWithAnnotations")} "1023"{INTEGER} .',
+                    f'{structure} {vocabulary("annotatedInTaxa")} "3"{INTEGER} .',
                     f"{taxon} {RDF_TYPE} {vocabulary('Taxon')} .",
                     f'{taxon} {RDFS_LABEL} "Datura stramonium" .',
                     f"{taxon} {vocabulary('wikidata')} <http://www.wikidata.org/entity/Q30959> .",
@@ -153,6 +159,58 @@ class SurveyTriplesTest(unittest.TestCase):
         self.assertIn(f"{match} {vocabulary('pathway')} <{PATHWAY}> .", text)
         self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Taxon')}"), 1)
         self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Observation')}"), 1)
+
+    def test_structure_annotated_nowhere_in_enpkg_counts_zero_taxa(self):
+        text = "\n".join(
+            triples(
+                metabolites=[metabolite_row(features=0)],
+                structure_taxa=[{"firstBlock": "RKUNBYITZUJHSG", "taxa": "9", "allTaxa": "1023"}],
+            )
+        )
+        self.assertIn(f'<{BASE}structure/STECJAGHUSJQJN> {vocabulary("annotatedInTaxa")} "0"{INTEGER} .', text)
+        self.assertNotIn("RKUNBYITZUJHSG", text)
+
+    def test_wikidata_occurrence_becomes_a_report_whatever_the_stereoisomer(self):
+        text = "\n".join(
+            triples(
+                occurrences=[
+                    occurrence_row("Q337188", SCOPOLAMINE),
+                    occurrence_row("Q27106226", "STECJAGHUSJQJN-UHFFFAOYSA-N"),
+                ]
+            )
+        )
+        report = f"<{BASE}report/datura-stramonium/STECJAGHUSJQJN>"
+        for line in (
+            f"{report} {RDF_TYPE} {vocabulary('Report')} .",
+            f"{report} {vocabulary('taxon')} <{BASE}taxon/datura-stramonium> .",
+            f"{report} {vocabulary('structure')} <{BASE}structure/STECJAGHUSJQJN> .",
+            f"{report} {vocabulary('wikidata')} <http://www.wikidata.org/entity/Q337188> .",
+            f"{report} {vocabulary('wikidata')} <http://www.wikidata.org/entity/Q27106226> .",
+        ):
+            self.assertIn(line, text)
+        self.assertEqual(text.count(f"{RDF_TYPE} {vocabulary('Report')}"), 1)
+
+    def test_occurrence_in_another_taxon_or_of_another_structure_adds_no_report(self):
+        text = "\n".join(
+            triples(
+                occurrences=[
+                    occurrence_row("Q337188", SCOPOLAMINE, taxon="http://www.wikidata.org/entity/Q1"),
+                    occurrence_row("Q407592", "RKUNBYITZUJHSG-FXUDXRNXSA-N"),
+                ]
+            )
+        )
+        self.assertNotIn("Report", text)
+
+    def test_taxa_sharing_one_wikidata_item_each_get_the_report(self):
+        text = "\n".join(
+            triples(
+                coverage=[coverage_row(), coverage_row(taxon="Datura tatula")],
+                metabolites=[metabolite_row(), metabolite_row(taxon="Datura tatula", features=0)],
+                occurrences=[occurrence_row("Q337188", SCOPOLAMINE)],
+            )
+        )
+        self.assertIn(f"<{BASE}report/datura-stramonium/STECJAGHUSJQJN> {RDF_TYPE} {vocabulary('Report')} .", text)
+        self.assertIn(f"<{BASE}report/datura-tatula/STECJAGHUSJQJN> {RDF_TYPE} {vocabulary('Report')} .", text)
 
     def test_feature_carries_what_the_gnps_links_need(self):
         text = "\n".join(triples(features=[feature_row(), feature_row("IsdbAnnotation")]))
@@ -360,6 +418,8 @@ class RoundTripTest(unittest.TestCase):
                         descriptions=[],
                         wikidata=[],
                         references=read_table(SURVEY_DIRECTORY / "reference_matches.tsv"),
+                        structure_taxa=read_table(SURVEY_DIRECTORY / "enpkg_structure_taxa.tsv"),
+                        occurrences=read_table(SURVEY_DIRECTORY / "wikidata_occurrences.tsv.gz"),
                     )
                 )
                 + "\n",
@@ -420,6 +480,22 @@ class RoundTripTest(unittest.TestCase):
         self.assertGreater(len(observations), 0)
         self.assertEqual(
             [row["observation"].value for row in observations if row["declared"].value != row["listed"].value],
+            [],
+        )
+
+        observed_in = graph.query(
+            f"""
+            SELECT ?structure ?annotatedInTaxa (COUNT(DISTINCT ?item) AS ?matchedTaxa)
+            WHERE {{
+              ?observation a <{VOCABULARY}Observation> ; <{VOCABULARY}structure> ?structure ; <{VOCABULARY}taxon> ?taxon .
+              ?taxon <{VOCABULARY}wikidata> ?item .
+              ?structure <{VOCABULARY}annotatedInTaxa> ?annotatedInTaxa .
+            }} GROUP BY ?structure ?annotatedInTaxa
+            """
+        )
+        self.assertGreater(len(observed_in), 0)
+        self.assertEqual(
+            [row["structure"].value for row in observed_in if int(row["matchedTaxa"].value) > int(row["annotatedInTaxa"].value)],
             [],
         )
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 import html
 import re
 import urllib.parse
+from collections import defaultdict
 from collections.abc import Iterable, Mapping
 
 from .reconcile import bracketed_iri, wikidata_chemicals
@@ -52,12 +53,16 @@ def survey_triples(
     descriptions: Iterable[Mapping[str, str]],
     wikidata: Iterable[Mapping[str, str]],
     references: Iterable[Mapping[str, str]],
+    structure_taxa: Iterable[Mapping[str, str]],
+    occurrences: Iterable[Mapping[str, str]],
 ) -> list[str]:
     """Return the survey as sorted, distinct N-Triples lines.
 
     Each argument takes the rows of the survey table of the same name
     (`wikidata` those of `wikidata_chemicals.tsv`, `smiles` those of
-    `metabolite_smiles.tsv`, `references` those of `reference_matches.tsv`).
+    `metabolite_smiles.tsv`, `references` those of `reference_matches.tsv`,
+    `structure_taxa` those of `enpkg_structure_taxa.tsv`, `occurrences` those
+    of `wikidata_occurrences.tsv.gz`).
 
     A taxon has one match per PlantMetWiki taxon of its species or genus. A
     match points to the pathways of that PlantMetWiki taxon, a pathway to its
@@ -68,6 +73,11 @@ def survey_triples(
     similar MassBank record. A metabolite with several recorded SMILES keeps
     the first in sort order.
 
+    A structure carries the number of ENPKG taxa it is annotated in, zero
+    when `structure_taxa` does not list it. A report ties a taxon to a
+    structure of the survey that Wikidata states as found in that taxon, on
+    the item of any stereoisomer.
+
     Raises `ValueError` for an IRI or an InChIKey that is not well formed.
     """
     metabolite_rows = list(metabolites)
@@ -77,9 +87,15 @@ def survey_triples(
         if known is None or row["smiles"] < known:
             first_smiles[row["inchikey"]] = row["smiles"]
     chemicals = wikidata_chemicals({row["inchikey"] for row in metabolite_rows}, wikidata)
-
+    annotated_in: dict[str, str] = {}
     triples: set[str] = set()
+    for row in structure_taxa:
+        annotated_in[row["firstBlock"]] = row["taxa"]
+        triples.add(f"<{BASE}survey.rete> {_term('taxaWithAnnotations')} {_integer(row['allTaxa'])} .")
+
+    names_of_item: dict[str, set[str]] = defaultdict(set)
     for row in coverage:
+        names_of_item[row["wikidata"]].add(row["enpkg_taxon"])
         taxon = _taxon(row["enpkg_taxon"])
         match = _match(row["enpkg_taxon"], row["plantmetwiki_taxon"])
         triples |= {
@@ -95,11 +111,13 @@ def survey_triples(
         }
 
     pathways: set[str] = set()
+    first_blocks: set[str] = set()
     for row in metabolite_rows:
         inchikey = row["inchikey"]
         if _INCHIKEY.fullmatch(inchikey) is None:
             raise ValueError(f"not an InChIKey: {inchikey!r}")
         first_block = inchikey[:14]
+        first_blocks.add(first_block)
         taxon = _taxon(row["enpkgTaxon"])
         pathway = bracketed_iri(row["pathway"])
         pathways.add(row["pathway"])
@@ -116,6 +134,7 @@ def survey_triples(
             f"{metabolite} {_term('structure')} {structure} .",
             f"{structure} {_RDF_TYPE} {_term('Structure')} .",
             f"{structure} {_term('inchikeyFirstBlock')} {_literal(first_block)} .",
+            f"{structure} {_term('annotatedInTaxa')} {_integer(annotated_in.get(first_block, '0'))} .",
         }
         if inchikey in first_smiles:
             triples.add(f"{metabolite} {_term('smiles')} {_literal(first_smiles[inchikey])} .")
@@ -132,6 +151,19 @@ def survey_triples(
                 f"{observation} {_term('taxon')} {taxon} .",
                 f"{observation} {_term('structure')} {structure} .",
                 f"{observation} {_term('features')} {_integer(row['featuresSameStructure'])} .",
+            }
+
+    for row in occurrences:
+        first_block = row["inchikey"][:14]
+        if first_block not in first_blocks:
+            continue
+        for name in names_of_item.get(row["taxon"], ()):
+            report = f"<{BASE}report/{_slug(name)}/{first_block}>"
+            triples |= {
+                f"{report} {_RDF_TYPE} {_term('Report')} .",
+                f"{report} {_term('taxon')} {_taxon(name)} .",
+                f"{report} {_term('structure')} {_structure(first_block)} .",
+                f"{report} {_term('wikidata')} {bracketed_iri(row['compound'])} .",
             }
 
     for row in descriptions:

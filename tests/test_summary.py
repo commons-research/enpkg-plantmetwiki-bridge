@@ -5,8 +5,10 @@ import unittest
 from enpkg_plantmetwiki_bridge.reconcile import TaxonMatch
 from enpkg_plantmetwiki_bridge.summary import (
     AnnotatedMetabolite,
+    EvidenceCount,
     TaxonCoverage,
     annotated_metabolites,
+    evidence_counts,
     taxon_coverage,
 )
 
@@ -193,6 +195,55 @@ class TaxonCoverageTest(unittest.TestCase):
             ],
             [("Euonymus alatus", 0, 40), ("Euonymus indicus", 1, 700)],
         )
+
+
+class EvidenceCountsTest(unittest.TestCase):
+    def test_pairs_are_counted_per_combination_of_pathway_level_report_and_annotation(self):
+        congener = NCBI + "4075"
+        pathway = "tropane alkaloids biosynthesis"
+        matches = [
+            species_match("Datura stramonium", "Q30959", DATURA),
+            species_match("Datura metel", "Q161755", congener, level="genus"),
+        ]
+        rows = [
+            metabolite_row("scopolamine", SCOPOLAMINE, pathway, 6),
+            metabolite_row("(S)-atropine", ATROPINE, pathway, 0),
+            metabolite_row("H₂O", WATER, pathway, 0),
+            metabolite_row("scopolamine", SCOPOLAMINE, pathway, 1, taxon="Datura metel", plantmetwiki_taxon=congener, level="genus"),
+        ]
+        occurrences = [
+            {"taxon": WIKIDATA + "Q30959", "compound": WIKIDATA + "Q337188", "inchikey": "STECJAGHUSJQJN-UHFFFAOYSA-N"},
+            {"taxon": WIKIDATA + "Q30959", "compound": WIKIDATA + "Q26841227", "inchikey": ATROPINE},
+            {"taxon": WIKIDATA + "Q30959", "compound": WIKIDATA + "Q2", "inchikey": "ZZZZZZZZZZZZZZ-UHFFFAOYSA-N"},
+        ]
+        self.assertEqual(
+            evidence_counts(matches, rows, occurrences),
+            [
+                EvidenceCount("species", True, True, 1),
+                EvidenceCount("species", True, False, 1),
+                EvidenceCount("species", False, True, 0),
+                EvidenceCount("species", False, False, 1),
+                EvidenceCount("genus", True, True, 0),
+                EvidenceCount("genus", True, False, 0),
+                EvidenceCount("genus", False, True, 1),
+                EvidenceCount("genus", False, False, 0),
+            ],
+        )
+
+    def test_structure_held_at_both_levels_counts_once_at_species_level(self):
+        congener = NCBI + "4075"
+        pathway = "tropane alkaloids biosynthesis"
+        matches = [
+            species_match("Datura stramonium", "Q30959", DATURA),
+            species_match("Datura stramonium", "Q30959", congener, level="genus"),
+        ]
+        rows = [
+            metabolite_row("scopolamine", SCOPOLAMINE, pathway, 6, plantmetwiki_taxon=congener, level="genus"),
+            metabolite_row("scopolamine", SCOPOLAMINE, pathway, 6),
+        ]
+        counted = {(row.match_level, row.reported, row.annotated): row.pairs for row in evidence_counts(matches, rows, [])}
+        self.assertEqual(counted["species", False, True], 1)
+        self.assertEqual(sum(counted.values()), 1)
 
 
 if __name__ == "__main__":
