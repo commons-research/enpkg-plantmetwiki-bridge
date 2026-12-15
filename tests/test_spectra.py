@@ -6,6 +6,7 @@ from enpkg_plantmetwiki_bridge.spectra import (
     Reference,
     best_reference,
     cosine_similarity,
+    dashboard_spectra,
     fragmentation_spectrum,
     massbank_reference,
     parse_peaks,
@@ -145,6 +146,23 @@ class ReferenceMatchesTest(unittest.TestCase):
         feature_row = {"feature": FEATURE, "firstBlock": "STECJAGHUSJQJN", "ionization": "neg", "precursorMz": "302.14"}
         self.assertEqual(
             reference_matches([feature_row], [{"feature": FEATURE, "spectrum": FRAGMENTS}], {}), []
+        )
+
+
+class DashboardSpectraTest(unittest.TestCase):
+    def test_each_feature_gets_its_fragmentation_spectrum_as_percent_of_the_base_peak(self):
+        usi = "mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4"
+        other = FEATURE.replace("scan:4", "scan:9")
+        self.assertEqual(
+            dashboard_spectra(
+                [{"feature": FEATURE, "usi": usi}, {"feature": FEATURE, "usi": usi}],
+                [
+                    {"feature": FEATURE, "spectrum": ISOTOPE_PATTERN},
+                    {"feature": FEATURE, "spectrum": "((138.09131, 0.5), (156.1019, 0.25), (304.1539, 0.0004))"},
+                    {"feature": other, "spectrum": FRAGMENTS},
+                ],
+            ),
+            {usi: [(138.0913, 100.0), (156.1019, 50.0), (304.1539, 0.08)]},
         )
 
 

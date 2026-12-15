@@ -18,13 +18,14 @@ import {
   lcmsDashboardUrl,
   lotusCurationUrl,
   matchesOf,
-  mirrorImageUrl,
+  massbankPeaks,
+  massbankRecordUrl,
   mirrorPageUrl,
   SPREAD_POSITIONS,
   pageOf,
   plantmetwikiMetaboliteUrl,
   plantmetwikiTaxonUrl,
-  spectrumImageUrl,
+  spectrumDrawing,
   spectrumPageUrl,
   spreadCaption,
   spreadCeiling,
@@ -57,9 +58,6 @@ test("depictionUrl encodes the SMILES for the naturalproducts depiction endpoint
 });
 
 test("spectrum links carry the USI to the GNPS2 spectrum resolver", () => {
-  const image = new URL(spectrumImageUrl(USI));
-  assert.equal(image.origin + image.pathname, "https://metabolomics-usi.gnps2.org/svg/");
-  assert.equal(image.searchParams.get("usi1"), USI);
   const page = new URL(spectrumPageUrl(USI));
   assert.equal(page.origin + page.pathname, "https://metabolomics-usi.gnps2.org/dashinterface/");
   assert.equal(page.searchParams.get("usi1"), USI);
@@ -348,13 +346,70 @@ test("annotatedGallery marks a structure as hypothesis only where no same-specie
 
 test("mirror links carry the spectrum and its reference to the GNPS2 spectrum resolver", () => {
   const reference = "mzspec:MASSBANK::accession:MSBNK-ACES_SU-AS000770";
-  const image = new URL(mirrorImageUrl(USI, reference));
-  assert.equal(image.origin + image.pathname, "https://metabolomics-usi.gnps2.org/svg/mirror/");
-  assert.equal(image.searchParams.get("usi1"), USI);
-  assert.equal(image.searchParams.get("usi2"), reference);
   const page = new URL(mirrorPageUrl(USI, reference));
   assert.equal(page.origin + page.pathname, "https://metabolomics-usi.gnps2.org/dashinterface/");
   assert.equal(page.searchParams.get("usi2"), reference);
+});
+
+test("a MassBank reference is read from the record its USI names", () => {
+  assert.equal(massbankRecordUrl("mzspec:MASSBANK::accession:MSBNK-ACES_SU-AS000770"), "https://massbank.eu/MassBank-api/records/MSBNK-ACES_SU-AS000770");
+  const record = { accession: "MSBNK-A", peak: { peak: { values: [{ id: 1, mz: 138.0913, intensity: 177, rel: 500 }, { id: 2, mz: 304.154, intensity: 354, rel: 999 }] } } };
+  assert.deepEqual(massbankPeaks(record), [[138.0913, 177], [304.154, 354]]);
+});
+
+test("spectrumDrawing scales each stick to the base peak along an m/z axis starting at zero", () => {
+  const drawing = spectrumDrawing({ peaks: [[100, 50], [200, 100], [400, 25]], precursorMz: 400 });
+  const { plot } = drawing;
+  assert.equal(drawing.height, plot.bottom + drawing.margin.bottom);
+  assert.equal(drawing.axis, plot.bottom);
+  assert.deepEqual(
+    drawing.sticks.map((stick) => [stick.mz, stick.matched, Math.round(((stick.x - plot.left) / (plot.right - plot.left)) * 1000), Math.round(((drawing.axis - stick.tip) / (plot.bottom - plot.top)) * 100)]),
+    [
+      [100, false, 238, 50],
+      [200, false, 476, 100],
+      [400, false, 952, 25],
+    ],
+  );
+  assert.deepEqual(drawing.ticks.map((tick) => tick.label), ["0", "100", "200", "300", "400"]);
+});
+
+test("spectrumDrawing mirrors the reference below the axis and marks the shared fragments", () => {
+  const drawing = spectrumDrawing({
+    peaks: [[138.0913, 100], [156.1019, 50], [290.2, 80], [304.1539, 80]],
+    referencePeaks: [[138.05, 999], [156.3, 400], [290.25, 300], [304.154, 500]],
+    precursorMz: 304.154,
+  });
+  const half = drawing.axis - drawing.plot.top;
+  assert.equal(drawing.plot.bottom - drawing.axis, half);
+  assert.deepEqual(
+    drawing.sticks.map((stick) => [stick.mz, stick.reference, stick.matched, Math.round(((stick.tip - drawing.axis) / half) * 100)]),
+    [
+      [138.0913, false, true, -100],
+      [156.1019, false, false, -50],
+      [290.2, false, false, -80],
+      [304.1539, false, false, -80],
+      [138.05, true, true, 100],
+      [156.3, true, false, 40],
+      [290.25, true, false, 30],
+      [304.154, true, false, 50],
+    ],
+  );
+});
+
+test("spectrumDrawing labels the most intense fragments of each spectrum with their m/z", () => {
+  const peaks = [[50, 1], [60, 90], [70, 2], [80, 100], [90, 3], [100, 80], [110, 4], [120, 70], [130, 60], [140, 5]];
+  const drawing = spectrumDrawing({ peaks, referencePeaks: [[80.01, 10]], precursorMz: 300 });
+  assert.deepEqual(
+    drawing.sticks.filter((stick) => stick.label).map((stick) => [stick.reference, stick.label]),
+    [
+      [false, "60.0000"],
+      [false, "80.0000"],
+      [false, "100.0000"],
+      [false, "120.0000"],
+      [false, "130.0000"],
+      [true, "80.0100"],
+    ],
+  );
 });
 
 test("featuresOf gives each feature its annotations with their scores and its reference, sorted by sample then mass", () => {
