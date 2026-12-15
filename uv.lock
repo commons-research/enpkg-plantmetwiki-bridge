@@ -1,0 +1,31 @@
+version = 1
+revision = 1
+requires-python = ">=3.10"
+
+[[package]]
+name = "enpkg-plantmetwiki-bridge"
+version = "0.1.0"
+source = { virtual = "." }
+
+[package.optional-dependencies]
+dashboard = [
+    { name = "rete-graph" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rete-graph", marker = "extra == 'dashboard'", specifier = "==0.8.1" }]
+provides-extras = ["dashboard"]
+
+[[package]]
+name = "rete-graph"
+version = "0.8.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/81/e46a86270adb977ed0b91bbdb7200d2fb68b9b80f1f6edc70ef0b7bdd0d3/rete_graph-0.8.1.tar.gz", hash = "sha256:a221bb045b728fbd7100ed124ca603eab575705ae43addcc8264b91977d58391", size = 2335285 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/89/01/9639562ce521db65fb6b23fdaf019025b3035c815c3f2fb631a402faf281/rete_graph-0.8.1-cp39-abi3-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:3f100d8763fa6c1909f497111b3fbe6262b8927ef39c6007eb45a697ad070a7f", size = 14454179 },
+    { url = "https://files.pythonhosted.org/packages/0b/94/0f9eb58611e230572fd31346325b50c270813cf0b68ee090fab450ada2c5/rete_graph-0.8.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8cef54da26518fabd89964dbcf985cd2a72112d3d6b57fe9000235f3fe23d135", size = 8108017 },
+    { url = "https://files.pythonhosted.org/packages/4a/41/cc025a70844f8ca91dabc33e285eae54f4f5e43366dfa5c41914ed794aa8/rete_graph-0.8.1-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:96d18bea8d8c6c1e86770a88c655690bf911ebb7ecbd4c5a224e3d4bbf817858", size = 7211793 },
+    { url = "https://files.pythonhosted.org/packages/f7/53/872d973881a3d5c873f0015518b33246b4db5ad00fe4480200dab14ca099/rete_graph-0.8.1-cp39-abi3-pyemscripten_2025_0_wasm32.whl", hash = "sha256:078976a1e06b108f27d8e461ad5114603931ce67ccdb8b3594a35c47b8e4a3e0", size = 1993860 },
+    { url = "https://files.pythonhosted.org/packages/69/10/e6acd3e0205ae32bf1563e4a582711be184f0aac6203cf8be0200d5a137c/rete_graph-0.8.1-cp39-abi3-pyemscripten_2026_0_wasm32.whl", hash = "sha256:b7324838f0de4f1920b37edfeedc90e19412f6021a1aa07100e566749b88cc95", size = 1913076 },
+    { url = "https://files.pythonhosted.org/packages/b3/12/e3ecfe10b698f1a795809c7e71b0880d49c7c67b5d76af4f2fc1b3811423/rete_graph-0.8.1-cp39-abi3-win_amd64.whl", hash = "sha256:2e9e69f759bb0ee7483a0267b48b72d8bff4fcded42eacf3a9e6b519d9da79fd", size = 7522735 },
+]
