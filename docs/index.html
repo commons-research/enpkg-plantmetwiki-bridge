@@ -22,18 +22,14 @@
         <input id="taxon-filter" type="search" placeholder="Filter species" aria-label="Filter species">
         <label class="toggle"><input id="only-with-hits" type="checkbox"> With annotated structures only</label>
         <label class="toggle"><input id="show-hypotheses" type="checkbox" checked> Show genus-level hypotheses</label>
-        <label class="toggle menu">Structures annotated in
-          <select id="most-taxa">
-            <option value="">any number of ENPKG taxa</option>
-            <option value="100">at most 100 ENPKG taxa</option>
-            <option value="50">at most 50 ENPKG taxa</option>
-            <option value="20">at most 20 ENPKG taxa</option>
-            <option value="10">at most 10 ENPKG taxa</option>
-            <option value="5">at most 5 ENPKG taxa</option>
-          </select>
-        </label>
+        <div class="slider">
+          <label for="spread">Hide widespread structures</label>
+          <input id="spread" type="range" min="0" value="0" step="1" aria-describedby="spread-caption">
+          <p class="ends"><span>show all</span><span>rarest only</span></p>
+          <p id="spread-caption" class="legend"></p>
+        </div>
         <p class="legend">Counts read annotated / pathway structures. <span class="tag hypothesis">Hypothesis</span> marks what PlantMetWiki records for another species of the genus only.</p>
-        <p class="legend"><span class="evidence"><span class="met">★</span><span class="met">★</span><span class="met">★</span></span> counts the lines of evidence for a structure in a plant. In order, a pathway recorded for the species, a report in the literature, an annotation in ENPKG. The menu hides widespread structures, which say little about a pathway.</p>
+        <p class="legend"><span class="evidence"><span class="met">★</span><span class="met">★</span><span class="met">★</span></span> counts the lines of evidence for a structure in a plant. In order, a pathway recorded for the species, a report in the literature, an annotation in ENPKG.</p>
         <ul id="taxa"></ul>
       </nav>
       <main id="view"></main>

@@ -2,6 +2,7 @@
 
 import {
   BASE,
+  SPREAD_POSITIONS,
   annotatedGallery,
   compoundOf,
   depictionUrl,
@@ -21,6 +22,8 @@ import {
   plantmetwikiTaxonUrl,
   spectrumImageUrl,
   spectrumPageUrl,
+  spreadCaption,
+  spreadCeiling,
   taxaOf,
 } from "./dashboard-data.js";
 
@@ -140,7 +143,7 @@ const state = { graph: undefined, taxa: [], observations: [], enpkgTaxa: 0, sele
 const element = (id) => document.getElementById(id);
 const slug = (taxon) => taxon.split("/").pop();
 const showHypotheses = () => element("show-hypotheses").checked;
-const mostTaxa = () => Number(element("most-taxa").value) || Infinity;
+const mostTaxa = () => spreadCeiling(Number(element("spread").value));
 
 /** Run a SELECT and return plain objects, numbers for numeric literals. */
 function select(query) {
@@ -263,18 +266,18 @@ function evidenceStars(evidence, context = "") {
   );
 }
 
-/** In how many ENPKG taxa a structure is annotated, the measure the widespread structures are hidden on. */
+/** In how many ENPKG plants a structure is annotated, the measure the widespread structures are hidden on. */
 function spreadLine(annotatedInTaxa, extra = []) {
   return node(
     "p",
     {
       class: "spread",
-      title: "Number of ENPKG taxa with a feature annotated as this structure. A structure annotated in most taxa says little about a pathway.",
+      title: "Number of ENPKG plants with a feature annotated as this structure. A structure annotated in most plants says little about a pathway.",
     },
     [
       annotatedInTaxa > 0
-        ? `annotated in ${annotatedInTaxa.toLocaleString("en-US")} of ${state.enpkgTaxa.toLocaleString("en-US")} ENPKG taxa`
-        : "annotated in no ENPKG taxon",
+        ? `annotated in ${annotatedInTaxa.toLocaleString("en-US")} of ${state.enpkgTaxa.toLocaleString("en-US")} ENPKG plants`
+        : "annotated in no ENPKG plant",
       ...extra,
     ],
   );
@@ -714,7 +717,7 @@ function renderTaxon(taxon) {
         const body =
           match.pathways.length > 0
             ? match.pathways.map((pathway) => pathwaySection(pathway, taxon))
-            : [node("p", { class: "legend", text: "No structure of these pathways passes the filters. Untick the box above or widen the menu on the left." })];
+            : [node("p", { class: "legend", text: "No structure of these pathways passes the filters. Untick the box above or move the slider on the left back." })];
         return node("section", { class: match.level === "species" ? "match" : "match hypothesis" }, [heading, ...note, ...body]);
       }),
     );
@@ -790,7 +793,15 @@ async function start() {
     element("taxon-filter").addEventListener("input", renderTaxa);
     element("only-with-hits").addEventListener("change", renderTaxa);
     element("show-hypotheses").addEventListener("change", route);
-    element("most-taxa").addEventListener("change", route);
+    const describeSpread = () => {
+      element("spread-caption").textContent = spreadCaption(mostTaxa(), state.enpkgTaxa);
+    };
+    element("spread").max = SPREAD_POSITIONS - 1;
+    element("spread").addEventListener("input", () => {
+      describeSpread();
+      route();
+    });
+    describeSpread();
     window.addEventListener("hashchange", () => {
       route();
       window.scrollTo(0, 0);

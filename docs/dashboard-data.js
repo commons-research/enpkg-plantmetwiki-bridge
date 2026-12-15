@@ -22,6 +22,7 @@ const SCORES = {
 const SPECTRUM_RESOLVER = "https://metabolomics-usi.gnps2.org";
 const LCMS_DASHBOARD = "https://dashboard.gnps2.org/";
 const PUBMED_NUMBER = /PMID (\d+)/g;
+const SPREAD_CEILINGS = [Infinity, 500, 200, 100, 50, 20, 10, 5, 2, 1];
 const ENPKG_RESOURCE = "https://enpkg.commons-lab.org/graphdb/resource";
 const ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/";
 const PLANTMETWIKI_ENDPOINT = "https://plantmetwiki.bioinformatics.nl/sparql";
@@ -133,6 +134,25 @@ export function evidenceOf({ level, reported, features }) {
       : { met: false, text: "Not annotated in the ENPKG extracts of this taxon" },
   ];
   return { stars: lines.filter((line) => line.met).length, lines };
+}
+
+/** Number of positions of the slider that hides widespread structures. */
+export const SPREAD_POSITIONS = SPREAD_CEILINGS.length;
+
+/**
+ * The most ENPKG plants a structure may be annotated in to stay shown, for a slider position.
+ * The first position hides nothing and each further one tightens the ceiling.
+ */
+export function spreadCeiling(position) {
+  return SPREAD_CEILINGS[position];
+}
+
+/** What a ceiling keeps, in plain words, `allPlants` being the number of ENPKG plants with annotations. */
+export function spreadCaption(ceiling, allPlants) {
+  const all = allPlants.toLocaleString("en-US");
+  if (ceiling === Infinity) return `All structures are shown, however many of the ${all} ENPKG plants they are annotated in.`;
+  const plants = ceiling === 1 ? "a single one" : `${ceiling} or fewer`;
+  return `Only structures annotated in ${plants} of the ${all} ENPKG plants are shown.`;
 }
 
 /** URL of the page of the ENPKG workbench on a structure, the node its annotations point to. */
@@ -270,7 +290,7 @@ export function annotatedGallery(rows) {
 /**
  * What the gallery shows of the structures of `annotatedGallery`. Without `hypotheses` the
  * genus-level taxa are dropped, and a structure left with no taxon goes. A structure annotated
- * in more than `mostTaxa` ENPKG taxa goes too. Each structure gets `best`, its taxon with the
+ * in more than `mostTaxa` ENPKG plants goes too. Each structure gets `best`, its taxon with the
  * most lines of evidence and that evidence. The best supported structures come first.
  */
 export function galleryView(gallery, { hypotheses, mostTaxa }) {
