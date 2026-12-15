@@ -23,6 +23,7 @@ const SPECTRUM_RESOLVER = "https://metabolomics-usi.gnps2.org";
 const LCMS_DASHBOARD = "https://dashboard.gnps2.org/";
 const PUBMED_NUMBER = /PMID (\d+)/g;
 const SPREAD_CEILINGS = [Infinity, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+const REPOSITORY = "https://github.com/commons-research/enpkg-plantmetwiki-bridge";
 const ENPKG_RESOURCE = "https://enpkg.commons-lab.org/graphdb/resource";
 const ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/";
 const PLANTMETWIKI_ENDPOINT = "https://plantmetwiki.bioinformatics.nl/sparql";
@@ -195,6 +196,12 @@ ORDER BY ?title`);
 
 function plantmetwikiResults(query) {
   return `${PLANTMETWIKI_ENDPOINT}?${new URLSearchParams({ query: PLANTMETWIKI_PREFIXES + query, format: "text/html" })}`;
+}
+
+/** URL of a new issue of the repository, its text starting with the page the reader was on. */
+export function issueUrl(pageUrl) {
+  const body = `Page: ${pageUrl}\n\nWhat I expected:\n\nWhat I see:\n`;
+  return `${REPOSITORY}/issues/new?${new URLSearchParams({ body })}`;
 }
 
 /** URL of the found in taxon statements (P703) of a Wikidata item, each with its references. */

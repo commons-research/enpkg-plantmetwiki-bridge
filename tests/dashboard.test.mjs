@@ -12,6 +12,7 @@ import {
   featuresOf,
   foundInTaxonUrl,
   galleryView,
+  issueUrl,
   lcmsDashboardUrl,
   matchesOf,
   mirrorImageUrl,
@@ -239,6 +240,13 @@ test("PlantMetWiki links ask its endpoint for the pathways of a metabolite or of
   assert.equal(taxon.origin + taxon.pathname, "https://plantmetwiki.bioinformatics.nl/sparql");
   assert.equal(taxon.searchParams.get("format"), "text/html");
   assert.match(taxon.searchParams.get("query"), /wp:organism <http:\/\/purl\.obolibrary\.org\/obo\/NCBITaxon_4076>/);
+});
+
+test("issueUrl opens a new issue of the repository that names the page it was raised from", () => {
+  const page = "https://commons-research.github.io/enpkg-plantmetwiki-bridge/#structure=STECJAGHUSJQJN";
+  const url = new URL(issueUrl(page));
+  assert.equal(url.origin + url.pathname, "https://github.com/commons-research/enpkg-plantmetwiki-bridge/issues/new");
+  assert.ok(url.searchParams.get("body").includes(page));
 });
 
 test("foundInTaxonUrl opens the found in taxon statements of a Wikidata item", () => {
