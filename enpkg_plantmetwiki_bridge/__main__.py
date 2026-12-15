@@ -35,7 +35,8 @@ ENDPOINTS = {
     "wikidata": "https://query.wikidata.org/sparql",
 }
 USER_AGENT = (
-    f"enpkg-plantmetwiki-bridge/{__version__} (pierre-marie.allard@unifr.ch)"
+    f"enpkg-plantmetwiki-bridge/{__version__} "
+    "(https://github.com/commons-research/enpkg-plantmetwiki-bridge)"
 )
 QUERY_DIRECTORY = Path(__file__).parent / "queries"
 MAPPING_PATH = Path("mappings") / "taxon_mapping.tsv"

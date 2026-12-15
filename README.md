@@ -1,5 +1,7 @@
 # enpkg-plantmetwiki-bridge
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Reconciles the taxa of the [ENPKG](https://enpkg.commons-lab.org/graphdb/) knowledge graph (LC-MS features and their annotations, per plant extract) with those of [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) (PlantCyc pathways, enzymes and biosynthetic gene clusters), then runs federated SPARQL queries across both. For a plant in ENPKG it returns the pathways, genes and gene clusters PlantMetWiki knows for the same species or genus, and tells which pathway metabolites were annotated in the extracts.
 
 ## How the two graphs are joined
@@ -53,6 +55,15 @@ Across all 1,026 ENPKG taxa, 56 have the same species in PlantMetWiki, 144 only 
 - ENPKG taxa whose genus has no NCBI ID in Wikidata stay unmatched (3 taxa have no genus at all, 3 more a genus without NCBI ID).
 - The taxon resolution is ENPKG's own. It maps `Euonymus indicus` to the Wikidata item of *Euonymus alatus*.
 
-## Data sources and reuse
+## Licence and data sources
 
-Queried live, nothing is downloaded in bulk. ENPKG vocabulary is under CC BY-NC-SA 4.0. PlantMetWiki pathway graphs (PlantCyc 17.0.0) declare the PMN open database licence, its MIBiG 4.0 graph CC BY 4.0, its plantiSMASH v2 graph GPL 3.0. Wikidata is CC0. The files under `mappings/` and `results/` derive from these sources and inherit their terms.
+The code is under the [MIT licence](LICENSE). The files under `mappings/` and `results/` are data derived from the sources below and stay under their terms.
+
+| Source | What is taken from it | Terms |
+|---|---|---|
+| [PlantCyc 17.0.0](https://plantcyc.org/), Plant Metabolic Network, title held by the Carnegie Institution and its licensors. Served as RDF by [PlantMetWiki](https://plantmetwiki.bioinformatics.nl/) ([conversion pipeline](https://doi.org/10.5281/zenodo.18404067)) | pathway titles, gene, protein and metabolite names and identifiers | [PMN open database licence](https://plantcyc.org/?webform=license-agreement) |
+| MIBiG 4.0 and plantiSMASH v2, served by PlantMetWiki | gene cluster and gene identifiers | CC BY 4.0 and GPL 3.0 |
+| [ENPKG](https://enpkg.commons-lab.org/graphdb/) | taxon names, Wikidata items, counts of annotated features | vocabulary under CC BY-NC-SA 4.0 |
+| [Wikidata](https://www.wikidata.org/) | NCBI taxonomy IDs and genus of each taxon | CC0 |
+
+Modifications to the PlantCyc data are limited to selecting the rows of the matched taxa and adding ENPKG taxon names and feature counts beside them.
