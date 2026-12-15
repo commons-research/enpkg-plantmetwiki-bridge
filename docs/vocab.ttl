@@ -1,0 +1,88 @@
+@prefix : <https://commons-research.github.io/enpkg-plantmetwiki-bridge/vocab.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Taxon a rdfs:Class ;
+    rdfs:label "Taxon" ;
+    rdfs:comment "A taxon submitted to ENPKG whose species PlantMetWiki also holds." .
+
+:Pathway a rdfs:Class ;
+    rdfs:label "Pathway" ;
+    rdfs:comment "A PlantMetWiki pathway, identified by its PlantMetWiki IRI." .
+
+:Metabolite a rdfs:Class ;
+    rdfs:label "Metabolite" ;
+    rdfs:comment "A pathway metabolite that PlantMetWiki identifies by a full InChIKey." .
+
+:Structure a rdfs:Class ;
+    rdfs:label "Structure" ;
+    rdfs:comment "A connectivity, the first block of an InChIKey. Stereoisomers share one structure." .
+
+:Observation a rdfs:Class ;
+    rdfs:label "Observation" ;
+    rdfs:comment "A structure annotated on LC-MS features in ENPKG extracts of a taxon." .
+
+:wikidata a rdf:Property ;
+    rdfs:label "Wikidata item" ;
+    rdfs:domain :Taxon ;
+    rdfs:comment "The Wikidata item ENPKG resolved the taxon name to." .
+
+:plantmetwikiTaxon a rdf:Property ;
+    rdfs:label "PlantMetWiki taxon" ;
+    rdfs:domain :Taxon ;
+    rdfs:comment "The NCBITaxon class PlantMetWiki annotates its pathway nodes with." .
+
+:plantmetwikiName a rdf:Property ;
+    rdfs:label "PlantMetWiki name" ;
+    rdfs:domain :Taxon ;
+    rdfs:range xsd:string .
+
+:annotatedFeatures a rdf:Property ;
+    rdfs:label "annotated features" ;
+    rdfs:domain :Taxon ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of LC-MS features with a structural annotation in the ENPKG extracts of the taxon." .
+
+:pathway a rdf:Property ;
+    rdfs:label "pathway" ;
+    rdfs:domain :Taxon ;
+    rdfs:range :Pathway ;
+    rdfs:comment "A pathway in which PlantMetWiki records a gene or protein of the taxon." .
+
+:metabolite a rdf:Property ;
+    rdfs:label "metabolite" ;
+    rdfs:domain :Pathway ;
+    rdfs:range :Metabolite .
+
+:inchikey a rdf:Property ;
+    rdfs:label "InChIKey" ;
+    rdfs:domain :Metabolite ;
+    rdfs:range xsd:string .
+
+:smiles a rdf:Property ;
+    rdfs:label "SMILES" ;
+    rdfs:domain :Metabolite ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The SMILES PlantMetWiki records for the metabolite." .
+
+:structure a rdf:Property ;
+    rdfs:label "structure" ;
+    rdfs:range :Structure ;
+    rdfs:comment "The structure of a metabolite, or the structure an observation is about." .
+
+:inchikeyFirstBlock a rdf:Property ;
+    rdfs:label "InChIKey first block" ;
+    rdfs:domain :Structure ;
+    rdfs:range xsd:string .
+
+:taxon a rdf:Property ;
+    rdfs:label "taxon" ;
+    rdfs:domain :Observation ;
+    rdfs:range :Taxon .
+
+:features a rdf:Property ;
+    rdfs:label "features" ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of LC-MS features annotated as the structure." .

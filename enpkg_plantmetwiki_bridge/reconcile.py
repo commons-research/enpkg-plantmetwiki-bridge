@@ -101,7 +101,7 @@ def taxon_pair_rows(matches: Iterable[TaxonMatch]) -> str:
     because an empty block would make the query silently return nothing.
     """
     rows = [
-        f'({_bracketed(match.wikidata)} {_bracketed(match.plantmetwiki_taxon)} "{match.match_level}")'
+        f'({bracketed_iri(match.wikidata)} {bracketed_iri(match.plantmetwiki_taxon)} "{match.match_level}")'
         for match in matches
         if match.match_level != "none"
     ]
@@ -116,7 +116,7 @@ def iri_list(iris: Iterable[str]) -> str:
     Raises `ValueError` for text that is not a plain http(s) IRI, which keeps
     an endpoint's answer from injecting SPARQL into the next query.
     """
-    return " ".join(_bracketed(iri) for iri in iris)
+    return " ".join(bracketed_iri(iri) for iri in iris)
 
 
 def render_query(template: str, **blocks: str) -> str:
@@ -160,7 +160,8 @@ def _ncbitaxon_iri(taxonomy_number: str) -> str:
     return NCBITAXON_PREFIX + taxonomy_number if taxonomy_number else ""
 
 
-def _bracketed(iri: str) -> str:
+def bracketed_iri(iri: str) -> str:
+    """Wrap a plain http(s) IRI in angle brackets, or raise `ValueError`."""
     if _SAFE_IRI.fullmatch(iri) is None:
         raise ValueError(f"not a plain http(s) IRI: {iri!r}")
     return f"<{iri}>"

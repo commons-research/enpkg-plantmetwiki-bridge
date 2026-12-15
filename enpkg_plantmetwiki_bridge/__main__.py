@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import __version__
+from .graph import survey_triples
 from .reconcile import (
     MATCH_FIELDS,
     TaxonMatch,
@@ -46,6 +47,10 @@ USER_AGENT = (
 )
 QUERY_DIRECTORY = Path(__file__).parent / "queries"
 MAPPING_PATH = Path("mappings") / "taxon_mapping.tsv"
+SURVEY_DIRECTORY = Path("results") / "species_level"
+GRAPH_PATH = Path("docs") / "survey.rete"
+VOCABULARY_PATH = Path("docs") / "vocab.ttl"
+REPOSITORY = "https://github.com/commons-research/enpkg-plantmetwiki-bridge"
 REQUEST_SECONDS = 180
 WIKIDATA_BATCH_SIZE = 150
 
@@ -154,7 +159,7 @@ def survey_species(arguments: argparse.Namespace) -> None:
     except ValueError:
         sys.exit(f"{MAPPING_PATH} holds no species-level match.")
 
-    directory = Path("results") / "species_level"
+    directory = SURVEY_DIRECTORY
     record = RunRecord("survey", directory)
     metabolite_rows = record.run("metabolites", "enpkg", taxon_pairs=pairs)
     feature_rows = record.run(
@@ -182,6 +187,51 @@ def survey_species(arguments: argparse.Namespace) -> None:
         f"across {len({row.enpkg_taxon for row in annotated})} taxa."
     )
     print(f"Results written to {directory}/")
+
+
+def build_graph(arguments: argparse.Namespace) -> None:
+    """Write the survey tables as one RDF file that the dashboard queries."""
+    try:
+        import rete_graph
+    except ImportError:
+        sys.exit(
+            "The `graph` command needs the rete-graph package. Run it as\n"
+            "uv run --extra dashboard python -m enpkg_plantmetwiki_bridge graph"
+        )
+    triples = survey_triples(
+        read_survey_table("coverage"),
+        read_survey_table("metabolites"),
+        read_survey_table("metabolite_smiles"),
+    )
+    builder = (
+        rete_graph.Builder()
+        .add("\n".join(triples) + "\n", "nt")
+        .add_file(str(VOCABULARY_PATH))
+        .card(
+            title="Pathway metabolites annotated in ENPKG, for species shared with PlantMetWiki",
+            description=(
+                "For every taxon that ENPKG and PlantMetWiki hold as the same species, "
+                "the PlantMetWiki pathways of that species, their metabolites, and the "
+                "ones annotated on LC-MS features in ENPKG extracts. Pathways and "
+                "metabolites come from PlantCyc 17.0.0 (Plant Metabolic Network), "
+                "served as RDF by PlantMetWiki, and are selected by taxon without "
+                f"other change. Terms of each source are listed at {REPOSITORY}."
+            ),
+            source=REPOSITORY,
+        )
+    )
+    GRAPH_PATH.parent.mkdir(parents=True, exist_ok=True)
+    builder.export(str(GRAPH_PATH))
+    print(f"{len(triples)} triples written to {GRAPH_PATH}")
+
+
+def read_survey_table(name: str) -> list[dict[str, str]]:
+    """Read a table written by the `survey` command, or exit when it is missing."""
+    path = SURVEY_DIRECTORY / f"{name}.tsv"
+    if not path.exists():
+        sys.exit(f"{path} is missing. Run the `survey` command first.")
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
 
 
 def read_mapping() -> list[TaxonMatch]:
@@ -275,6 +325,10 @@ def main() -> None:
         help="list the pathway metabolites annotated in ENPKG for every species-level match",
     )
     survey_command.set_defaults(handler=survey_species)
+    graph_command = commands.add_parser(
+        "graph", help="write the survey as docs/survey.rete, the file the dashboard queries"
+    )
+    graph_command.set_defaults(handler=build_graph)
     arguments = parser.parse_args()
     try:
         arguments.handler(arguments)

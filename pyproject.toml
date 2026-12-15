@@ -5,3 +5,6 @@ description = "Reconcile the ENPKG and PlantMetWiki knowledge graphs and query t
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = []
+
+[project.optional-dependencies]
+dashboard = ["rete-graph==0.8.1"]
