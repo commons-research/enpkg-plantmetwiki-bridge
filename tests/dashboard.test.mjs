@@ -6,7 +6,10 @@ import {
   compoundOf,
   depictionUrl,
   descriptionParts,
+  evidenceOf,
   featuresOf,
+  foundInTaxonUrl,
+  galleryView,
   lcmsDashboardUrl,
   matchesOf,
   mirrorImageUrl,
@@ -103,6 +106,9 @@ test("matchesOf lists a structure once per pathway and merges stereoisomers with
       firstBlock: "CDOSHBSSFJOMGT",
       smiles: "CN1C2CC(CC1C1OC21)OC(=O)C(CO)c1ccccc1",
       features: 1,
+      level: "species",
+      reported: false,
+      annotatedInTaxa: 0,
       metabolites: [
         { name: "(3R)-linalool", wikidata: "wd:R", wikidataMatch: "neutral form" },
         { name: "(3S)-linalool", wikidata: "wd:S", wikidataMatch: undefined },
@@ -135,6 +141,64 @@ test("matchesOf puts the same-species match first, then genus matches by name, a
       ["water", 0, null],
     ],
   );
+});
+
+test("matchesOf tells for each structure whether the species holds it, whether it is reported, and in how many taxa it is annotated", () => {
+  const matches = matchesOf([
+    row({ report: "r/datura/scopolamine", annotatedInTaxa: 3 }),
+    row({ match: "m/z", level: "genus", plantmetwikiName: "Datura metel", report: "r/datura/scopolamine", annotatedInTaxa: 3 }),
+    row({ match: "m/z", level: "genus", plantmetwikiName: "Datura metel", name: "atropine", firstBlock: "RKUNBYITZUJHSG", features: undefined, annotatedInTaxa: 12 }),
+  ]);
+  assert.deepEqual(
+    matches.map((match) => match.pathways[0].structures.map((structure) => [structure.firstBlock, structure.level, structure.reported, structure.annotatedInTaxa])),
+    [
+      [["STECJAGHUSJQJN", "species", true, 3]],
+      [
+        ["STECJAGHUSJQJN", "species", true, 3],
+        ["RKUNBYITZUJHSG", "genus", false, 12],
+      ],
+    ],
+  );
+});
+
+test("evidenceOf gives one line per source and counts those that are met", () => {
+  const full = evidenceOf({ level: "species", reported: true, features: 6 });
+  assert.equal(full.stars, 3);
+  assert.deepEqual(full.lines.map((line) => line.met), [true, true, true]);
+  const hypothesis = evidenceOf({ level: "genus", reported: false, features: 2 });
+  assert.equal(hypothesis.stars, 1);
+  assert.deepEqual(hypothesis.lines.map((line) => line.met), [false, false, true]);
+  assert.match(hypothesis.lines[0].text, /another species of the genus/);
+  assert.match(hypothesis.lines[1].text, /^No report/);
+  const unseen = evidenceOf({ level: "species", reported: true, features: 0 });
+  assert.equal(unseen.stars, 2);
+  assert.match(unseen.lines[2].text, /^Not annotated/);
+});
+
+test("galleryView hides hypotheses and widespread structures, and ranks by the best supported plant", () => {
+  const observed = (overrides) => ({ firstBlock: "RKUNBYITZUJHSG", name: "(S)-atropine", smiles: "C", taxon: "t/datura", taxonName: "Datura stramonium", features: 4, level: "species", annotatedInTaxa: 9, ...overrides });
+  const gallery = annotatedGallery([
+    observed({}),
+    observed({ taxon: "t/atropa", taxonName: "Atropa belladonna", features: 7, level: "genus", report: "r/atropa/atropine" }),
+    observed({ firstBlock: "STECJAGHUSJQJN", name: "scopolamine", features: 1, annotatedInTaxa: 3, report: "r/datura/scopolamine" }),
+    observed({ firstBlock: "DTOSIQBPPRVQHS", name: "α-linolenate", features: 72, annotatedInTaxa: 793 }),
+    observed({ firstBlock: "KWVISVAMQJWJSZ", name: "solasodine", taxon: "t/solanum", taxonName: "Solanum sakhanii", features: 3, level: "genus", annotatedInTaxa: 12 }),
+  ]);
+  const summary = (view) => view.map((structure) => [structure.metabolites[0].name, structure.best.taxon.name, structure.best.evidence.stars, structure.taxa.map((taxon) => taxon.name)]);
+  assert.deepEqual(summary(galleryView(gallery, { hypotheses: true, mostTaxa: Infinity })), [
+    ["scopolamine", "Datura stramonium", 3, ["Datura stramonium"]],
+    ["α-linolenate", "Datura stramonium", 2, ["Datura stramonium"]],
+    ["(S)-atropine", "Datura stramonium", 2, ["Datura stramonium", "Atropa belladonna"]],
+    ["solasodine", "Solanum sakhanii", 1, ["Solanum sakhanii"]],
+  ]);
+  assert.deepEqual(summary(galleryView(gallery, { hypotheses: false, mostTaxa: 10 })), [
+    ["scopolamine", "Datura stramonium", 3, ["Datura stramonium"]],
+    ["(S)-atropine", "Datura stramonium", 2, ["Datura stramonium"]],
+  ]);
+});
+
+test("foundInTaxonUrl opens the found in taxon statements of a Wikidata item", () => {
+  assert.equal(foundInTaxonUrl("http://www.wikidata.org/entity/Q337188"), "https://www.wikidata.org/wiki/Q337188#P703");
 });
 
 test("annotatedGallery marks a structure as hypothesis only where no same-species pathway holds it", () => {
@@ -223,6 +287,7 @@ test("compoundOf gathers the names of a structure and the pathways holding it", 
     pathwayTitle: "tropane alkaloids biosynthesis",
     plantmetwikiName: "Datura stramonium",
     plantmetwikiTaxon: "t/4076",
+    annotatedInTaxa: 3,
     ...overrides,
   });
   const compound = compoundOf([
@@ -232,6 +297,7 @@ test("compoundOf gathers the names of a structure and the pathways holding it", 
     found({ name: "(-)-scopolamine", inchikey: "STECJAGHUSJQJN-FWXGHANASA-N", smiles: undefined, wikidata: undefined, wikidataMatch: undefined }),
   ]);
   assert.equal(compound.smiles, "C");
+  assert.equal(compound.annotatedInTaxa, 3);
   assert.deepEqual(
     compound.metabolites.map((metabolite) => [metabolite.name, metabolite.inchikey, metabolite.wikidata ?? null]),
     [

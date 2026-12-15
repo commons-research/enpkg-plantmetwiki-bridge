@@ -53,5 +53,30 @@
     "title": "Pathways whose description mentions a word",
     "description": "Pathways described with the word alkaloid, and the species PlantMetWiki records them for.",
     "query": "SELECT DISTINCT ?pathway ?title ?recordedFor\nWHERE {\n  ?pathway a v:Pathway ; rdfs:label ?title ; dcterms:description ?description .\n  ?match v:pathway ?pathway ; v:plantmetwikiName ?recordedFor .\n  FILTER(CONTAINS(LCASE(?description), \"alkaloid\"))\n}\nORDER BY ?title ?recordedFor\nLIMIT 200"
+  },
+  {
+    "title": "Three lines of evidence",
+    "description": "Structures with a pathway recorded for the species, a report in the literature (Wikidata) and an annotation in ENPKG.",
+    "query": "SELECT DISTINCT ?taxon ?plant ?structure ?name ?features\nWHERE {\n  ?match a v:Match ; v:level \"species\" ; v:taxon ?taxon ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure ; rdfs:label ?name .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure ; v:features ?features .\n  ?report a v:Report ; v:taxon ?taxon ; v:structure ?structure .\n}\nORDER BY ?plant ?name"
+  },
+  {
+    "title": "Annotated where the pathway is known, not yet reported",
+    "description": "Structures of a pathway of the species, annotated in ENPKG, that Wikidata does not state as found in the taxon. Candidates for a new occurrence report.",
+    "query": "SELECT DISTINCT ?taxon ?plant ?structure ?name ?features ?annotatedInTaxa\nWHERE {\n  ?match a v:Match ; v:level \"species\" ; v:taxon ?taxon ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure ; rdfs:label ?name .\n  ?structure v:annotatedInTaxa ?annotatedInTaxa .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure ; v:features ?features .\n  FILTER NOT EXISTS { ?report a v:Report ; v:taxon ?taxon ; v:structure ?structure }\n}\nORDER BY ?annotatedInTaxa ?plant ?name"
+  },
+  {
+    "title": "Genus-level hypotheses backed by the literature",
+    "description": "Structures annotated in ENPKG and reported in the taxon, whose pathway PlantMetWiki records for another species of the genus only. Candidates for extending the pathway to the species.",
+    "query": "SELECT DISTINCT ?taxon ?plant ?relatedSpecies ?structure ?name ?features\nWHERE {\n  ?match v:level \"genus\" ; v:taxon ?taxon ; v:plantmetwikiName ?relatedSpecies ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure ; rdfs:label ?name .\n  ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure ; v:features ?features .\n  ?report a v:Report ; v:taxon ?taxon ; v:structure ?structure .\n  FILTER NOT EXISTS {\n    ?sameSpecies v:level \"species\" ; v:taxon ?taxon ; v:pathway ?ownPathway .\n    ?ownPathway v:metabolite ?ownMetabolite .\n    ?ownMetabolite v:structure ?structure .\n  }\n}\nORDER BY ?plant ?name"
+  },
+  {
+    "title": "Expected and reported, not annotated",
+    "description": "Structures of a pathway of the species that the literature reports in the taxon and that no ENPKG feature is annotated as. The organ, the ionization or the annotation may explain the gap.",
+    "query": "SELECT DISTINCT ?taxon ?plant ?structure ?name ?item\nWHERE {\n  ?match a v:Match ; v:level \"species\" ; v:taxon ?taxon ; v:pathway ?pathway .\n  ?taxon rdfs:label ?plant .\n  ?pathway v:metabolite ?metabolite .\n  ?metabolite v:structure ?structure ; rdfs:label ?name .\n  ?report a v:Report ; v:taxon ?taxon ; v:structure ?structure ; v:wikidata ?item .\n  FILTER NOT EXISTS { ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure }\n}\nORDER BY ?plant ?name\nLIMIT 300"
+  },
+  {
+    "title": "How widespread is each annotated structure?",
+    "description": "Number of ENPKG taxa each annotated pathway structure is annotated in, over the whole of ENPKG. The most widespread come first and say the least about a pathway.",
+    "query": "SELECT DISTINCT ?structure ?name ?annotatedInTaxa\nWHERE {\n  ?observation a v:Observation ; v:structure ?structure .\n  ?structure v:annotatedInTaxa ?annotatedInTaxa .\n  ?metabolite v:structure ?structure ; rdfs:label ?name .\n}\nORDER BY DESC(?annotatedInTaxa) ?name"
   }
 ]

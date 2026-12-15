@@ -6,7 +6,10 @@ import {
   compoundOf,
   depictionUrl,
   descriptionParts,
+  evidenceOf,
   featuresOf,
+  foundInTaxonUrl,
+  galleryView,
   lcmsDashboardUrl,
   matchesOf,
   mirrorImageUrl,
@@ -45,33 +48,38 @@ WHERE {
 GROUP BY ?taxon ?name ?wikidata ?annotatedFeatures ?level`;
 
 const OBSERVATIONS_QUERY = `${PREFIXES}
-SELECT ?firstBlock ?name ?smiles ?wikidata ?wikidataMatch ?taxon ?taxonName ?features ?level
+SELECT ?firstBlock ?name ?smiles ?wikidata ?wikidataMatch ?taxon ?taxonName ?features ?level ?report ?annotatedInTaxa
 WHERE {
   ?observation a v:Observation ; v:taxon ?taxon ; v:structure ?structure ; v:features ?features .
   ?taxon rdfs:label ?taxonName .
   ?match a v:Match ; v:taxon ?taxon ; v:level ?level ; v:pathway ?pathway .
   ?pathway v:metabolite ?metabolite .
   ?metabolite v:structure ?structure ; rdfs:label ?name .
-  ?structure v:inchikeyFirstBlock ?firstBlock .
+  ?structure v:inchikeyFirstBlock ?firstBlock ; v:annotatedInTaxa ?annotatedInTaxa .
   OPTIONAL { ?metabolite v:smiles ?smiles }
   OPTIONAL { ?metabolite v:wikidata ?wikidata ; v:wikidataMatch ?wikidataMatch }
+  OPTIONAL { ?report a v:Report ; v:taxon ?taxon ; v:structure ?structure }
 }`;
 
 const STRUCTURES_QUERY = `${PREFIXES}
 SELECT (COUNT(DISTINCT ?structure) AS ?structures) WHERE { ?structure a v:Structure }`;
 
+const ENPKG_TAXA_QUERY = `${PREFIXES}
+SELECT ?taxa WHERE { <${BASE}survey.rete> v:taxaWithAnnotations ?taxa }`;
+
 const taxonQuery = (taxon) => `${PREFIXES}
 SELECT ?match ?level ?plantmetwikiName ?plantmetwikiTaxon ?pathway ?pathwayTitle
-       ?name ?firstBlock ?smiles ?wikidata ?wikidataMatch ?features
+       ?name ?firstBlock ?smiles ?wikidata ?wikidataMatch ?features ?report ?annotatedInTaxa
 WHERE {
   ?match a v:Match ; v:taxon <${taxon}> ; v:level ?level ; v:plantmetwikiName ?plantmetwikiName ;
          v:plantmetwikiTaxon ?plantmetwikiTaxon ; v:pathway ?pathway .
   ?pathway rdfs:label ?pathwayTitle ; v:metabolite ?metabolite .
   ?metabolite rdfs:label ?name ; v:structure ?structure .
-  ?structure v:inchikeyFirstBlock ?firstBlock .
+  ?structure v:inchikeyFirstBlock ?firstBlock ; v:annotatedInTaxa ?annotatedInTaxa .
   OPTIONAL { ?metabolite v:smiles ?smiles }
   OPTIONAL { ?metabolite v:wikidata ?wikidata ; v:wikidataMatch ?wikidataMatch }
   OPTIONAL { ?observation a v:Observation ; v:taxon <${taxon}> ; v:structure ?structure ; v:features ?features }
+  OPTIONAL { ?report a v:Report ; v:taxon <${taxon}> ; v:structure ?structure }
 }`;
 
 const descriptionQuery = (pathway) => `${PREFIXES}
@@ -111,8 +119,9 @@ WHERE {
 }`;
 
 const compoundQuery = (structure) => `${PREFIXES}
-SELECT ?name ?inchikey ?smiles ?wikidata ?wikidataMatch ?pathway ?pathwayTitle ?plantmetwikiName ?plantmetwikiTaxon
+SELECT ?name ?inchikey ?smiles ?wikidata ?wikidataMatch ?pathway ?pathwayTitle ?plantmetwikiName ?plantmetwikiTaxon ?annotatedInTaxa
 WHERE {
+  <${structure}> v:annotatedInTaxa ?annotatedInTaxa .
   ?metabolite v:structure <${structure}> ; rdfs:label ?name ; v:inchikey ?inchikey .
   ?pathway v:metabolite ?metabolite ; rdfs:label ?pathwayTitle .
   ?match v:pathway ?pathway ; v:plantmetwikiName ?plantmetwikiName ; v:plantmetwikiTaxon ?plantmetwikiTaxon .
@@ -120,10 +129,14 @@ WHERE {
   OPTIONAL { ?metabolite v:wikidata ?wikidata ; v:wikidataMatch ?wikidataMatch }
 }`;
 
-const state = { graph: undefined, taxa: [], observations: [], selected: undefined, examples: undefined };
+const reportsQuery = (structure) => `${PREFIXES}
+SELECT ?taxon ?item WHERE { ?report a v:Report ; v:structure <${structure}> ; v:taxon ?taxon ; v:wikidata ?item } ORDER BY ?item`;
+
+const state = { graph: undefined, taxa: [], observations: [], enpkgTaxa: 0, selected: undefined, examples: undefined };
 const element = (id) => document.getElementById(id);
 const slug = (taxon) => taxon.split("/").pop();
 const showHypotheses = () => element("show-hypotheses").checked;
+const mostTaxa = () => Number(element("most-taxa").value) || Infinity;
 
 /** Run a SELECT and return plain objects, numbers for numeric literals. */
 function select(query) {
@@ -231,6 +244,28 @@ function metaboliteLine(metabolite, firstBlock) {
   return node("li", {}, [node("a", { href: `#structure=${firstBlock}`, text: metabolite.name }), ...metaboliteWikidata(metabolite)]);
 }
 
+/** Three stars, one per line of evidence in the order of `evidenceOf`, filled when the line is met. */
+function evidenceStars(evidence, context = "") {
+  const summary = `${context}${evidence.stars} of ${evidence.lines.length} lines of evidence. ${evidence.lines.map((line) => line.text).join(". ")}.`;
+  return node(
+    "span",
+    { class: "evidence", role: "img", title: summary, "aria-label": summary },
+    evidence.lines.map((line) => node("span", { class: line.met ? "met" : "unmet", text: "★" })),
+  );
+}
+
+/** In how many ENPKG taxa a structure is annotated, the measure the widespread structures are hidden on. */
+function spreadLine(annotatedInTaxa) {
+  return node("p", {
+    class: "spread",
+    title: "Number of ENPKG taxa with a feature annotated as this structure. A structure annotated in most taxa says little about a pathway.",
+    text:
+      annotatedInTaxa > 0
+        ? `annotated in ${annotatedInTaxa.toLocaleString("en-US")} of ${state.enpkgTaxa.toLocaleString("en-US")} ENPKG taxa`
+        : "annotated in no ENPKG taxon",
+  });
+}
+
 function featuresButton(taxon, structure, count) {
   const button = node("button", {
     type: "button",
@@ -242,8 +277,11 @@ function featuresButton(taxon, structure, count) {
   return button;
 }
 
-/** A card of one structure. `taxon` is set in a taxon view, where the feature count opens the features. */
-function structureCard(structure, { taxon, extra = [] } = {}) {
+/**
+ * A card of one structure, with the stars of `evidence`. `taxon` is set in a taxon view, where
+ * the feature count opens the features.
+ */
+function structureCard(structure, { taxon, evidence, extra = [] }) {
   const drawing = structure.smiles
     ? queuedImage(depictionUrl(structure.smiles, STRUCTURE_SIZE), {
         alt: `Structure of ${structure.metabolites[0].name}`,
@@ -261,7 +299,8 @@ function structureCard(structure, { taxon, extra = [] } = {}) {
     node("div", { class: "drawing" }, [drawing]),
     node("ul", { class: "names" }, structure.metabolites.map((metabolite) => metaboliteLine(metabolite, structure.firstBlock))),
     node("p", { class: "key", text: structure.firstBlock }),
-    badge,
+    node("p", { class: "support" }, [badge, evidence]),
+    spreadLine(structure.annotatedInTaxa),
     ...extra,
   ]);
 }
@@ -376,7 +415,8 @@ function renderTaxa() {
 }
 
 function renderGallery() {
-  const gallery = annotatedGallery(state.observations).filter((structure) => showHypotheses() || structure.level === "species");
+  const annotated = annotatedGallery(state.observations);
+  const gallery = galleryView(annotated, { hypotheses: showHypotheses(), mostTaxa: mostTaxa() });
   const taxonOf = new Map(state.taxa.map((taxon) => [taxon.iri, taxon]));
   const foundIn = (structure) => {
     const row = (taxon) =>
@@ -385,7 +425,7 @@ function renderGallery() {
         featuresButton(taxonOf.get(taxon.iri), structure, taxon.features),
       ]);
     const sameSpecies = structure.taxa.filter((taxon) => taxon.level === "species");
-    const sameGenus = showHypotheses() ? structure.taxa.filter((taxon) => taxon.level === "genus") : [];
+    const sameGenus = structure.taxa.filter((taxon) => taxon.level === "genus");
     const divider = node("li", { class: "divider" }, [
       hypothesisTag("In a pathway of another species of the genus"),
       " related species",
@@ -396,12 +436,17 @@ function renderGallery() {
     node("h2", { text: "Pathway metabolites annotated in ENPKG" }),
     node("p", {
       class: "lead",
-      text: `${gallery.length} structures of PlantMetWiki pathways are annotated in ENPKG extracts. Those found in the same species come first. A structure tagged ${HYPOTHESIS} belongs to a pathway PlantMetWiki records for another species of the genus. Click a feature count to see the spectra, or pick a plant on the left.`,
+      text: `${gallery.length} of the ${annotated.length} structures of PlantMetWiki pathways annotated in ENPKG extracts. The best supported come first, and the stars of a card are those of its best supported plant. A plant under ${HYPOTHESIS} holds the structure in a pathway PlantMetWiki records for another species of the genus. Click a feature count to see the spectra, or pick a plant on the left.`,
     }),
     node(
       "div",
       { class: "cards" },
-      gallery.map((structure) => structureCard(structure, { extra: [foundIn(structure)] })),
+      gallery.map((structure) =>
+        structureCard(structure, {
+          evidence: evidenceStars(structure.best.evidence, `In ${structure.best.taxon.name}, its best supported plant. `),
+          extra: [foundIn(structure)],
+        }),
+      ),
     ),
   );
 }
@@ -434,7 +479,11 @@ function pathwaySection(pathway, taxon) {
   return node("section", {}, [
     node("h4", {}, [node("a", { href: pathway.iri, text: pathway.title })]),
     aboutPathway(pathway),
-    node("div", { class: "cards" }, pathway.structures.map((structure) => structureCard(structure, { taxon }))),
+    node(
+      "div",
+      { class: "cards" },
+      pathway.structures.map((structure) => structureCard(structure, { taxon, evidence: evidenceStars(evidenceOf(structure)) })),
+    ),
   ]);
 }
 
@@ -447,6 +496,10 @@ function renderCompound(firstBlock) {
   }
   const structure = { firstBlock, metabolites: compound.metabolites };
   const taxonOf = new Map(state.taxa.map((taxon) => [taxon.iri, taxon]));
+  const reportedOn = new Map();
+  for (const report of select(reportsQuery(`${BASE}structure/${firstBlock}`))) {
+    if (!reportedOn.has(report.taxon)) reportedOn.set(report.taxon, report.item);
+  }
   const [observed] = annotatedGallery(state.observations.filter((row) => row.firstBlock === firstBlock));
   const plants = (observed?.taxa ?? []).filter((taxon) => showHypotheses() || taxon.level === "species");
   const drawing = compound.smiles
@@ -470,8 +523,9 @@ function renderCompound(firstBlock) {
         ),
         node("p", {
           class: "lead",
-          text: `One structure without stereochemistry, in ${compound.pathways.length} PlantMetWiki pathway${compound.pathways.length > 1 ? "s" : ""}, annotated in ${plants.length} ENPKG plant${plants.length === 1 ? "" : "s"}.`,
+          text: `One structure without stereochemistry, in ${compound.pathways.length} PlantMetWiki pathway${compound.pathways.length > 1 ? "s" : ""}, annotated in ${plants.length} of the plants shared with PlantMetWiki.`,
         }),
+        spreadLine(compound.annotatedInTaxa),
       ]),
     ]),
     node("h3", { text: "Annotated in" }),
@@ -483,8 +537,21 @@ function renderCompound(firstBlock) {
           plants.map((taxon) =>
             node("li", {}, [
               node("a", { href: `#taxon=${slug(taxon.iri)}`, text: taxon.name }),
-              featuresButton(taxonOf.get(taxon.iri), structure, taxon.features),
               ...(taxon.level === "genus" ? [hypothesisTag("In a pathway of another species of the genus")] : []),
+              ...(reportedOn.has(taxon.iri)
+                ? [
+                    node("a", {
+                      class: "source",
+                      href: foundInTaxonUrl(reportedOn.get(taxon.iri)),
+                      target: "_blank",
+                      rel: "noopener",
+                      title: "The found in taxon statements of the Wikidata item, with their references",
+                      text: "literature",
+                    }),
+                  ]
+                : []),
+              evidenceStars(evidenceOf(taxon)),
+              featuresButton(taxonOf.get(taxon.iri), structure, taxon.features),
             ]),
           ),
         ),
@@ -585,7 +652,9 @@ function renderTaxon(taxon) {
         pathways: match.pathways
           .map((pathway) => ({
             ...pathway,
-            structures: pathway.structures.filter((structure) => !onlyAnnotated.checked || structure.features > 0),
+            structures: pathway.structures.filter(
+              (structure) => (!onlyAnnotated.checked || structure.features > 0) && structure.annotatedInTaxa <= mostTaxa(),
+            ),
           }))
           .filter((pathway) => pathway.structures.length > 0),
       }));
@@ -608,7 +677,7 @@ function renderTaxon(taxon) {
         const body =
           match.pathways.length > 0
             ? match.pathways.map((pathway) => pathwaySection(pathway, taxon))
-            : [node("p", { class: "legend", text: "No annotated structure in these pathways. Untick the box above to see them all." })];
+            : [node("p", { class: "legend", text: "No structure of these pathways passes the filters. Untick the box above or widen the menu on the left." })];
         return node("section", { class: match.level === "species" ? "match" : "match hypothesis" }, [heading, ...note, ...body]);
       }),
     );
@@ -673,10 +742,12 @@ async function start() {
     state.graph = await rete.open(new Uint8Array(await response.arrayBuffer()));
     state.observations = select(OBSERVATIONS_QUERY);
     state.taxa = taxaOf(select(COUNTS_QUERY), state.observations);
+    [{ taxa: state.enpkgTaxa }] = select(ENPKG_TAXA_QUERY);
     renderTotals();
     element("taxon-filter").addEventListener("input", renderTaxa);
     element("only-with-hits").addEventListener("change", renderTaxa);
     element("show-hypotheses").addEventListener("change", route);
+    element("most-taxa").addEventListener("change", route);
     window.addEventListener("hashchange", () => {
       route();
       window.scrollTo(0, 0);
