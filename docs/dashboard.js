@@ -15,6 +15,7 @@ import {
   galleryView,
   issueUrl,
   lcmsDashboardUrl,
+  lotusCurationUrl,
   matchesOf,
   mirrorImageUrl,
   mirrorPageUrl,
@@ -26,6 +27,7 @@ import {
   spreadCaption,
   spreadCeiling,
   taxaOf,
+  wikidataSkeletonUrl,
 } from "./dashboard-data.js";
 
 const PREFIXES = `PREFIX v: <${BASE}vocab.ttl#>
@@ -249,6 +251,33 @@ function metaboliteWikidata(metabolite) {
     wikidataLink(metabolite.wikidata, `Neutral form of ${metabolite.name} in Wikidata. PlantMetWiki records a charged form.`),
     " ",
     node("span", { class: "form", text: "neutral form" }),
+  ];
+}
+
+/**
+ * What a compound page offers for a metabolite Wikidata does not hold. An InChIKey ending in N
+ * carries no added or removed proton, so the structure can be handed to the LOTUS Explorer as
+ * it is. A charged form is left to the curator, who mints the neutral compound.
+ */
+function missingFromWikidata(metabolite, firstBlock) {
+  if (metabolite.wikidata) return [];
+  const others = sourceLink(
+    "same skeleton in Wikidata",
+    wikidataSkeletonUrl(firstBlock),
+    "Search Wikidata for items with the same connectivity. PlantCyc often writes the stereochemistry of a known compound differently.",
+  );
+  if (!metabolite.inchikey.endsWith("N")) {
+    return [" ", node("span", { class: "form", text: "charged form, not in Wikidata" }), " ", others];
+  }
+  return [
+    " ",
+    sourceLink(
+      "mint in Wikidata",
+      lotusCurationUrl(metabolite),
+      "Wikidata holds no item with this InChIKey. Opens the LOTUS Explorer with this compound queued. Press Generate QuickStatements there. It checks Wikidata again and writes the statements that create the compound.",
+    ),
+    " ",
+    others,
   ];
 }
 
@@ -539,6 +568,7 @@ function renderCompound(firstBlock) {
             node("li", {}, [
               node("span", { text: metabolite.name }),
               ...metaboliteWikidata(metabolite),
+              ...missingFromWikidata(metabolite, firstBlock),
               " ",
               sourceLink("PlantMetWiki", plantmetwikiMetaboliteUrl(metabolite.inchikey), `The pathways of ${metabolite.name} in the PlantMetWiki endpoint`),
               node("span", { class: "key", text: metabolite.inchikey }),

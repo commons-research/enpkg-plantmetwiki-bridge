@@ -26,6 +26,7 @@ const SPREAD_CEILINGS = [Infinity, 500, 200, 100, 50, 20, 10, 5, 2, 1];
 const REPOSITORY = "https://github.com/commons-research/enpkg-plantmetwiki-bridge";
 const ENPKG_RESOURCE = "https://enpkg.commons-lab.org/graphdb/resource";
 const ENPKG_NAMESPACE = "https://enpkg.commons-lab.org/kg/";
+const LOTUS_CURATION = "https://lotus-initiative.github.io/lotus-explore-rs/curation";
 const PLANTMETWIKI_ENDPOINT = "https://plantmetwiki.bioinformatics.nl/sparql";
 const PLANTMETWIKI_PREFIXES = `PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
@@ -210,6 +211,21 @@ export function foundInTaxonUrl(item) {
 }
 
 /**
+ * URL queuing one compound on the curation page of the LOTUS Explorer. Once the curator runs
+ * it there, the Explorer looks the compound up in Wikidata by the InChIKey of the SMILES and
+ * writes the QuickStatements creating it when it is absent. The curator then submits them.
+ */
+export function lotusCurationUrl({ name, smiles }) {
+  const rows = JSON.stringify([{ name, smiles, taxon: null, doi: null }]);
+  return `${LOTUS_CURATION}?${new URLSearchParams({ lang: "en", curation_rows: rows })}`;
+}
+
+/** URL of the Wikidata search for the items sharing a first InChIKey block, the other stereoisomers. */
+export function wikidataSkeletonUrl(firstBlock) {
+  return `https://www.wikidata.org/w/index.php?${new URLSearchParams({ search: firstBlock })}`;
+}
+
+/**
  * Group the rows of one taxon by match, then pathway, then structure.
  * Rows carry `match`, `level`, `plantmetwikiName`, `plantmetwikiTaxon`, `pathway`, `pathwayTitle`,
  * `name`, `firstBlock`, and optionally `smiles`, `wikidata`, `wikidataMatch`, `features`,
@@ -363,7 +379,8 @@ export function featuresOf(featureRows, annotationRows, comparisonRows) {
 /**
  * Gather what the graph holds on one structure from rows carrying `name`, `inchikey`,
  * `pathway`, `pathwayTitle`, `plantmetwikiName`, `plantmetwikiTaxon`, `annotatedInTaxa`, and
- * optionally `smiles`, `wikidata` and `wikidataMatch`. Returns `undefined` when there is no row.
+ * optionally `smiles`, `wikidata` and `wikidataMatch`. Each metabolite keeps its own SMILES.
+ * Returns `undefined` when there is no row.
  */
 export function compoundOf(rows) {
   if (rows.length === 0) return undefined;
@@ -371,7 +388,13 @@ export function compoundOf(rows) {
   const pathways = new Map();
   let smiles;
   for (const row of rows) {
-    metabolites.set(row.inchikey, { name: row.name, inchikey: row.inchikey, wikidata: row.wikidata, wikidataMatch: row.wikidataMatch });
+    metabolites.set(row.inchikey, {
+      name: row.name,
+      inchikey: row.inchikey,
+      smiles: row.smiles || undefined,
+      wikidata: row.wikidata,
+      wikidataMatch: row.wikidataMatch,
+    });
     smiles ??= row.smiles || undefined;
     if (!pathways.has(row.pathway)) pathways.set(row.pathway, { iri: row.pathway, title: row.pathwayTitle, recordedFor: new Map() });
     pathways.get(row.pathway).recordedFor.set(row.plantmetwikiTaxon, { iri: row.plantmetwikiTaxon, name: row.plantmetwikiName });

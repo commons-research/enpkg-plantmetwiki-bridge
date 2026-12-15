@@ -14,6 +14,7 @@ import {
   galleryView,
   issueUrl,
   lcmsDashboardUrl,
+  lotusCurationUrl,
   matchesOf,
   mirrorImageUrl,
   mirrorPageUrl,
@@ -26,6 +27,7 @@ import {
   spreadCaption,
   spreadCeiling,
   taxaOf,
+  wikidataSkeletonUrl,
 } from "../docs/dashboard-data.js";
 
 const USI = "mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4";
@@ -253,6 +255,20 @@ test("foundInTaxonUrl opens the found in taxon statements of a Wikidata item", (
   assert.equal(foundInTaxonUrl("http://www.wikidata.org/entity/Q337188"), "https://www.wikidata.org/wiki/Q337188#P703");
 });
 
+test("lotusCurationUrl queues one compound on the curation page of the LOTUS Explorer and leaves the run to the curator", () => {
+  const smiles = "C[C@]1([C@H](CC[C@@]2(C)1)O)C=O";
+  const url = new URL(lotusCurationUrl({ name: "30-oxo-β-amyrin", smiles }));
+  assert.equal(url.origin + url.pathname, "https://lotus-initiative.github.io/lotus-explore-rs/curation");
+  assert.equal(url.searchParams.has("curation_run"), false);
+  assert.deepEqual(JSON.parse(url.searchParams.get("curation_rows")), [{ name: "30-oxo-β-amyrin", smiles, taxon: null, doi: null }]);
+});
+
+test("wikidataSkeletonUrl searches Wikidata for the items sharing a first InChIKey block", () => {
+  const url = new URL(wikidataSkeletonUrl("CJDRUOGAGYHKKD"));
+  assert.equal(url.origin + url.pathname, "https://www.wikidata.org/w/index.php");
+  assert.equal(url.searchParams.get("search"), "CJDRUOGAGYHKKD");
+});
+
 test("annotatedGallery marks a structure as hypothesis only where no same-species pathway holds it", () => {
   const observed = (overrides) => ({ firstBlock: "RKUNBYITZUJHSG", name: "(S)-atropine", smiles: "C", taxon: "t/datura", taxonName: "Datura stramonium", features: 4, level: "species", ...overrides });
   const gallery = annotatedGallery([
@@ -351,10 +367,10 @@ test("compoundOf gathers the names of a structure and the pathways holding it", 
   assert.equal(compound.smiles, "C");
   assert.equal(compound.annotatedInTaxa, 3);
   assert.deepEqual(
-    compound.metabolites.map((metabolite) => [metabolite.name, metabolite.inchikey, metabolite.wikidata ?? null]),
+    compound.metabolites.map((metabolite) => [metabolite.name, metabolite.inchikey, metabolite.wikidata ?? null, metabolite.smiles ?? null]),
     [
-      ["(-)-scopolamine", "STECJAGHUSJQJN-FWXGHANASA-N", null],
-      ["scopolamine", "STECJAGHUSJQJN-USLFZFAMSA-N", "http://www.wikidata.org/entity/Q337188"],
+      ["(-)-scopolamine", "STECJAGHUSJQJN-FWXGHANASA-N", null, null],
+      ["scopolamine", "STECJAGHUSJQJN-USLFZFAMSA-N", "http://www.wikidata.org/entity/Q337188", "C"],
     ],
   );
   assert.deepEqual(
