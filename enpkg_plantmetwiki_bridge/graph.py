@@ -1,59 +1,86 @@
-"""The species-level survey as an RDF graph. Nothing here touches the network.
+"""The survey as an RDF graph. Nothing here touches the network.
 
 The terms are described in `docs/vocab.ttl`.
 """
 
 from __future__ import annotations
 
+import html
 import re
 from collections.abc import Iterable, Mapping
 
-from .reconcile import bracketed_iri
+from .reconcile import bracketed_iri, wikidata_chemicals
 
 BASE = "https://commons-research.github.io/enpkg-plantmetwiki-bridge/"
 VOCABULARY = BASE + "vocab.ttl#"
 
 _RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
 _RDFS_LABEL = "<http://www.w3.org/2000/01/rdf-schema#label>"
+_DESCRIPTION = "<http://purl.org/dc/terms/description>"
 _XSD_INTEGER = "<http://www.w3.org/2001/XMLSchema#integer>"
+_XSD_DOUBLE = "<http://www.w3.org/2001/XMLSchema#double>"
 _INCHIKEY = re.compile(r"[A-Z]{14}-[A-Z]{10}-[A-Z]")
+_FIRST_BLOCK = re.compile(r"[A-Z]{14}")
+_TAXONOMY_NUMBER = re.compile(r"NCBITaxon_(\d+)$")
 _LITERAL_ESCAPES = str.maketrans(
     {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r"}
 )
+_ANNOTATION_TOOLS = {"SiriusStructureAnnotation": "SIRIUS", "IsdbAnnotation": "ISDB"}
+_FRAME = re.compile(r"\|FRAME:\s*(\S+)\s*([^|]*)\|")
+_NUMBERED_CITATION = re.compile(r"\|CITS:\s*\[(\d+)\]\s*\|")
+_OTHER_CITATION = re.compile(r"\s*\|CITS:[^|]*\|")
+_TAG = re.compile(r"<[^>]+>")
 
 
 def survey_triples(
-    coverage_rows: Iterable[Mapping[str, str]],
-    metabolite_rows: Iterable[Mapping[str, str]],
-    smiles_rows: Iterable[Mapping[str, str]],
+    *,
+    coverage: Iterable[Mapping[str, str]],
+    metabolites: Iterable[Mapping[str, str]],
+    smiles: Iterable[Mapping[str, str]],
+    features: Iterable[Mapping[str, str]],
+    descriptions: Iterable[Mapping[str, str]],
+    wikidata: Iterable[Mapping[str, str]],
 ) -> list[str]:
     """Return the survey as sorted, distinct N-Triples lines.
 
-    The rows are those of `coverage.tsv`, `metabolites.tsv` and
-    `metabolite_smiles.tsv`. A taxon points to its pathways, a pathway to its
-    metabolites, a metabolite to its structure (the first InChIKey block), and
-    an observation ties a taxon to a structure annotated in its extracts. A
-    metabolite with several recorded SMILES keeps the first in sort order.
+    Each argument takes the rows of the survey table of the same name
+    (`wikidata` those of `wikidata_chemicals.tsv`, `smiles` those of
+    `metabolite_smiles.tsv`).
+
+    A taxon has one match per PlantMetWiki taxon of its species or genus. A
+    match points to the pathways of that PlantMetWiki taxon, a pathway to its
+    metabolites, a metabolite to its structure (the first InChIKey block). An
+    observation ties a taxon to a structure annotated in its extracts, and a
+    feature to the observation it supports. A metabolite with several recorded
+    SMILES keeps the first in sort order.
 
     Raises `ValueError` for an IRI or an InChIKey that is not well formed.
     """
-    smiles: dict[str, str] = {}
-    for row in smiles_rows:
-        known = smiles.get(row["inchikey"])
+    metabolite_rows = list(metabolites)
+    first_smiles: dict[str, str] = {}
+    for row in smiles:
+        known = first_smiles.get(row["inchikey"])
         if known is None or row["smiles"] < known:
-            smiles[row["inchikey"]] = row["smiles"]
+            first_smiles[row["inchikey"]] = row["smiles"]
+    chemicals = wikidata_chemicals({row["inchikey"] for row in metabolite_rows}, wikidata)
 
     triples: set[str] = set()
-    for row in coverage_rows:
+    for row in coverage:
         taxon = _taxon(row["enpkg_taxon"])
+        match = _match(row["enpkg_taxon"], row["plantmetwiki_taxon"])
         triples |= {
             f"{taxon} {_RDF_TYPE} {_term('Taxon')} .",
             f"{taxon} {_RDFS_LABEL} {_literal(row['enpkg_taxon'])} .",
             f"{taxon} {_term('wikidata')} {bracketed_iri(row['wikidata'])} .",
-            f"{taxon} {_term('plantmetwikiTaxon')} {bracketed_iri(row['plantmetwiki_taxon'])} .",
-            f"{taxon} {_term('plantmetwikiName')} {_literal(row['plantmetwiki_name'])} .",
             f"{taxon} {_term('annotatedFeatures')} {_integer(row['enpkg_annotated_features'])} .",
+            f"{match} {_RDF_TYPE} {_term('Match')} .",
+            f"{match} {_term('taxon')} {taxon} .",
+            f"{match} {_term('level')} {_literal(row['match_level'])} .",
+            f"{match} {_term('plantmetwikiTaxon')} {bracketed_iri(row['plantmetwiki_taxon'])} .",
+            f"{match} {_term('plantmetwikiName')} {_literal(row['plantmetwiki_name'])} .",
         }
+
+    pathways: set[str] = set()
     for row in metabolite_rows:
         inchikey = row["inchikey"]
         if _INCHIKEY.fullmatch(inchikey) is None:
@@ -61,10 +88,11 @@ def survey_triples(
         first_block = inchikey[:14]
         taxon = _taxon(row["enpkgTaxon"])
         pathway = bracketed_iri(row["pathway"])
+        pathways.add(row["pathway"])
         metabolite = f"<https://identifiers.org/inchikey/{inchikey}>"
-        structure = f"<{BASE}structure/{first_block}>"
+        structure = _structure(first_block)
         triples |= {
-            f"{taxon} {_term('pathway')} {pathway} .",
+            f"{_match(row['enpkgTaxon'], row['plantmetwikiTaxon'])} {_term('pathway')} {pathway} .",
             f"{pathway} {_RDF_TYPE} {_term('Pathway')} .",
             f"{pathway} {_RDFS_LABEL} {_literal(row['pathwayTitle'])} .",
             f"{pathway} {_term('metabolite')} {metabolite} .",
@@ -75,21 +103,81 @@ def survey_triples(
             f"{structure} {_RDF_TYPE} {_term('Structure')} .",
             f"{structure} {_term('inchikeyFirstBlock')} {_literal(first_block)} .",
         }
-        if inchikey in smiles:
-            triples.add(f"{metabolite} {_term('smiles')} {_literal(smiles[inchikey])} .")
+        if inchikey in first_smiles:
+            triples.add(f"{metabolite} {_term('smiles')} {_literal(first_smiles[inchikey])} .")
+        if inchikey in chemicals:
+            item, how = chemicals[inchikey]
+            triples |= {
+                f"{metabolite} {_term('wikidata')} {bracketed_iri(item)} .",
+                f"{metabolite} {_term('wikidataMatch')} {_literal(how)} .",
+            }
         if int(row["featuresSameStructure"]) > 0:
-            observation = f"<{BASE}observation/{_slug(row['enpkgTaxon'])}/{first_block}>"
+            observation = _observation(row["enpkgTaxon"], first_block)
             triples |= {
                 f"{observation} {_RDF_TYPE} {_term('Observation')} .",
                 f"{observation} {_term('taxon')} {taxon} .",
                 f"{observation} {_term('structure')} {structure} .",
                 f"{observation} {_term('features')} {_integer(row['featuresSameStructure'])} .",
             }
+
+    for row in descriptions:
+        if row["pathway"] in pathways:
+            triples.add(
+                f"{bracketed_iri(row['pathway'])} {_DESCRIPTION} {_literal(plain_description(row['description']))} ."
+            )
+
+    for row in features:
+        feature = bracketed_iri(row["feature"])
+        tool = _ANNOTATION_TOOLS[row["annotationType"].rsplit("/", 1)[-1]]
+        triples |= {
+            f"{feature} {_RDF_TYPE} {_term('Feature')} .",
+            f"{feature} {_term('observation')} {_observation(row['enpkgTaxon'], row['firstBlock'])} .",
+            f"{feature} {_term('usi')} {_literal(row['usi'])} .",
+            f"{feature} {_term('fileUsi')} {_literal(row['fileUsi'])} .",
+            f"{feature} {_term('ionization')} {_literal(row['ionization'])} .",
+            f"{feature} {_term('precursorMz')} {_double(row['precursorMz'])} .",
+            f"{feature} {_term('retentionTime')} {_double(row['retentionTime'])} .",
+            f"{feature} {_term('sample')} {_literal(row['sample'].removeprefix('Sample '))} .",
+            f"{feature} {_term('annotatedBy')} {_literal(tool)} .",
+        }
+        if row["organ"]:
+            triples.add(f"{feature} {_term('organ')} {_literal(row['organ'])} .")
     return sorted(triples)
+
+
+def plain_description(markup: str) -> str:
+    """Turn a PlantCyc pathway comment into plain text.
+
+    `|FRAME: ID name|` keeps the name, or the identifier when there is none.
+    A citation that is a PubMed number becomes `(PMID number)` and any other
+    citation key is dropped. Tags are removed and character entities decoded.
+    """
+    text = _FRAME.sub(lambda frame: frame.group(2).strip() or frame.group(1), markup)
+    text = _NUMBERED_CITATION.sub(r"(PMID \1)", text)
+    text = _OTHER_CITATION.sub("", text)
+    text = html.unescape(_TAG.sub("", text))
+    return " ".join(text.split())
 
 
 def _taxon(name: str) -> str:
     return f"<{BASE}taxon/{_slug(name)}>"
+
+
+def _match(taxon_name: str, plantmetwiki_taxon: str) -> str:
+    number = _TAXONOMY_NUMBER.search(plantmetwiki_taxon)
+    if number is None:
+        raise ValueError(f"not an NCBITaxon IRI: {plantmetwiki_taxon!r}")
+    return f"<{BASE}match/{_slug(taxon_name)}/{number.group(1)}>"
+
+
+def _structure(first_block: str) -> str:
+    return f"<{BASE}structure/{first_block}>"
+
+
+def _observation(taxon_name: str, first_block: str) -> str:
+    if _FIRST_BLOCK.fullmatch(first_block) is None:
+        raise ValueError(f"not a first InChIKey block: {first_block!r}")
+    return f"<{BASE}observation/{_slug(taxon_name)}/{first_block}>"
 
 
 def _slug(name: str) -> str:
@@ -106,3 +194,7 @@ def _literal(text: str) -> str:
 
 def _integer(text: str) -> str:
     return f'"{int(text)}"^^{_XSD_INTEGER}'
+
+
+def _double(text: str) -> str:
+    return f'"{float(text)!r}"^^{_XSD_DOUBLE}'

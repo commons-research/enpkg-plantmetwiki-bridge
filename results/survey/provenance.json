@@ -1,0 +1,188 @@
+{
+  "command": "survey",
+  "generated": "2026-12-15T17:58:18+00:00",
+  "tool_version": "0.1.0",
+  "python": "3.12.8",
+  "queries": [
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "d55fb16ca83380f386f27b5abf80919a4fd4c7e568b45ec4b3321b4944e8b403",
+      "rows": 7747
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "9476f4c172fc224a2cdd8c8e0094bf7bb431d4fa31f4e57a5b230806b3111c5f",
+      "rows": 6119
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "f6a507dd54eb5dc843051a6a4604ad077ec1930c143db0c996526b902a9c2c00",
+      "rows": 4363
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "895e2cf44602f0f17b2a00fca682b0fc3d773c0411d5e961bed8a41de5d9a400",
+      "rows": 4481
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "142e3dd58bc5f550da338ba13c3a02627ba0f991b17ae4bc86d9e9f8ee13bf76",
+      "rows": 7334
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "be5ddd4c1bfe9f1d0fe7d42a95a43de5646f901d6e00619826aedf4b8e18c514",
+      "rows": 2796
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "3f3fddee00a0df69f2a40a3baa69f6e5851ac5633cfeab2a87f18da69664b345",
+      "rows": 13951
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "c34559f15aa394948131610b270cba489a85cc107b670cd8814b196d5458f535",
+      "rows": 16200
+    },
+    {
+      "query": "metabolites.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "25f64710c082ebf64f08898987d740f73abe0a4d30d3e48d641d90b151d94661",
+      "rows": 3114
+    },
+    {
+      "query": "enpkg_annotated_features.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "5166edd1673025e81a7c25cc8bbbac03cae32bb3ef91e7eae2c5c4ff426105d3",
+      "rows": 201
+    },
+    {
+      "query": "metabolite_smiles.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "5f9fac0a8ad37b80334c38f316c2e8326ce050decbb5ce922fd760717c68c255",
+      "rows": 4113
+    },
+    {
+      "query": "pathway_descriptions.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "3cc6ae6e56785cafdd9731c162af5c2e3ebf6c48ae42e843505eab3708eb5f92",
+      "rows": 198
+    },
+    {
+      "query": "pathway_descriptions.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "6504a61c3606e71998fb47bb4c90e501c0e598677d64ea637c1427ab4a301761",
+      "rows": 198
+    },
+    {
+      "query": "pathway_descriptions.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "46f42bb24e8d38d8490df080e7187b2f718ae00907ae9d7bf8db38034552a8c1",
+      "rows": 194
+    },
+    {
+      "query": "pathway_descriptions.rq",
+      "endpoint": "https://plantmetwiki.bioinformatics.nl/sparql",
+      "rendered_sha256": "d184f2c1920c0806a28a3216f34d1f54524b38b109a895a58f1732e63f1d4ede",
+      "rows": 170
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "902e83e69c596139b5d6adebca92c2cf49f43b6c17c2e4aacdc7f45d9413c0a4",
+      "rows": 226
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "0f92f9212e2975ef90b8c4353d3f725bba1002adbdba65aeda3c244afcd0ceaf",
+      "rows": 244
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "4703f5b1627d57e9b25dba35be6fa0f256aa972fd679b313fae39fa5b23167ba",
+      "rows": 233
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "0482520f31e23567b11b1bc50086a84c9c47233bcf884ed915f2cbf760ff817b",
+      "rows": 225
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "86f1c0208b8f6d06c09c489e2875e2b01ffc60d0eaa2669ba3f532facc1f678b",
+      "rows": 224
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "4e98d7e79ad54cf3b07fa6c576193d773c07abe22c036b4e090dab48bcae287c",
+      "rows": 227
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "2a5191f07dbe8145f9cf37453501c9e203cb23de0e5d8895349c970c1b7fccc1",
+      "rows": 238
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "b8809389c12a472abd4ad16fbfa4698723573b104e25d7f4da0882879daf57ae",
+      "rows": 245
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "5eb845c59def3b301140e4941f0f0f9aaa1897b9263a8b2e2ef9466d7d7e2dd7",
+      "rows": 246
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "11c3febcc71011d99c1a11d36850fb2e42074a93e51dba63c7c503fa4655203e",
+      "rows": 234
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "7cbd4de070d5f3d58b76b13d12ffcea35085ff1755cb16b83f1faef8233a6fa1",
+      "rows": 217
+    },
+    {
+      "query": "wikidata_chemicals.rq",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "rendered_sha256": "643873e83cdcfcac5131e056319b6a17d4cfa517b02a7bd883e4554e25e2b3c2",
+      "rows": 142
+    },
+    {
+      "query": "features.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "4303b7e3a8b34ef7bd20d32d2d2e568753e1eba9ad2aac8bd361639c458255b9",
+      "rows": 497
+    },
+    {
+      "query": "features.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "b1a53b947b60df341d0efdd9ed2729dfee31d6a4a4a2d7e3a898925b7f826fee",
+      "rows": 765
+    },
+    {
+      "query": "features.rq",
+      "endpoint": "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG",
+      "rendered_sha256": "1c130a682a12c9b2f4f76c5955af0e7bb42fd7a761b3e81833c02f42614b1125",
+      "rows": 301
+    }
+  ]
+}

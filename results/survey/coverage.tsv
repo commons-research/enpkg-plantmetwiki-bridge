@@ -1,0 +1,411 @@
+enpkg_taxon	wikidata	plantmetwiki_taxon	plantmetwiki_name	match_level	pathways	pathway_structures	annotated_structures	enpkg_annotated_features
+Abies alba	http://www.wikidata.org/entity/Q146992	http://purl.obolibrary.org/obo/NCBITaxon_46611	Abies grandis	genus	52	160	2	262
+Actinidia chinensis	http://www.wikidata.org/entity/Q163522	http://purl.obolibrary.org/obo/NCBITaxon_3625	Actinidia chinensis	species	5	65	0	67
+Actinidia chinensis	http://www.wikidata.org/entity/Q163522	http://purl.obolibrary.org/obo/NCBITaxon_3627	Actinidia deliciosa	genus	2	21	0	67
+Actinidia chinensis	http://www.wikidata.org/entity/Q163522	http://purl.obolibrary.org/obo/NCBITaxon_165200	Actinidia eriantha	genus	1	20	0	67
+Actinidia rubricaulis	http://www.wikidata.org/entity/Q15225261	http://purl.obolibrary.org/obo/NCBITaxon_3625	Actinidia chinensis	genus	5	65	0	550
+Actinidia rubricaulis	http://www.wikidata.org/entity/Q15225261	http://purl.obolibrary.org/obo/NCBITaxon_3627	Actinidia deliciosa	genus	2	21	0	550
+Actinidia rubricaulis	http://www.wikidata.org/entity/Q15225261	http://purl.obolibrary.org/obo/NCBITaxon_165200	Actinidia eriantha	genus	1	20	0	550
+Ajuga forrestii	http://www.wikidata.org/entity/Q15246849	http://purl.obolibrary.org/obo/NCBITaxon_38596	Ajuga reptans	genus	4	29	0	600
+Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_4679	Allium cepa	species	21	170	2	98
+Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_28911	Allium cepa var. aggregatum	genus	3	47	0	98
+Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_4682	Allium sativum	genus	6	77	0	98
+Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_105310	Allium siculum	genus	1	4	0	98
+Allium cepa	http://www.wikidata.org/entity/Q23485	http://purl.obolibrary.org/obo/NCBITaxon_4683	Allium tuberosum	genus	2	41	0	98
+Allium sativum	http://www.wikidata.org/entity/Q23400	http://purl.obolibrary.org/obo/NCBITaxon_4682	Allium sativum	species	6	77	1	106
+Allium sativum	http://www.wikidata.org/entity/Q23400	http://purl.obolibrary.org/obo/NCBITaxon_4679	Allium cepa	genus	21	170	1	106
+Allium sativum	http://www.wikidata.org/entity/Q23400	http://purl.obolibrary.org/obo/NCBITaxon_28911	Allium cepa var. aggregatum	genus	3	47	1	106
+Allium sativum	http://www.wikidata.org/entity/Q23400	http://purl.obolibrary.org/obo/NCBITaxon_105310	Allium siculum	genus	1	4	0	106
+Allium sativum	http://www.wikidata.org/entity/Q23400	http://purl.obolibrary.org/obo/NCBITaxon_4683	Allium tuberosum	genus	2	41	1	106
+Allium tuberosum	http://www.wikidata.org/entity/Q42285	http://purl.obolibrary.org/obo/NCBITaxon_4683	Allium tuberosum	species	2	41	0	63
+Allium tuberosum	http://www.wikidata.org/entity/Q42285	http://purl.obolibrary.org/obo/NCBITaxon_4679	Allium cepa	genus	21	170	0	63
+Allium tuberosum	http://www.wikidata.org/entity/Q42285	http://purl.obolibrary.org/obo/NCBITaxon_28911	Allium cepa var. aggregatum	genus	3	47	0	63
+Allium tuberosum	http://www.wikidata.org/entity/Q42285	http://purl.obolibrary.org/obo/NCBITaxon_4682	Allium sativum	genus	6	77	0	63
+Allium tuberosum	http://www.wikidata.org/entity/Q42285	http://purl.obolibrary.org/obo/NCBITaxon_105310	Allium siculum	genus	1	4	0	63
+Aloe ferox	http://www.wikidata.org/entity/Q1194889	http://purl.obolibrary.org/obo/NCBITaxon_45385	Aloe arborescens	genus	4	15	0	91
+Amaranthus tricolor	http://www.wikidata.org/entity/Q3242205	http://purl.obolibrary.org/obo/NCBITaxon_117272	Amaranthus cruentus	genus	10	74	0	1348
+Amaranthus tricolor	http://www.wikidata.org/entity/Q3242205	http://purl.obolibrary.org/obo/NCBITaxon_28502	Amaranthus hypochondriacus	genus	5	29	0	1348
+Amaranthus viridis	http://www.wikidata.org/entity/Q3245265	http://purl.obolibrary.org/obo/NCBITaxon_117272	Amaranthus cruentus	genus	10	74	0	634
+Amaranthus viridis	http://www.wikidata.org/entity/Q3245265	http://purl.obolibrary.org/obo/NCBITaxon_28502	Amaranthus hypochondriacus	genus	5	29	0	634
+Aquilaria agallocha	http://www.wikidata.org/entity/Q18120440	http://purl.obolibrary.org/obo/NCBITaxon_223751	Aquilaria crassna	genus	3	17	0	1227
+Argemone mexicana	http://www.wikidata.org/entity/Q683404	http://purl.obolibrary.org/obo/NCBITaxon_54796	Argemone mexicana	species	5	71	10	1667
+Artemisia annua	http://www.wikidata.org/entity/Q1308044	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	species	20	103	1	164
+Artemisia capillaris	http://www.wikidata.org/entity/Q5763748	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	genus	20	103	0	92
+Artemisia dracunculus	http://www.wikidata.org/entity/Q155814	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	genus	20	103	0	445
+Artemisia gmelinii	http://www.wikidata.org/entity/Q1532907	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	genus	20	103	0	154
+Artemisia princeps	http://www.wikidata.org/entity/Q1076280	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	genus	20	103	0	127
+Astragalus propinquus	http://www.wikidata.org/entity/Q1131804	http://purl.obolibrary.org/obo/NCBITaxon_20406	Astragalus bisulcatus	genus	4	45	0	167
+Astragalus propinquus	http://www.wikidata.org/entity/Q1131804	http://purl.obolibrary.org/obo/NCBITaxon_119829	Astragalus mongholicus	genus	1	5	2	167
+Atropa belladonna	http://www.wikidata.org/entity/Q156091	http://purl.obolibrary.org/obo/NCBITaxon_33113	Atropa belladonna	species	2	50	1	394
+Berberis julianae	http://www.wikidata.org/entity/Q1587687	http://purl.obolibrary.org/obo/NCBITaxon_22774	Berberis	genus	8	76	0	1541
+Berberis julianae	http://www.wikidata.org/entity/Q1587687	http://purl.obolibrary.org/obo/NCBITaxon_33814	Berberis stolonifera	genus	6	66	1	1541
+Berberis wangii	http://www.wikidata.org/entity/Q15225354	http://purl.obolibrary.org/obo/NCBITaxon_22774	Berberis	genus	8	76	7	1709
+Berberis wangii	http://www.wikidata.org/entity/Q15225354	http://purl.obolibrary.org/obo/NCBITaxon_33814	Berberis stolonifera	genus	6	66	4	1709
+Bidens pilosa	http://www.wikidata.org/entity/Q814421	http://purl.obolibrary.org/obo/NCBITaxon_51276	Bidens tripartita	genus	1	3	0	232
+Bruguiera cylindrica	http://www.wikidata.org/entity/Q4978700	http://purl.obolibrary.org/obo/NCBITaxon_39984	Bruguiera gymnorhiza	genus	9	66	6	1187
+Cannabis sativa	http://www.wikidata.org/entity/Q26726	http://purl.obolibrary.org/obo/NCBITaxon_3483	Cannabis sativa	species	10	80	0	175
+Capsicum annuum	http://www.wikidata.org/entity/Q1380	http://purl.obolibrary.org/obo/NCBITaxon_4072	Capsicum annuum	species	34	193	2	93
+Capsicum annuum	http://www.wikidata.org/entity/Q1380	http://purl.obolibrary.org/obo/NCBITaxon_4071	Capsicum	genus	2	30	1	93
+Capsicum annuum	http://www.wikidata.org/entity/Q1380	http://purl.obolibrary.org/obo/NCBITaxon_80379	Capsicum chinense	genus	8	110	3	93
+Capsicum annuum	http://www.wikidata.org/entity/Q1380	http://purl.obolibrary.org/obo/NCBITaxon_4073	Capsicum frutescens	genus	1	27	1	93
+Cassia grandis	http://www.wikidata.org/entity/Q164094	http://purl.obolibrary.org/obo/NCBITaxon_53851	Cassia	genus	4	30	0	1280
+Cassia javanica	http://www.wikidata.org/entity/Q164110	http://purl.obolibrary.org/obo/NCBITaxon_53851	Cassia	genus	4	30	0	744
+Catharanthus lanceus	http://www.wikidata.org/entity/Q9710427	http://purl.obolibrary.org/obo/NCBITaxon_4058	Catharanthus roseus	genus	61	423	7	195
+Catharanthus ovalis	http://www.wikidata.org/entity/Q9710429	http://purl.obolibrary.org/obo/NCBITaxon_4058	Catharanthus roseus	genus	61	423	8	466
+Celosia argentea	http://www.wikidata.org/entity/Q161816	http://purl.obolibrary.org/obo/NCBITaxon_124768	Celosia cristata	genus	3	49	0	185
+Chrysanthemum indicum	http://www.wikidata.org/entity/Q4157858	http://purl.obolibrary.org/obo/NCBITaxon_41568	Chrysanthemum x morifolium	genus	5	48	0	132
+Cinchona calisaya	http://www.wikidata.org/entity/Q15399753	http://purl.obolibrary.org/obo/NCBITaxon_43462	Cinchona	genus	1	9	5	345
+Cinnamomum aromaticum	http://www.wikidata.org/entity/Q21156956	http://purl.obolibrary.org/obo/NCBITaxon_192326	Cinnamomum tenuipile	genus	2	33	0	7
+Cinnamomum verum	http://www.wikidata.org/entity/Q370239	http://purl.obolibrary.org/obo/NCBITaxon_192326	Cinnamomum tenuipile	genus	2	33	0	87
+Cissampelopsis buimalia	http://www.wikidata.org/entity/Q10904991	http://purl.obolibrary.org/obo/NCBITaxon_18794	Senecio	genus	3	37	0	251
+Cissampelopsis buimalia	http://www.wikidata.org/entity/Q10904991	http://purl.obolibrary.org/obo/NCBITaxon_93496	Senecio vernalis	genus	1	4	0	251
+Cissampelopsis buimalia	http://www.wikidata.org/entity/Q10904991	http://purl.obolibrary.org/obo/NCBITaxon_76276	Senecio vulgaris	genus	1	4	0	251
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	species	2	15	4	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	3	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	4	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	2	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	159
+Citrus aurantium	http://www.wikidata.org/entity/Q147096	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	5	159
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	1	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	2	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	2	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	genus	2	15	2	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	716
+Citrus cavaleriei	http://www.wikidata.org/entity/Q15395690	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	4	716
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	2	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	3	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	2	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	genus	2	15	2	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	1244
+Citrus hystrix	http://www.wikidata.org/entity/Q465934	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	2	1244
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	1	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	4	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	2	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	genus	2	15	3	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	431
+Citrus japonica	http://www.wikidata.org/entity/Q5122903	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	3	431
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	3	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	4	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	5	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	genus	2	15	3	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	1513
+Citrus lucida	http://www.wikidata.org/entity/Q21247907	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	4	1513
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	1	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	7	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	2	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	genus	2	15	6	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	479
+Citrus reticulata	http://www.wikidata.org/entity/Q125337	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	7	479
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_76966	Citrus japonica	genus	4	38	1	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_135197	Citrus junos	genus	1	5	0	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_37334	Citrus maxima	genus	4	29	7	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_2711	Citrus sinensis	genus	1	4	0	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_55188	Citrus unshiu	genus	6	100	3	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_43166	Citrus x aurantium	genus	2	15	5	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_164113	Citrus x microcarpa	genus	1	4	0	201
+Citrus trifoliata	http://www.wikidata.org/entity/Q15390761	http://purl.obolibrary.org/obo/NCBITaxon_37656	Citrus x paradisi	genus	16	112	5	201
+Clitoria macrophylla	http://www.wikidata.org/entity/Q15466913	http://purl.obolibrary.org/obo/NCBITaxon_43366	Clitoria ternatea	genus	3	24	0	1452
+Clitoria ternatea	http://www.wikidata.org/entity/Q312265	http://purl.obolibrary.org/obo/NCBITaxon_43366	Clitoria ternatea	species	3	24	0	746
+Coptis japonica	http://www.wikidata.org/entity/Q11291736	http://purl.obolibrary.org/obo/NCBITaxon_3442	Coptis japonica	species	8	83	6	186
+Coptis japonica	http://www.wikidata.org/entity/Q11291736	http://purl.obolibrary.org/obo/NCBITaxon_397412	Coptis japonica var. dissecta	genus	5	109	5	186
+Coptis omeiensis	http://www.wikidata.org/entity/Q10270138	http://purl.obolibrary.org/obo/NCBITaxon_3442	Coptis japonica	genus	8	83	0	1659
+Coptis omeiensis	http://www.wikidata.org/entity/Q10270138	http://purl.obolibrary.org/obo/NCBITaxon_397412	Coptis japonica var. dissecta	genus	5	109	0	1659
+Corydalis turtschaninovii	http://www.wikidata.org/entity/Q11180396	http://purl.obolibrary.org/obo/NCBITaxon_3463	Corydalis	genus	3	55	0	10
+Corydalis turtschaninovii	http://www.wikidata.org/entity/Q11180396	http://purl.obolibrary.org/obo/NCBITaxon_282776	Corydalis saxicola	genus	1	29	0	10
+Crepis lignea	http://www.wikidata.org/entity/Q15226868	http://purl.obolibrary.org/obo/NCBITaxon_72610	Crepis alpina	genus	1	3	0	332
+Crepis lignea	http://www.wikidata.org/entity/Q15226868	http://purl.obolibrary.org/obo/NCBITaxon_72611	Crepis palaestina	genus	2	18	0	332
+Croton alienus	http://www.wikidata.org/entity/Q3003890	http://purl.obolibrary.org/obo/NCBITaxon_431156	Croton stellatopilosus	genus	1	11	0	444
+Croton alienus	http://www.wikidata.org/entity/Q3003890	http://purl.obolibrary.org/obo/NCBITaxon_107238	Croton sublyratus	genus	6	64	0	444
+Croton isomonensis	http://www.wikidata.org/entity/Q3004505	http://purl.obolibrary.org/obo/NCBITaxon_431156	Croton stellatopilosus	genus	1	11	1	2108
+Croton isomonensis	http://www.wikidata.org/entity/Q3004505	http://purl.obolibrary.org/obo/NCBITaxon_107238	Croton sublyratus	genus	6	64	1	2108
+Croton mavoravina	http://www.wikidata.org/entity/Q3004702	http://purl.obolibrary.org/obo/NCBITaxon_431156	Croton stellatopilosus	genus	1	11	1	1997
+Croton mavoravina	http://www.wikidata.org/entity/Q3004702	http://purl.obolibrary.org/obo/NCBITaxon_107238	Croton sublyratus	genus	6	64	1	1997
+Croton meridionalis	http://www.wikidata.org/entity/Q3004739	http://purl.obolibrary.org/obo/NCBITaxon_431156	Croton stellatopilosus	genus	1	11	0	1623
+Croton meridionalis	http://www.wikidata.org/entity/Q3004739	http://purl.obolibrary.org/obo/NCBITaxon_107238	Croton sublyratus	genus	6	64	0	1623
+Croton thorelii	http://www.wikidata.org/entity/Q3005275	http://purl.obolibrary.org/obo/NCBITaxon_431156	Croton stellatopilosus	genus	1	11	0	1270
+Croton thorelii	http://www.wikidata.org/entity/Q3005275	http://purl.obolibrary.org/obo/NCBITaxon_107238	Croton sublyratus	genus	6	64	0	1270
+Cucumis melo	http://www.wikidata.org/entity/Q81602	http://purl.obolibrary.org/obo/NCBITaxon_3656	Cucumis melo	species	17	126	0	8
+Cucumis melo	http://www.wikidata.org/entity/Q81602	http://purl.obolibrary.org/obo/NCBITaxon_3659	Cucumis sativus	genus	14	80	0	8
+Curcuma alismatifolia	http://www.wikidata.org/entity/Q633124	http://purl.obolibrary.org/obo/NCBITaxon_136217	Curcuma longa	genus	6	34	0	457
+Curcuma longa	http://www.wikidata.org/entity/Q42562	http://purl.obolibrary.org/obo/NCBITaxon_136217	Curcuma longa	species	6	34	3	358
+Curcuma zedoaria	http://www.wikidata.org/entity/Q206733	http://purl.obolibrary.org/obo/NCBITaxon_136217	Curcuma longa	genus	6	34	2	783
+Dalbergia bariensis	http://www.wikidata.org/entity/Q5210247	http://purl.obolibrary.org/obo/NCBITaxon_106130	Dalbergia cochinchinensis	genus	1	4	0	531
+Dalbergia bariensis	http://www.wikidata.org/entity/Q5210247	http://purl.obolibrary.org/obo/NCBITaxon_298683	Dalbergia nigrescens	genus	1	6	0	531
+Dalbergia dongnaiensis	http://www.wikidata.org/entity/Q15472606	http://purl.obolibrary.org/obo/NCBITaxon_106130	Dalbergia cochinchinensis	genus	1	4	0	1354
+Dalbergia dongnaiensis	http://www.wikidata.org/entity/Q15472606	http://purl.obolibrary.org/obo/NCBITaxon_298683	Dalbergia nigrescens	genus	1	6	1	1354
+Dalbergia lanceolaria	http://www.wikidata.org/entity/Q15531815	http://purl.obolibrary.org/obo/NCBITaxon_106130	Dalbergia cochinchinensis	genus	1	4	0	542
+Dalbergia lanceolaria	http://www.wikidata.org/entity/Q15531815	http://purl.obolibrary.org/obo/NCBITaxon_298683	Dalbergia nigrescens	genus	1	6	0	542
+Dalbergia odorifera	http://www.wikidata.org/entity/Q3012291	http://purl.obolibrary.org/obo/NCBITaxon_106130	Dalbergia cochinchinensis	genus	1	4	0	403
+Dalbergia odorifera	http://www.wikidata.org/entity/Q3012291	http://purl.obolibrary.org/obo/NCBITaxon_298683	Dalbergia nigrescens	genus	1	6	0	403
+Dalbergia stipulacea	http://www.wikidata.org/entity/Q11076014	http://purl.obolibrary.org/obo/NCBITaxon_106130	Dalbergia cochinchinensis	genus	1	4	0	311
+Dalbergia stipulacea	http://www.wikidata.org/entity/Q11076014	http://purl.obolibrary.org/obo/NCBITaxon_298683	Dalbergia nigrescens	genus	1	6	0	311
+Datura metel	http://www.wikidata.org/entity/Q715019	http://purl.obolibrary.org/obo/NCBITaxon_4076	Datura stramonium	genus	5	56	3	121
+Datura stramonium	http://www.wikidata.org/entity/Q30959	http://purl.obolibrary.org/obo/NCBITaxon_4076	Datura stramonium	species	5	56	4	3045
+Desmodium heterophyllum	http://www.wikidata.org/entity/Q10770714	http://purl.obolibrary.org/obo/NCBITaxon_225101	Desmodium uncinatum	genus	2	17	0	1786
+Dianthus chinensis	http://www.wikidata.org/entity/Q159013	http://purl.obolibrary.org/obo/NCBITaxon_3570	Dianthus caryophyllus	genus	13	118	0	136
+Digitalis purpurea	http://www.wikidata.org/entity/Q157555	http://purl.obolibrary.org/obo/NCBITaxon_4164	Digitalis purpurea	species	1	23	1	112
+Digitalis purpurea	http://www.wikidata.org/entity/Q157555	http://purl.obolibrary.org/obo/NCBITaxon_49450	Digitalis lanata	genus	5	40	1	112
+Diospyros crassiflora	http://www.wikidata.org/entity/Q5279617	http://purl.obolibrary.org/obo/NCBITaxon_35925	Diospyros kaki	genus	1	15	0	254
+Diospyros decandra	http://www.wikidata.org/entity/Q4925668	http://purl.obolibrary.org/obo/NCBITaxon_35925	Diospyros kaki	genus	1	15	0	1138
+Diospyros pilosanthera	http://www.wikidata.org/entity/Q15340524	http://purl.obolibrary.org/obo/NCBITaxon_35925	Diospyros kaki	genus	1	15	0	1053
+Dryopteris crassirhizoma	http://www.wikidata.org/entity/Q2043064	http://purl.obolibrary.org/obo/NCBITaxon_97234	Dryopteris crassirhizoma	species	1	2	0	283
+Equisetum hyemale	http://www.wikidata.org/entity/Q263881	http://purl.obolibrary.org/obo/NCBITaxon_3258	Equisetum arvense	genus	15	150	0	72
+Eriobotrya japonica	http://www.wikidata.org/entity/Q41505	http://purl.obolibrary.org/obo/NCBITaxon_32224	Eriobotrya japonica	species	2	37	1	272
+Euonymus alatus	http://www.wikidata.org/entity/Q160578	http://purl.obolibrary.org/obo/NCBITaxon_4307	Euonymus alatus	species	1	18	0	1
+Euonymus grandiflorus	http://www.wikidata.org/entity/Q1941234	http://purl.obolibrary.org/obo/NCBITaxon_4307	Euonymus alatus	genus	1	18	0	182
+Euonymus indicus	http://www.wikidata.org/entity/Q160578	http://purl.obolibrary.org/obo/NCBITaxon_4307	Euonymus alatus	species	1	18	0	746
+Euonymus perrieri	http://www.wikidata.org/entity/Q161383	http://purl.obolibrary.org/obo/NCBITaxon_4307	Euonymus alatus	genus	1	18	0	1275
+Euonymus sanguineus	http://www.wikidata.org/entity/Q12839346	http://purl.obolibrary.org/obo/NCBITaxon_4307	Euonymus alatus	genus	1	18	0	257
+Euphorbia alluaudii	http://www.wikidata.org/entity/Q1945608	http://purl.obolibrary.org/obo/NCBITaxon_54672	Euphorbia lagascae	genus	4	23	3	433
+Euphorbia cedrorum	http://www.wikidata.org/entity/Q1338052	http://purl.obolibrary.org/obo/NCBITaxon_54672	Euphorbia lagascae	genus	4	23	1	436
+Euphorbia kansui	http://www.wikidata.org/entity/Q15232469	http://purl.obolibrary.org/obo/NCBITaxon_54672	Euphorbia lagascae	genus	4	23	1	257
+Euphorbia pekinensis	http://www.wikidata.org/entity/Q1153181	http://purl.obolibrary.org/obo/NCBITaxon_54672	Euphorbia lagascae	genus	4	23	0	122
+Euphorbia pervilleana	http://www.wikidata.org/entity/Q5851826	http://purl.obolibrary.org/obo/NCBITaxon_54672	Euphorbia lagascae	genus	4	23	2	239
+Euphorbia tirucalli	http://www.wikidata.org/entity/Q883685	http://purl.obolibrary.org/obo/NCBITaxon_54672	Euphorbia lagascae	genus	4	23	3	1111
+Forsythia suspensa	http://www.wikidata.org/entity/Q1275024	http://purl.obolibrary.org/obo/NCBITaxon_205692	Forsythia koreana	genus	1	6	3	250
+Forsythia suspensa	http://www.wikidata.org/entity/Q1275024	http://purl.obolibrary.org/obo/NCBITaxon_55183	Forsythia x intermedia	genus	2	18	2	250
+Galium asperifolium	http://www.wikidata.org/entity/Q11119705	http://purl.obolibrary.org/obo/NCBITaxon_254777	Galium mollugo	genus	3	33	0	592
+Gentiana macrophylla	http://www.wikidata.org/entity/Q1040115	http://purl.obolibrary.org/obo/NCBITaxon_50768	Gentiana straminea	genus	8	66	0	122
+Gentiana macrophylla	http://www.wikidata.org/entity/Q1040115	http://purl.obolibrary.org/obo/NCBITaxon_55190	Gentiana triflora	genus	3	28	0	122
+Gentiana pubigera	http://www.wikidata.org/entity/Q11108729	http://purl.obolibrary.org/obo/NCBITaxon_50768	Gentiana straminea	genus	8	66	4	690
+Gentiana pubigera	http://www.wikidata.org/entity/Q11108729	http://purl.obolibrary.org/obo/NCBITaxon_55190	Gentiana triflora	genus	3	28	0	690
+Gentiana scabra	http://www.wikidata.org/entity/Q926053	http://purl.obolibrary.org/obo/NCBITaxon_50768	Gentiana straminea	genus	8	66	0	162
+Gentiana scabra	http://www.wikidata.org/entity/Q926053	http://purl.obolibrary.org/obo/NCBITaxon_55190	Gentiana triflora	genus	3	28	0	162
+Ginkgo biloba	http://www.wikidata.org/entity/Q43284	http://purl.obolibrary.org/obo/NCBITaxon_3311	Ginkgo biloba	species	18	180	3	245
+Glycyrrhiza uralensis	http://www.wikidata.org/entity/Q1196166	http://purl.obolibrary.org/obo/NCBITaxon_74613	Glycyrrhiza uralensis	species	1	14	0	236
+Gossypium arboreum	http://www.wikidata.org/entity/Q310124	http://purl.obolibrary.org/obo/NCBITaxon_29729	Gossypium arboreum	species	3	41	0	51
+Gossypium arboreum	http://www.wikidata.org/entity/Q310124	http://purl.obolibrary.org/obo/NCBITaxon_3634	Gossypium barbadense	genus	1	22	0	51
+Gossypium arboreum	http://www.wikidata.org/entity/Q310124	http://purl.obolibrary.org/obo/NCBITaxon_3635	Gossypium hirsutum	genus	3	47	0	51
+Gossypium herbaceum	http://www.wikidata.org/entity/Q177615	http://purl.obolibrary.org/obo/NCBITaxon_29729	Gossypium arboreum	genus	3	41	4	1377
+Gossypium herbaceum	http://www.wikidata.org/entity/Q177615	http://purl.obolibrary.org/obo/NCBITaxon_3634	Gossypium barbadense	genus	1	22	3	1377
+Gossypium herbaceum	http://www.wikidata.org/entity/Q177615	http://purl.obolibrary.org/obo/NCBITaxon_3635	Gossypium hirsutum	genus	3	47	0	1377
+Hordeum vulgare	http://www.wikidata.org/entity/Q11577	http://purl.obolibrary.org/obo/NCBITaxon_4513	Hordeum vulgare	species	38	216	1	210
+Humulus scandens	http://www.wikidata.org/entity/Q15540069	http://purl.obolibrary.org/obo/NCBITaxon_3486	Humulus lupulus	genus	17	91	3	95
+Hydrangea macrophylla	http://www.wikidata.org/entity/Q159219	http://purl.obolibrary.org/obo/NCBITaxon_23110	Hydrangea macrophylla	species	1	11	0	537
+Hypericum patulum	http://www.wikidata.org/entity/Q161436	http://purl.obolibrary.org/obo/NCBITaxon_140968	Hypericum androsaemum	genus	7	43	0	375
+Hypericum patulum	http://www.wikidata.org/entity/Q161436	http://purl.obolibrary.org/obo/NCBITaxon_55963	Hypericum calycinum	genus	24	161	0	375
+Hypericum patulum	http://www.wikidata.org/entity/Q161436	http://purl.obolibrary.org/obo/NCBITaxon_65561	Hypericum perforatum	genus	8	41	0	375
+Ipomoea nil	http://www.wikidata.org/entity/Q162117	http://purl.obolibrary.org/obo/NCBITaxon_35883	Ipomoea nil	species	4	52	0	53
+Ipomoea nil	http://www.wikidata.org/entity/Q162117	http://purl.obolibrary.org/obo/NCBITaxon_4120	Ipomoea batatas	genus	8	56	0	53
+Ipomoea nil	http://www.wikidata.org/entity/Q162117	http://purl.obolibrary.org/obo/NCBITaxon_4121	Ipomoea purpurea	genus	4	52	0	53
+Juglans regia	http://www.wikidata.org/entity/Q46871	http://purl.obolibrary.org/obo/NCBITaxon_51240	Juglans regia	species	1	18	0	77
+Kalanchoe arborescens	http://www.wikidata.org/entity/Q310624	http://purl.obolibrary.org/obo/NCBITaxon_23013	Kalanchoe daigremontiana	genus	10	68	7	998
+Kalanchoe delagoensis	http://www.wikidata.org/entity/Q137831	http://purl.obolibrary.org/obo/NCBITaxon_23013	Kalanchoe daigremontiana	genus	10	68	2	796
+Kalanchoe linearifolia	http://www.wikidata.org/entity/Q1721998	http://purl.obolibrary.org/obo/NCBITaxon_23013	Kalanchoe daigremontiana	genus	10	68	5	722
+Lepidium apetalum	http://www.wikidata.org/entity/Q12590790	http://purl.obolibrary.org/obo/NCBITaxon_33125	Lepidium sativum	genus	1	10	0	120
+Leucaena leucocephala	http://www.wikidata.org/entity/Q35905	http://purl.obolibrary.org/obo/NCBITaxon_3866	Leucaena leucocephala	species	1	7	0	690
+Lilium lancifolium	http://www.wikidata.org/entity/Q266317	http://purl.obolibrary.org/obo/NCBITaxon_4690	Lilium longiflorum	genus	3	27	0	316
+Linum usitatissimum	http://www.wikidata.org/entity/Q45108	http://purl.obolibrary.org/obo/NCBITaxon_4006	Linum usitatissimum	species	16	139	1	94
+Linum usitatissimum	http://www.wikidata.org/entity/Q45108	http://purl.obolibrary.org/obo/NCBITaxon_407263	Linum flavum	genus	3	31	0	94
+Linum usitatissimum	http://www.wikidata.org/entity/Q45108	http://purl.obolibrary.org/obo/NCBITaxon_407264	Linum nodiflorum	genus	3	31	0	94
+Linum usitatissimum	http://www.wikidata.org/entity/Q45108	http://purl.obolibrary.org/obo/NCBITaxon_35941	Linum perenne	genus	3	19	0	94
+Lithospermum erythrorhizon	http://www.wikidata.org/entity/Q15592453	http://purl.obolibrary.org/obo/NCBITaxon_34254	Lithospermum erythrorhizon	species	17	134	0	89
+Magnolia delavayi	http://www.wikidata.org/entity/Q2589444	http://purl.obolibrary.org/obo/NCBITaxon_3406	Magnolia grandiflora	genus	2	13	0	1132
+Magnolia denudata	http://www.wikidata.org/entity/Q794061	http://purl.obolibrary.org/obo/NCBITaxon_3406	Magnolia grandiflora	genus	2	13	0	208
+Magnolia obovata	http://www.wikidata.org/entity/Q2386378	http://purl.obolibrary.org/obo/NCBITaxon_3406	Magnolia grandiflora	genus	2	13	0	106
+Melilotus albus	http://www.wikidata.org/entity/Q158596	http://purl.obolibrary.org/obo/NCBITaxon_47082	Melilotus albus	species	2	19	4	770
+Mentha canadensis	http://www.wikidata.org/entity/Q2977225	http://purl.obolibrary.org/obo/NCBITaxon_190902	Mentha aquatica	genus	3	12	0	131
+Mentha canadensis	http://www.wikidata.org/entity/Q2977225	http://purl.obolibrary.org/obo/NCBITaxon_29719	Mentha spicata	genus	7	39	0	131
+Mentha canadensis	http://www.wikidata.org/entity/Q2977225	http://purl.obolibrary.org/obo/NCBITaxon_34256	Mentha x piperita	genus	11	58	1	131
+Momordica cochinchinensis	http://www.wikidata.org/entity/Q311079	http://purl.obolibrary.org/obo/NCBITaxon_3673	Momordica charantia	genus	1	3	0	76
+Ocimum tenuiflorum	http://www.wikidata.org/entity/Q960124	http://purl.obolibrary.org/obo/NCBITaxon_204141	Ocimum americanum	genus	1	14	3	1382
+Ocimum tenuiflorum	http://www.wikidata.org/entity/Q960124	http://purl.obolibrary.org/obo/NCBITaxon_39350	Ocimum basilicum	genus	26	138	7	1382
+Oryza sativa	http://www.wikidata.org/entity/Q161426	http://purl.obolibrary.org/obo/NCBITaxon_4530	Oryza sativa	species	64	410	1	74
+Oryza sativa	http://www.wikidata.org/entity/Q161426	http://purl.obolibrary.org/obo/NCBITaxon_4527	Oryza	genus	10	60	0	74
+Oryza sativa	http://www.wikidata.org/entity/Q161426	http://purl.obolibrary.org/obo/NCBITaxon_39946	Oryza sativa Indica Group	genus	2	18	0	74
+Oryza sativa	http://www.wikidata.org/entity/Q161426	http://purl.obolibrary.org/obo/NCBITaxon_39947	Oryza sativa Japonica Group	genus	68	442	0	74
+Panax ginseng	http://www.wikidata.org/entity/Q182881	http://purl.obolibrary.org/obo/NCBITaxon_4054	Panax ginseng	species	15	141	2	116
+Panax ginseng	http://www.wikidata.org/entity/Q182881	http://purl.obolibrary.org/obo/NCBITaxon_44586	Panax notoginseng	genus	5	98	2	116
+Panicum maximum	http://www.wikidata.org/entity/Q50846435	http://purl.obolibrary.org/obo/NCBITaxon_59788	Megathyrsus maximus	species	14	73	0	1149
+Perilla frutescens	http://www.wikidata.org/entity/Q1076038	http://purl.obolibrary.org/obo/NCBITaxon_48386	Perilla frutescens	genus	19	130	2	767
+Piloselloides hirsuta	http://www.wikidata.org/entity/Q11126881	http://purl.obolibrary.org/obo/NCBITaxon_18101	Gerbera hybrid cultivar	genus	6	52	1	828
+Pimpinella candolleana	http://www.wikidata.org/entity/Q11098442	http://purl.obolibrary.org/obo/NCBITaxon_40958	Pimpinella	genus	3	17	0	829
+Pimpinella candolleana	http://www.wikidata.org/entity/Q11098442	http://purl.obolibrary.org/obo/NCBITaxon_271192	Pimpinella anisum	genus	2	17	0	829
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_77912	Pinus densiflora	species	1	15	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_3353	Pinus banksiana	genus	1	8	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_3339	Pinus contorta	genus	1	8	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_88730	Pinus massoniana	genus	16	127	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_3347	Pinus radiata	genus	3	36	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_268869	Pinus sabiniana	genus	1	4	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_3348	Pinus strobus	genus	2	16	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_3349	Pinus sylvestris	genus	12	140	0	88
+Pinus densiflora	http://www.wikidata.org/entity/Q1044186	http://purl.obolibrary.org/obo/NCBITaxon_3352	Pinus taeda	genus	9	47	2	88
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_3353	Pinus banksiana	genus	1	8	0	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_3339	Pinus contorta	genus	1	8	0	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_77912	Pinus densiflora	genus	1	15	0	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_88730	Pinus massoniana	genus	16	127	3	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_3347	Pinus radiata	genus	3	36	0	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_268869	Pinus sabiniana	genus	1	4	0	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_3348	Pinus strobus	genus	2	16	0	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_3349	Pinus sylvestris	genus	12	140	3	1686
+Pinus merkusii	http://www.wikidata.org/entity/Q209326	http://purl.obolibrary.org/obo/NCBITaxon_3352	Pinus taeda	genus	9	47	0	1686
+Piper longum	http://www.wikidata.org/entity/Q685336	http://purl.obolibrary.org/obo/NCBITaxon_13216	Piper nigrum	genus	1	12	1	289
+Piper massiei	http://www.wikidata.org/entity/Q18036830	http://purl.obolibrary.org/obo/NCBITaxon_13216	Piper nigrum	genus	1	12	1	1309
+Piper nigrum	http://www.wikidata.org/entity/Q43084	http://purl.obolibrary.org/obo/NCBITaxon_13216	Piper nigrum	species	1	12	1	260
+Piper wallichii	http://www.wikidata.org/entity/Q15228219	http://purl.obolibrary.org/obo/NCBITaxon_13216	Piper nigrum	genus	1	12	0	672
+Plumbago aphylla	http://www.wikidata.org/entity/Q17247030	http://purl.obolibrary.org/obo/NCBITaxon_122308	Plumbago indica	genus	2	12	0	415
+Plumbago indica	http://www.wikidata.org/entity/Q3025990	http://purl.obolibrary.org/obo/NCBITaxon_122308	Plumbago indica	species	2	12	1	1329
+Pogostemon cablin	http://www.wikidata.org/entity/Q257757	http://purl.obolibrary.org/obo/NCBITaxon_28511	Pogostemon cablin	species	5	24	1	281
+Portulaca oleracea	http://www.wikidata.org/entity/Q158015	http://purl.obolibrary.org/obo/NCBITaxon_3583	Portulaca grandiflora	genus	5	83	2	990
+Prunella vulgaris	http://www.wikidata.org/entity/Q158469	http://purl.obolibrary.org/obo/NCBITaxon_39358	Prunella vulgaris	species	5	65	0	167
+Prunus armeniaca	http://www.wikidata.org/entity/Q37453	http://purl.obolibrary.org/obo/NCBITaxon_3755	Prunus dulcis	genus	1	14	1	116
+Prunus armeniaca	http://www.wikidata.org/entity/Q37453	http://purl.obolibrary.org/obo/NCBITaxon_102107	Prunus mume	genus	1	9	0	116
+Prunus armeniaca	http://www.wikidata.org/entity/Q37453	http://purl.obolibrary.org/obo/NCBITaxon_23207	Prunus serotina	genus	2	18	1	116
+Prunus humilis	http://www.wikidata.org/entity/Q3408641	http://purl.obolibrary.org/obo/NCBITaxon_3755	Prunus dulcis	genus	1	14	0	53
+Prunus humilis	http://www.wikidata.org/entity/Q3408641	http://purl.obolibrary.org/obo/NCBITaxon_102107	Prunus mume	genus	1	9	0	53
+Prunus humilis	http://www.wikidata.org/entity/Q3408641	http://purl.obolibrary.org/obo/NCBITaxon_23207	Prunus serotina	genus	2	18	0	53
+Prunus mume	http://www.wikidata.org/entity/Q157763	http://purl.obolibrary.org/obo/NCBITaxon_102107	Prunus mume	species	1	9	0	93
+Prunus mume	http://www.wikidata.org/entity/Q157763	http://purl.obolibrary.org/obo/NCBITaxon_3755	Prunus dulcis	genus	1	14	1	93
+Prunus mume	http://www.wikidata.org/entity/Q157763	http://purl.obolibrary.org/obo/NCBITaxon_23207	Prunus serotina	genus	2	18	1	93
+Prunus persica	http://www.wikidata.org/entity/Q13189	http://purl.obolibrary.org/obo/NCBITaxon_3755	Prunus dulcis	genus	1	14	0	56
+Prunus persica	http://www.wikidata.org/entity/Q13189	http://purl.obolibrary.org/obo/NCBITaxon_102107	Prunus mume	genus	1	9	0	56
+Prunus persica	http://www.wikidata.org/entity/Q13189	http://purl.obolibrary.org/obo/NCBITaxon_23207	Prunus serotina	genus	2	18	0	56
+Prunus tomentosa	http://www.wikidata.org/entity/Q627393	http://purl.obolibrary.org/obo/NCBITaxon_3755	Prunus dulcis	genus	1	14	0	192
+Prunus tomentosa	http://www.wikidata.org/entity/Q627393	http://purl.obolibrary.org/obo/NCBITaxon_102107	Prunus mume	genus	1	9	1	192
+Prunus tomentosa	http://www.wikidata.org/entity/Q627393	http://purl.obolibrary.org/obo/NCBITaxon_23207	Prunus serotina	genus	2	18	0	192
+Pteris similis	http://www.wikidata.org/entity/Q15334839	http://purl.obolibrary.org/obo/NCBITaxon_13821	Pteris vittata	genus	1	2	0	1396
+Pueraria montana	http://www.wikidata.org/entity/Q1054489	http://purl.obolibrary.org/obo/NCBITaxon_3893	Pueraria montana var. lobata	genus	7	95	16	1755
+Pueraria montana var. lobata	http://www.wikidata.org/entity/Q15198502	http://purl.obolibrary.org/obo/NCBITaxon_3893	Pueraria montana var. lobata	species	7	95	6	288
+Punica granatum	http://www.wikidata.org/entity/Q13188	http://purl.obolibrary.org/obo/NCBITaxon_22663	Punica granatum	species	1	3	0	111
+Quercus phillyreoides	http://www.wikidata.org/entity/Q28811747	http://purl.obolibrary.org/obo/NCBITaxon_38942	Quercus robur	genus	3	36	1	1655
+Quercus phillyreoides	http://www.wikidata.org/entity/Q28811747	http://purl.obolibrary.org/obo/NCBITaxon_3512	Quercus rubra	genus	3	36	1	1655
+Raphanus sativus	http://www.wikidata.org/entity/Q7224565	http://purl.obolibrary.org/obo/NCBITaxon_3726	Raphanus sativus	species	3	35	0	114
+Rauvolfia media	http://www.wikidata.org/entity/Q14861848	http://purl.obolibrary.org/obo/NCBITaxon_4060	Rauvolfia serpentina	genus	2	39	8	1738
+Rauvolfia vomitoria	http://www.wikidata.org/entity/Q5225969	http://purl.obolibrary.org/obo/NCBITaxon_4060	Rauvolfia serpentina	genus	2	39	1	1378
+Rheum officinale	http://www.wikidata.org/entity/Q312527	http://purl.obolibrary.org/obo/NCBITaxon_137221	Rheum palmatum	genus	2	16	0	456
+Rheum officinale	http://www.wikidata.org/entity/Q312527	http://purl.obolibrary.org/obo/NCBITaxon_205071	Rheum tataricum	genus	1	11	1	456
+Rheum palmatum	http://www.wikidata.org/entity/Q1109580	http://purl.obolibrary.org/obo/NCBITaxon_137221	Rheum palmatum	species	2	16	0	138
+Rheum palmatum	http://www.wikidata.org/entity/Q1109580	http://purl.obolibrary.org/obo/NCBITaxon_205071	Rheum tataricum	genus	1	11	1	138
+Rheum rhabarbarum	http://www.wikidata.org/entity/Q7535	http://purl.obolibrary.org/obo/NCBITaxon_137221	Rheum palmatum	genus	2	16	0	1191
+Rheum rhabarbarum	http://www.wikidata.org/entity/Q7535	http://purl.obolibrary.org/obo/NCBITaxon_205071	Rheum tataricum	genus	1	11	1	1191
+Rhizophora apiculata	http://www.wikidata.org/entity/Q920906	http://purl.obolibrary.org/obo/NCBITaxon_98588	Rhizophora stylosa	genus	12	125	3	834
+Rosa laevigata	http://www.wikidata.org/entity/Q1070309	http://purl.obolibrary.org/obo/NCBITaxon_3764	Rosa	genus	1	7	0	88
+Rosa laevigata	http://www.wikidata.org/entity/Q1070309	http://purl.obolibrary.org/obo/NCBITaxon_74649	Rosa chinensis	genus	2	10	0	88
+Rosa laevigata	http://www.wikidata.org/entity/Q1070309	http://purl.obolibrary.org/obo/NCBITaxon_128735	Rosa hybrid cultivar	genus	25	153	0	88
+Rosa laevigata	http://www.wikidata.org/entity/Q1070309	http://purl.obolibrary.org/obo/NCBITaxon_74647	Rosa multiflora	genus	1	12	0	88
+Rosa laevigata	http://www.wikidata.org/entity/Q1070309	http://purl.obolibrary.org/obo/NCBITaxon_3765	Rosa x damascena	genus	3	16	0	88
+Rosa multiflora	http://www.wikidata.org/entity/Q133617	http://purl.obolibrary.org/obo/NCBITaxon_74647	Rosa multiflora	species	1	12	0	7
+Rosa multiflora	http://www.wikidata.org/entity/Q133617	http://purl.obolibrary.org/obo/NCBITaxon_3764	Rosa	genus	1	7	0	7
+Rosa multiflora	http://www.wikidata.org/entity/Q133617	http://purl.obolibrary.org/obo/NCBITaxon_74649	Rosa chinensis	genus	2	10	0	7
+Rosa multiflora	http://www.wikidata.org/entity/Q133617	http://purl.obolibrary.org/obo/NCBITaxon_128735	Rosa hybrid cultivar	genus	25	153	0	7
+Rosa multiflora	http://www.wikidata.org/entity/Q133617	http://purl.obolibrary.org/obo/NCBITaxon_3765	Rosa x damascena	genus	3	16	0	7
+Rosa rugosa	http://www.wikidata.org/entity/Q634975	http://purl.obolibrary.org/obo/NCBITaxon_3764	Rosa	genus	1	7	0	83
+Rosa rugosa	http://www.wikidata.org/entity/Q634975	http://purl.obolibrary.org/obo/NCBITaxon_74649	Rosa chinensis	genus	2	10	0	83
+Rosa rugosa	http://www.wikidata.org/entity/Q634975	http://purl.obolibrary.org/obo/NCBITaxon_128735	Rosa hybrid cultivar	genus	25	153	0	83
+Rosa rugosa	http://www.wikidata.org/entity/Q634975	http://purl.obolibrary.org/obo/NCBITaxon_74647	Rosa multiflora	genus	1	12	0	83
+Rosa rugosa	http://www.wikidata.org/entity/Q634975	http://purl.obolibrary.org/obo/NCBITaxon_3765	Rosa x damascena	genus	3	16	0	83
+Rubia argyi	http://www.wikidata.org/entity/Q10869718	http://purl.obolibrary.org/obo/NCBITaxon_29802	Rubia tinctorum	genus	4	34	0	283
+Rubus coreanus	http://www.wikidata.org/entity/Q841330	http://purl.obolibrary.org/obo/NCBITaxon_32247	Rubus idaeus	genus	7	64	0	87
+Saccharum arundinaceum	http://www.wikidata.org/entity/Q7396615	http://purl.obolibrary.org/obo/NCBITaxon_4547	Saccharum officinarum	genus	2	19	0	1271
+Saussurea amara	http://www.wikidata.org/entity/Q15226836	http://purl.obolibrary.org/obo/NCBITaxon_137893	Saussurea medusa	genus	2	26	0	421
+Saussurea costus	http://www.wikidata.org/entity/Q1661525	http://purl.obolibrary.org/obo/NCBITaxon_137893	Saussurea medusa	genus	2	26	0	187
+Scutellaria baicalensis	http://www.wikidata.org/entity/Q803769	http://purl.obolibrary.org/obo/NCBITaxon_65409	Scutellaria baicalensis	species	3	19	4	219
+Scutellaria baicalensis	http://www.wikidata.org/entity/Q803769	http://purl.obolibrary.org/obo/NCBITaxon_512023	Scutellaria viscidula	genus	2	16	3	219
+Scutellaria barbata	http://www.wikidata.org/entity/Q4115797	http://purl.obolibrary.org/obo/NCBITaxon_65409	Scutellaria baicalensis	genus	3	19	0	106
+Scutellaria barbata	http://www.wikidata.org/entity/Q4115797	http://purl.obolibrary.org/obo/NCBITaxon_512023	Scutellaria viscidula	genus	2	16	0	106
+Selaginella davidii	http://www.wikidata.org/entity/Q17024094	http://purl.obolibrary.org/obo/NCBITaxon_59777	Selaginella lepidophylla	genus	1	8	0	501
+Selaginella davidii	http://www.wikidata.org/entity/Q17024094	http://purl.obolibrary.org/obo/NCBITaxon_88036	Selaginella moellendorffii	genus	12	59	0	501
+Selaginella delicatula	http://www.wikidata.org/entity/Q7329864	http://purl.obolibrary.org/obo/NCBITaxon_59777	Selaginella lepidophylla	genus	1	8	0	865
+Selaginella delicatula	http://www.wikidata.org/entity/Q7329864	http://purl.obolibrary.org/obo/NCBITaxon_88036	Selaginella moellendorffii	genus	12	59	0	865
+Selaginella moellendorffii	http://www.wikidata.org/entity/Q3205665	http://purl.obolibrary.org/obo/NCBITaxon_88036	Selaginella moellendorffii	species	12	59	0	837
+Selaginella moellendorffii	http://www.wikidata.org/entity/Q3205665	http://purl.obolibrary.org/obo/NCBITaxon_59777	Selaginella lepidophylla	genus	1	8	0	837
+Selaginella tamariscina	http://www.wikidata.org/entity/Q5872320	http://purl.obolibrary.org/obo/NCBITaxon_59777	Selaginella lepidophylla	genus	1	8	0	60
+Selaginella tamariscina	http://www.wikidata.org/entity/Q5872320	http://purl.obolibrary.org/obo/NCBITaxon_88036	Selaginella moellendorffii	genus	12	59	0	60
+Senecio antandroi	http://www.wikidata.org/entity/Q7450368	http://purl.obolibrary.org/obo/NCBITaxon_18794	Senecio	genus	3	37	0	1046
+Senecio antandroi	http://www.wikidata.org/entity/Q7450368	http://purl.obolibrary.org/obo/NCBITaxon_93496	Senecio vernalis	genus	1	4	0	1046
+Senecio antandroi	http://www.wikidata.org/entity/Q7450368	http://purl.obolibrary.org/obo/NCBITaxon_76276	Senecio vulgaris	genus	1	4	0	1046
+Seriphidium cinum	http://www.wikidata.org/entity/Q657997	http://purl.obolibrary.org/obo/NCBITaxon_35608	Artemisia annua	genus	20	103	1	330
+Sesbania bispinosa	http://www.wikidata.org/entity/Q3480581	http://purl.obolibrary.org/obo/NCBITaxon_3895	Sesbania rostrata	genus	1	25	2	1696
+Sesbania javanica	http://www.wikidata.org/entity/Q11142855	http://purl.obolibrary.org/obo/NCBITaxon_3895	Sesbania rostrata	genus	1	25	2	1495
+Silene firma	http://www.wikidata.org/entity/Q10928657	http://purl.obolibrary.org/obo/NCBITaxon_39879	Silene dioica	genus	4	44	0	102
+Silene firma	http://www.wikidata.org/entity/Q10928657	http://purl.obolibrary.org/obo/NCBITaxon_37657	Silene latifolia	genus	2	26	1	102
+Silene firma	http://www.wikidata.org/entity/Q10928657	http://purl.obolibrary.org/obo/NCBITaxon_52853	Silene latifolia subsp. alba	genus	1	15	1	102
+Simmondsia chinensis	http://www.wikidata.org/entity/Q267749	http://purl.obolibrary.org/obo/NCBITaxon_3999	Simmondsia chinensis	species	3	11	0	257
+Solanum americanum	http://www.wikidata.org/entity/Q2729601	http://purl.obolibrary.org/obo/NCBITaxon_267265	Solanum aculeatissimum	genus	2	37	4	977
+Solanum americanum	http://www.wikidata.org/entity/Q2729601	http://purl.obolibrary.org/obo/NCBITaxon_62890	Solanum habrochaites	genus	35	249	5	977
+Solanum americanum	http://www.wikidata.org/entity/Q2729601	http://purl.obolibrary.org/obo/NCBITaxon_4081	Solanum lycopersicum	genus	123	641	19	977
+Solanum americanum	http://www.wikidata.org/entity/Q2729601	http://purl.obolibrary.org/obo/NCBITaxon_4111	Solanum melongena	genus	2	37	4	977
+Solanum americanum	http://www.wikidata.org/entity/Q2729601	http://purl.obolibrary.org/obo/NCBITaxon_28526	Solanum pennellii	genus	7	39	1	977
+Solanum americanum	http://www.wikidata.org/entity/Q2729601	http://purl.obolibrary.org/obo/NCBITaxon_4113	Solanum tuberosum	genus	54	378	25	977
+Solanum erythracanthum	http://www.wikidata.org/entity/Q15535271	http://purl.obolibrary.org/obo/NCBITaxon_267265	Solanum aculeatissimum	genus	2	37	3	1326
+Solanum erythracanthum	http://www.wikidata.org/entity/Q15535271	http://purl.obolibrary.org/obo/NCBITaxon_62890	Solanum habrochaites	genus	35	249	5	1326
+Solanum erythracanthum	http://www.wikidata.org/entity/Q15535271	http://purl.obolibrary.org/obo/NCBITaxon_4081	Solanum lycopersicum	genus	123	641	21	1326
+Solanum erythracanthum	http://www.wikidata.org/entity/Q15535271	http://purl.obolibrary.org/obo/NCBITaxon_4111	Solanum melongena	genus	2	37	3	1326
+Solanum erythracanthum	http://www.wikidata.org/entity/Q15535271	http://purl.obolibrary.org/obo/NCBITaxon_28526	Solanum pennellii	genus	7	39	1	1326
+Solanum erythracanthum	http://www.wikidata.org/entity/Q15535271	http://purl.obolibrary.org/obo/NCBITaxon_4113	Solanum tuberosum	genus	54	378	23	1326
+Solanum macrocarpon	http://www.wikidata.org/entity/Q7479565	http://purl.obolibrary.org/obo/NCBITaxon_267265	Solanum aculeatissimum	genus	2	37	4	1827
+Solanum macrocarpon	http://www.wikidata.org/entity/Q7479565	http://purl.obolibrary.org/obo/NCBITaxon_62890	Solanum habrochaites	genus	35	249	8	1827
+Solanum macrocarpon	http://www.wikidata.org/entity/Q7479565	http://purl.obolibrary.org/obo/NCBITaxon_4081	Solanum lycopersicum	genus	123	641	38	1827
+Solanum macrocarpon	http://www.wikidata.org/entity/Q7479565	http://purl.obolibrary.org/obo/NCBITaxon_4111	Solanum melongena	genus	2	37	4	1827
+Solanum macrocarpon	http://www.wikidata.org/entity/Q7479565	http://purl.obolibrary.org/obo/NCBITaxon_28526	Solanum pennellii	genus	7	39	1	1827
+Solanum macrocarpon	http://www.wikidata.org/entity/Q7479565	http://purl.obolibrary.org/obo/NCBITaxon_4113	Solanum tuberosum	genus	54	378	30	1827
+Solanum melongena	http://www.wikidata.org/entity/Q7540	http://purl.obolibrary.org/obo/NCBITaxon_4111	Solanum melongena	species	2	37	5	3038
+Solanum melongena	http://www.wikidata.org/entity/Q7540	http://purl.obolibrary.org/obo/NCBITaxon_267265	Solanum aculeatissimum	genus	2	37	5	3038
+Solanum melongena	http://www.wikidata.org/entity/Q7540	http://purl.obolibrary.org/obo/NCBITaxon_62890	Solanum habrochaites	genus	35	249	6	3038
+Solanum melongena	http://www.wikidata.org/entity/Q7540	http://purl.obolibrary.org/obo/NCBITaxon_4081	Solanum lycopersicum	genus	123	641	43	3038
+Solanum melongena	http://www.wikidata.org/entity/Q7540	http://purl.obolibrary.org/obo/NCBITaxon_28526	Solanum pennellii	genus	7	39	2	3038
+Solanum melongena	http://www.wikidata.org/entity/Q7540	http://purl.obolibrary.org/obo/NCBITaxon_4113	Solanum tuberosum	genus	54	378	34	3038
+Solanum sakhanii	http://www.wikidata.org/entity/Q93212539	http://purl.obolibrary.org/obo/NCBITaxon_267265	Solanum aculeatissimum	genus	2	37	4	599
+Solanum sakhanii	http://www.wikidata.org/entity/Q93212539	http://purl.obolibrary.org/obo/NCBITaxon_62890	Solanum habrochaites	genus	35	249	2	599
+Solanum sakhanii	http://www.wikidata.org/entity/Q93212539	http://purl.obolibrary.org/obo/NCBITaxon_4081	Solanum lycopersicum	genus	123	641	13	599
+Solanum sakhanii	http://www.wikidata.org/entity/Q93212539	http://purl.obolibrary.org/obo/NCBITaxon_4111	Solanum melongena	genus	2	37	4	599
+Solanum sakhanii	http://www.wikidata.org/entity/Q93212539	http://purl.obolibrary.org/obo/NCBITaxon_28526	Solanum pennellii	genus	7	39	0	599
+Solanum sakhanii	http://www.wikidata.org/entity/Q93212539	http://purl.obolibrary.org/obo/NCBITaxon_4113	Solanum tuberosum	genus	54	378	10	599
+Solanum stramonifolium	http://www.wikidata.org/entity/Q5236925	http://purl.obolibrary.org/obo/NCBITaxon_267265	Solanum aculeatissimum	genus	2	37	1	493
+Solanum stramonifolium	http://www.wikidata.org/entity/Q5236925	http://purl.obolibrary.org/obo/NCBITaxon_62890	Solanum habrochaites	genus	35	249	6	493
+Solanum stramonifolium	http://www.wikidata.org/entity/Q5236925	http://purl.obolibrary.org/obo/NCBITaxon_4081	Solanum lycopersicum	genus	123	641	17	493
+Solanum stramonifolium	http://www.wikidata.org/entity/Q5236925	http://purl.obolibrary.org/obo/NCBITaxon_4111	Solanum melongena	genus	2	37	1	493
+Solanum stramonifolium	http://www.wikidata.org/entity/Q5236925	http://purl.obolibrary.org/obo/NCBITaxon_28526	Solanum pennellii	genus	7	39	1	493
+Solanum stramonifolium	http://www.wikidata.org/entity/Q5236925	http://purl.obolibrary.org/obo/NCBITaxon_4113	Solanum tuberosum	genus	54	378	14	493
+Solidago virgaurea	http://www.wikidata.org/entity/Q599435	http://purl.obolibrary.org/obo/NCBITaxon_59297	Solidago canadensis	genus	1	6	0	264
+Sophora davidii	http://www.wikidata.org/entity/Q6747995	http://purl.obolibrary.org/obo/NCBITaxon_49840	Sophora flavescens	genus	1	9	2	429
+Sophora flavescens	http://www.wikidata.org/entity/Q31795573	http://purl.obolibrary.org/obo/NCBITaxon_49840	Sophora flavescens	species	1	9	3	237
+Sophora tonkinensis	http://www.wikidata.org/entity/Q7563135	http://purl.obolibrary.org/obo/NCBITaxon_49840	Sophora flavescens	genus	1	9	0	9
+Stellaria vestita	http://www.wikidata.org/entity/Q15226025	http://purl.obolibrary.org/obo/NCBITaxon_13274	Stellaria media	genus	2	19	0	331
+Sterculia lanceolata	http://www.wikidata.org/entity/Q10888701	http://purl.obolibrary.org/obo/NCBITaxon_195802	Sterculia foetida	genus	1	5	0	947
+Sterculia oblonga	http://www.wikidata.org/entity/Q17579121	http://purl.obolibrary.org/obo/NCBITaxon_195802	Sterculia foetida	genus	1	5	0	1464
+Sterculia pexa	http://www.wikidata.org/entity/Q10950986	http://purl.obolibrary.org/obo/NCBITaxon_195802	Sterculia foetida	genus	1	5	0	690
+Tephrosia vestita	http://www.wikidata.org/entity/Q11177988	http://purl.obolibrary.org/obo/NCBITaxon_47097	Tephrosia <eudicots>	genus	1	7	0	661
+Thalictrum delavayi	http://www.wikidata.org/entity/Q3281110	http://purl.obolibrary.org/obo/NCBITaxon_46968	Thalictrum	genus	1	40	2	2095
+Thalictrum delavayi	http://www.wikidata.org/entity/Q3281110	http://purl.obolibrary.org/obo/NCBITaxon_150095	Thalictrum flavum subsp. glaucum	genus	8	76	3	2095
+Thalictrum foliolosum	http://www.wikidata.org/entity/Q10932493	http://purl.obolibrary.org/obo/NCBITaxon_46968	Thalictrum	genus	1	40	1	533
+Thalictrum foliolosum	http://www.wikidata.org/entity/Q10932493	http://purl.obolibrary.org/obo/NCBITaxon_150095	Thalictrum flavum subsp. glaucum	genus	8	76	1	533
+Trichosanthes dunniana	http://www.wikidata.org/entity/Q15244836	http://purl.obolibrary.org/obo/NCBITaxon_3677	Trichosanthes kirilowii	genus	1	3	0	1296
+Trichosanthes kirilowii	http://www.wikidata.org/entity/Q847006	http://purl.obolibrary.org/obo/NCBITaxon_3677	Trichosanthes kirilowii	species	1	3	0	66
+Trichosanthes ovigera	http://www.wikidata.org/entity/Q10891720	http://purl.obolibrary.org/obo/NCBITaxon_3677	Trichosanthes kirilowii	genus	1	3	0	977
+Trichosanthes rosthornii	http://www.wikidata.org/entity/Q10872316	http://purl.obolibrary.org/obo/NCBITaxon_3677	Trichosanthes kirilowii	genus	1	3	0	1793
+Triticum aestivum	http://www.wikidata.org/entity/Q161098	http://purl.obolibrary.org/obo/NCBITaxon_4565	Triticum aestivum	species	59	266	1	275
+Vaccinium fragile	http://www.wikidata.org/entity/Q10878263	http://purl.obolibrary.org/obo/NCBITaxon_69266	Vaccinium corymbosum	genus	1	9	0	597
+Vaccinium fragile	http://www.wikidata.org/entity/Q10878263	http://purl.obolibrary.org/obo/NCBITaxon_180763	Vaccinium myrtillus	genus	1	11	0	597
+Vaccinium urceolatum	http://www.wikidata.org/entity/Q15237948	http://purl.obolibrary.org/obo/NCBITaxon_69266	Vaccinium corymbosum	genus	1	9	0	1596
+Vaccinium urceolatum	http://www.wikidata.org/entity/Q15237948	http://purl.obolibrary.org/obo/NCBITaxon_180763	Vaccinium myrtillus	genus	1	11	1	1596
+Viburnum brachybotryum	http://www.wikidata.org/entity/Q15232295	http://purl.obolibrary.org/obo/NCBITaxon_237940	Viburnum furcatum	genus	1	8	0	458
+Viburnum foetidum	http://www.wikidata.org/entity/Q15232289	http://purl.obolibrary.org/obo/NCBITaxon_237940	Viburnum furcatum	genus	1	8	0	2106
+Viburnum sambucinum	http://www.wikidata.org/entity/Q17434693	http://purl.obolibrary.org/obo/NCBITaxon_237940	Viburnum furcatum	genus	1	8	0	1543
+Vigna angularis	http://www.wikidata.org/entity/Q380279	http://purl.obolibrary.org/obo/NCBITaxon_3914	Vigna angularis	species	4	32	0	202
+Vigna angularis	http://www.wikidata.org/entity/Q380279	http://purl.obolibrary.org/obo/NCBITaxon_3918	Vigna aconitifolia	genus	6	51	0	202
+Vigna angularis	http://www.wikidata.org/entity/Q380279	http://purl.obolibrary.org/obo/NCBITaxon_3916	Vigna radiata var. radiata	genus	13	131	3	202
+Vitis vexillata	http://www.wikidata.org/entity/Q15228190	http://purl.obolibrary.org/obo/NCBITaxon_3918	Vigna aconitifolia	genus	6	51	0	1566
+Vitis vexillata	http://www.wikidata.org/entity/Q15228190	http://purl.obolibrary.org/obo/NCBITaxon_3914	Vigna angularis	genus	4	32	1	1566
+Vitis vexillata	http://www.wikidata.org/entity/Q15228190	http://purl.obolibrary.org/obo/NCBITaxon_3916	Vigna radiata var. radiata	genus	13	131	2	1566
+Wollastonia biflora	http://www.wikidata.org/entity/Q24851904	http://purl.obolibrary.org/obo/NCBITaxon_101473	Wollastonia biflora	species	3	24	0	486
+Zea mays	http://www.wikidata.org/entity/Q11575	http://purl.obolibrary.org/obo/NCBITaxon_4577	Zea mays	species	24	147	0	4
+Zea mays	http://www.wikidata.org/entity/Q11575	http://purl.obolibrary.org/obo/NCBITaxon_15945	Zea luxurians	genus	3	19	0	4
+Zea mays	http://www.wikidata.org/entity/Q11575	http://purl.obolibrary.org/obo/NCBITaxon_112001	Zea mays subsp. huehuetenangensis	genus	3	19	0	4
+Zea mays	http://www.wikidata.org/entity/Q11575	http://purl.obolibrary.org/obo/NCBITaxon_381124	Zea mays subsp. mays	genus	142	662	0	4
+Zingiber officinale	http://www.wikidata.org/entity/Q35625	http://purl.obolibrary.org/obo/NCBITaxon_94328	Zingiber officinale	species	2	11	3	1939
+Zingiber officinale	http://www.wikidata.org/entity/Q35625	http://purl.obolibrary.org/obo/NCBITaxon_311405	Zingiber zerumbet	genus	5	29	0	1939
+Zingiber zerumbet	http://www.wikidata.org/entity/Q60980	http://purl.obolibrary.org/obo/NCBITaxon_311405	Zingiber zerumbet	species	5	29	1	585
+Zingiber zerumbet	http://www.wikidata.org/entity/Q60980	http://purl.obolibrary.org/obo/NCBITaxon_94328	Zingiber officinale	genus	2	11	1	585

@@ -1,0 +1,487 @@
+enpkg_taxon	match_level	inchikey_first_block	metabolites	features	pathways
+Abies alba	genus	RSWGJHLUYNHPMX	abieta-7,13-diene-18-oate	1	abietic acid biosynthesis | superpathway of diterpene resin acids biosynthesis
+Abies alba	genus	WSKGRAGZAQRSED	dehydroabietadienol	1	dehydroabietic acid biosynthesis | superpathway of diterpene resin acids biosynthesis
+Allium cepa	species	OVSQVDMCBVZWGM	quercetin-3-O-β-D-glucoside	2	flavonol acylglucoside biosynthesis III-quercetin derivatives | flavonol glucosylation I | quercetin gentiotetraside biosynthesis | quercetin glucoside biosynthesis (Allium) | quercetin glycoside biosynthesis (Arabidopsis) | quercetin triglucoside biosynthesis | rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Allium cepa	species	REFJWTPEDVJJIY	quercetin	4	eupatolitin 3-O-glucoside biosynthesis | flavonol acylglucoside biosynthesis III-quercetin derivatives | flavonol glucosylation I | quercetin gentiotetraside biosynthesis | quercetin glucoside biosynthesis (Allium) | quercetin glucoside degradation (Allium) | quercetin glycoside biosynthesis (Arabidopsis) | quercetin triglucoside biosynthesis | rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Allium sativum	species	XUHLIQGRKRUKPH	alliin	1	alliin metabolism | superpathway of Allium flavor precursors
+Argemone mexicana	species	BHLYRWXGMIUIHG	(S)-reticuline	1	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | noscapine biosynthesis | sanguinarine and macarpine biosynthesis
+Argemone mexicana	species	GPTFURBXHJWNHR	protopine	2	sanguinarine and macarpine biosynthesis
+Argemone mexicana	species	HYBRYAPKQCZIAE	allocryptopine	3	chelerythrine biosynthesis
+Argemone mexicana	species	INVGWHRKADIJHF	sanguinarine	5	sanguinarine and macarpine biosynthesis
+Argemone mexicana	species	LLEJIEBFSOEYIV	chelerythrine	5	chelerythrine biosynthesis
+Argemone mexicana	species	PQECCKIOFCWGRJ	(S)-nandinine	1	sanguinarine and macarpine biosynthesis
+Argemone mexicana	species	RTVFIUBAXAZKSU	dihydromacarpine	1	sanguinarine and macarpine biosynthesis
+Argemone mexicana	species	UXYJCYXWJGAKQY	(S)-stylopine	2	coptisine biosynthesis | sanguinarine and macarpine biosynthesis
+Argemone mexicana	species	VZTUIEROBZXUFA	(S)-canadine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis
+Argemone mexicana	species	YBHILYKTIRIUTE	berberine	2	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | noscapine biosynthesis | sanguinarine and macarpine biosynthesis
+Artemisia annua	species	BBMLTTOFEBDQIR	8-epi-inunolide | inunolide	1	costunolide biosynthesis
+Astragalus propinquus	genus	WACBUPFEGWUGPB	calycosin 7-O-glucoside	1	calycosin 7-O-glucoside biosynthesis
+Astragalus propinquus	genus	ZZAJQOPSWWVMBI	calycosin	3	calycosin 7-O-glucoside biosynthesis
+Atropa belladonna	species	RKUNBYITZUJHSG	(S)-atropine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Berberis julianae	genus	NGSWKAQJJWESNS	4-coumarate	1	rosmarinic acid biosynthesis I | superpathway of rosmarinic acid biosynthesis
+Berberis wangii	genus	BHLYRWXGMIUIHG	(S)-reticuline	2	(S)-reticuline biosynthesis I | berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | dehydroscoulerine biosynthesis | epiberberine biosynthesis | noscapine biosynthesis | palmatine biosynthesis | sanguinarine and macarpine biosynthesis
+Berberis wangii	genus	BOKVLBSSPUTWLV	(R)-N-methylcoclaurine | (S)-N-methylcoclaurine	2	(S)-reticuline biosynthesis I | bisbenzylisoquinoline alkaloid biosynthesis
+Berberis wangii	genus	DOUMFZQKYFQNTF	(R)-rosmarinate	2	rosmarinic acid biosynthesis I | superpathway of rosmarinic acid biosynthesis
+Berberis wangii	genus	FVEMXQCEJGGXJB	(R)-norreticuline | (S)-norreticuline	2	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | dehydroscoulerine biosynthesis | epiberberine biosynthesis | noscapine biosynthesis | palmatine biosynthesis | sanguinarine and macarpine biosynthesis
+Berberis wangii	genus	FVXCQULKSPVRPK	(S)-cheilanthifoline	1	coptisine biosynthesis | sanguinarine and macarpine biosynthesis
+Berberis wangii	genus	KDFKJOFJHSVROC	(S)-tetrahydrocolumbamine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Berberis wangii	genus	QUCQEUCGKKTEBI	palmatine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Berberis wangii	genus	VZTUIEROBZXUFA	(S)-canadine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis
+Berberis wangii	genus	YBHILYKTIRIUTE	berberine	2	(S)-reticuline biosynthesis I | berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | dehydroscoulerine biosynthesis | epiberberine biosynthesis | noscapine biosynthesis | palmatine biosynthesis | sanguinarine and macarpine biosynthesis
+Bruguiera cylindrica	genus	GGGUGZHBAOMSFJ	taraxerol	1	mangrove triterpenoid biosynthesis
+Bruguiera cylindrica	genus	JCGXIYQLRYPHDG	30-hydroxy-11-oxo-β-amyrin	1	glycyrrhetinate biosynthesis
+Bruguiera cylindrica	genus	MIJYXULNPSFWEK	oleanolate	5	ginsenosides biosynthesis | oleanolate biosynthesis
+Bruguiera cylindrica	genus	MPDGHEJMBKOTSU	glycyrrhetinate	7	glycyrrhetinate biosynthesis
+Bruguiera cylindrica	genus	MQYXUWHLBZFQQO	lupeol	1	lupeol biosynthesis | mangrove triterpenoid biosynthesis
+Bruguiera cylindrica	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	3	glycyrrhetinate biosynthesis
+Capsicum annuum	species	CDOSHBSSFJOMGT	(3R)-linalool | (3S)-linalool	1	(3R)-linalool biosynthesis | (3S)-linalool biosynthesis | linalool biosynthesis I | superpathway of linalool biosynthesis
+Capsicum annuum	species	COLNVLDHVKWLRT	L-phenylalanine	1	suberin monomers biosynthesis | superpathway of hyoscyamine (atropine) and scopolamine biosynthesis
+Capsicum annuum	genus	NPNNKDMSXVRADT	N-feruloyltyramine	1	suberin monomers biosynthesis
+Capsicum annuum	genus	YKPUWZUDDOIDPM	capsaicin	2	capsaicin biosynthesis
+Catharanthus lanceus	genus	CXBGOBGJHGGWIE	vindoline	1	vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus lanceus	genus	FNGGIPWAZSFKCN	tabersonine	1	vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus lanceus	genus	GDXJMOGWONJRHL	perakine	1	ajmaline and sarpagine biosynthesis
+Catharanthus lanceus	genus	KZNIFHPLKGYRTM	apigenin	1	apigenin glycosides biosynthesis | flavonoid biosynthesis (in equisetum) | luteolin biosynthesis
+Catharanthus lanceus	genus	MPDGHEJMBKOTSU	glycyrrhetinate	3	glycyrrhetinate biosynthesis
+Catharanthus lanceus	genus	SASWULSUPROHRT	vindorosine	1	vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus lanceus	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	1	glycyrrhetinate biosynthesis
+Catharanthus ovalis	genus	CMKFQVZJOWHHDV	catharanthine	4	vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus ovalis	genus	CSKKDSFETGLMSB	secologanin	1	secologanin and strictosidine biosynthesis | vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus ovalis	genus	CXBGOBGJHGGWIE	vindoline	4	vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus ovalis	genus	FNGGIPWAZSFKCN	tabersonine	2	vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus ovalis	genus	HXLWDALZXJIPSY	strictosidine aglycone	1	ajmaline and sarpagine biosynthesis | vindoline, vindorosine and vinblastine biosynthesis
+Catharanthus ovalis	genus	MIJYXULNPSFWEK	oleanolate	1	ginsenosides biosynthesis | oleanolate biosynthesis
+Catharanthus ovalis	genus	MPDGHEJMBKOTSU	glycyrrhetinate	3	glycyrrhetinate biosynthesis
+Catharanthus ovalis	genus	SASWULSUPROHRT	vindorosine	10	vindoline, vindorosine and vinblastine biosynthesis
+Cinchona calisaya	genus	AEFOLTVWSRMXMW	cinchoninone	1	cinchona alkaloids biosynthesis
+Cinchona calisaya	genus	KMPWYEUPVWOPIM	cinchonidine | cinchonine	2	cinchona alkaloids biosynthesis
+Cinchona calisaya	genus	LOUPRKONTZGTKE	quinidine | quinine	5	cinchona alkaloids biosynthesis
+Cinchona calisaya	genus	SERYQFDKEYVUFP	corynantheal	2	cinchona alkaloids biosynthesis
+Cinchona calisaya	genus	SRFCUPVBYYAMIL	quinidinone	2	cinchona alkaloids biosynthesis
+Citrus aurantium	species	AIONOLUJZLIMTK	(2S)-hesperetin	1	hesperitin glycoside biosynthesis
+Citrus aurantium	species	DLIKSSGEMUFQOK	prunin	1	naringenin glycoside biosynthesis
+Citrus aurantium	species	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	2	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus aurantium	species	HXTFHSYLYXVTHC	narirutin	1	naringenin glycoside biosynthesis
+Citrus aurantium	genus	IZQSVPBOUDKVDZ	isorhamnetin	2	superpathway of flavones and derivatives biosynthesis
+Citrus aurantium	genus	MYXNWGACZJSMBT	isovitexin	1	flavonoid di-C-glucosylation | naringenin C-glucosylation
+Citrus aurantium	genus	URFCJEUYXNAHFI	(2S)-pinocembrin	1	pinocembrin C-glucosylation
+Citrus cavaleriei	genus	DLIKSSGEMUFQOK	prunin	2	naringenin glycoside biosynthesis
+Citrus cavaleriei	genus	DVGGLGXQSFURLP	"kaempferol 3-O-(6""-O-4-coumaroyl)-glucoside"	1	flavonol acylglucoside biosynthesis I-kaempferol derivatives
+Citrus cavaleriei	genus	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	3	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus cavaleriei	genus	JPUKWEQWGBDDQB	kaempferol 3-O-β-D-glucoside	2	flavonol acylglucoside biosynthesis I-kaempferol derivatives | flavonol glucosylation I | kaempferol gentiobioside biosynthesis | kaempferol glycoside biosynthesis (Arabidopsis) | kaempferol triglucoside biosynthesis | superpathway of flavones and derivatives biosynthesis
+Citrus hystrix	genus	DLIKSSGEMUFQOK	prunin	2	naringenin glycoside biosynthesis
+Citrus hystrix	genus	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	3	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus hystrix	genus	KZNIFHPLKGYRTM	apigenin	4	apigenin glycosides biosynthesis | flavonoid biosynthesis (in equisetum)
+Citrus hystrix	genus	URFCJEUYXNAHFI	(2S)-pinocembrin	7	pinocembrin C-glucosylation
+Citrus japonica	genus	AIONOLUJZLIMTK	(2S)-hesperetin	1	hesperitin glycoside biosynthesis
+Citrus japonica	genus	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	1	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus japonica	genus	KZNIFHPLKGYRTM	apigenin	3	apigenin glycosides biosynthesis | flavonoid biosynthesis (in equisetum)
+Citrus japonica	genus	QUQPHWDTPGMPEX	hesperidin	2	hesperitin glycoside biosynthesis
+Citrus lucida	genus	AIONOLUJZLIMTK	(2S)-hesperetin	2	hesperitin glycoside biosynthesis
+Citrus lucida	genus	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	2	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus lucida	genus	IQPNAANSBPBGFQ	luteolin	1	flavonoid biosynthesis (in equisetum) | luteolin glycosides biosynthesis
+Citrus lucida	genus	NGSWKAQJJWESNS	4-coumarate	1	flavonoid biosynthesis | flavonoid di-C-glucosylation
+Citrus lucida	genus	PADQINQHPQKXNL	(+)-dihydrokaempferol | (-)-dihydrokaempferol	1	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonol biosynthesis | superpathway of flavones and derivatives biosynthesis
+Citrus lucida	genus	SBHXYTNGIZCORC	(2S)-eriodictyol	1	flavonoid biosynthesis (in equisetum) | hesperitin glycoside biosynthesis
+Citrus lucida	genus	SGEWCQFRYRRZDC	vitexin	2	flavonoid di-C-glucosylation | naringenin C-glucosylation
+Citrus reticulata	genus	AIONOLUJZLIMTK	(2S)-hesperetin	1	hesperitin glycoside biosynthesis
+Citrus reticulata	genus	ARGKVCXINMKCAZ	neohesperidin	1	hesperitin glycoside biosynthesis
+Citrus reticulata	genus	CZMRCDWAGMRECN	sucrose	1	flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonol biosynthesis | superpathway of flavones and derivatives biosynthesis
+Citrus reticulata	genus	DFPMSGMNTNDNHN	naringin	1	naringenin glycoside biosynthesis
+Citrus reticulata	genus	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	3	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus reticulata	genus	HXTFHSYLYXVTHC	narirutin	3	naringenin glycoside biosynthesis
+Citrus reticulata	genus	QUQPHWDTPGMPEX	hesperidin	3	hesperitin glycoside biosynthesis
+Citrus reticulata	genus	SHPPXMGVUDNKLV	luteolin 7-O-neohesperidoside	1	luteolin glycosides biosynthesis
+Citrus trifoliata	genus	AIONOLUJZLIMTK	(2S)-hesperetin	2	hesperitin glycoside biosynthesis
+Citrus trifoliata	genus	FTVWIRXFELQLPI	(2R)-naringenin | (2S)-naringenin	2	RXN-14981 | flavonoid biosynthesis | flavonoid biosynthesis (in equisetum) | flavonoid di-C-glucosylation | naringenin C-glucosylation | naringenin glycoside biosynthesis
+Citrus trifoliata	genus	HXTFHSYLYXVTHC	narirutin	1	naringenin glycoside biosynthesis
+Citrus trifoliata	genus	KZNIFHPLKGYRTM	apigenin	1	apigenin glycosides biosynthesis | flavonoid biosynthesis (in equisetum)
+Citrus trifoliata	genus	QUQPHWDTPGMPEX	hesperidin	1	hesperitin glycoside biosynthesis
+Citrus trifoliata	genus	RPMNUQRUHXIGHK	apigenin 7-O-neohesperidoside	1	apigenin glycosides biosynthesis
+Citrus trifoliata	genus	SBHXYTNGIZCORC	(2S)-eriodictyol	1	flavonoid biosynthesis (in equisetum) | hesperitin glycoside biosynthesis
+Coptis japonica	species	AEQDJSLRWYMAQI	(S)-tetrahydropalmatine	1	palmatine biosynthesis
+Coptis japonica	species	ALZAZMCIBRHMFF	dihydrochelerythrine	2	chelerythrine biosynthesis
+Coptis japonica	species	BOKVLBSSPUTWLV	(S)-N-methylcoclaurine	1	(S)-reticuline biosynthesis I
+Coptis japonica	species	KDFKJOFJHSVROC	(S)-tetrahydrocolumbamine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Coptis japonica	species	MXTLAHSTUOXGQF	jatrorrhizine	1	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | noscapine biosynthesis | palmatine biosynthesis | sanguinarine and macarpine biosynthesis
+Coptis japonica	species	YYFOFDHQVIODOQ	columbamine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Croton isomonensis	genus	OJISWRZIEWCUBN	geranylgeraniol	1	plaunotol biosynthesis
+Croton mavoravina	genus	OINNEUNVOZHBOX	geranylgeranyl pyrophosphate	2	geranylgeranyl pyrophosphate biosynthesis | plaunotol biosynthesis | superpathway of geranylgeranyl pyrophosphate biosynthesis II (via MEP) | superpathway of geranylgeranylpyrophosphate biosynthesis I (via mevalonate) | superpathway of phylloquinol biosynthesis | taxadiene biosynthesis (engineered)
+Curcuma longa	species	YXAKCQIIROBKOP	bisdemethoxycurcumin	5	RXN-11223 | curcuminoid biosynthesis
+Curcuma longa	species	ZIUSSTSXXLLKKK	curcumin	3	RXN-11226 | curcuminoid biosynthesis
+Curcuma longa	species	ZJUKTBDSGOFHSH	S-adenosyl-L-homocysteine	2	curcuminoid biosynthesis
+Curcuma zedoaria	genus	YXAKCQIIROBKOP	bisdemethoxycurcumin	2	RXN-11223 | curcuminoid biosynthesis
+Curcuma zedoaria	genus	ZIUSSTSXXLLKKK	curcumin	2	RXN-11226 | curcuminoid biosynthesis
+Dalbergia dongnaiensis	genus	GYUPEJCNVAKZSU	dalpatein	3	dalpatein and dalnigrein biosynthesis
+Datura metel	genus	RKUNBYITZUJHSG	(S)-atropine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura metel	genus	STECJAGHUSJQJN	scopolamine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura metel	genus	WTQYWNWRJNXDEG	(6S)-hydroxyhyoscyamine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	species	FNRXUEYLFZLOEZ	littorine	4	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	species	RKUNBYITZUJHSG	(S)-atropine	4	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	species	STECJAGHUSJQJN	scopolamine	6	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Datura stramonium	species	WTQYWNWRJNXDEG	(6S)-hydroxyhyoscyamine	1	superpathway of hyoscyamine (atropine) and scopolamine biosynthesis | tropane alkaloids biosynthesis
+Digitalis purpurea	species	CERUVRSAHAFOLZ	digitoxigenin didigitoxoside	1	cardenolide glucosides biosynthesis
+Eriobotrya japonica	species	CWVRJTMFETXNAD	chlorogenate	2	monolignol biosynthesis
+Euphorbia alluaudii	genus	CCPPLLJZDQAOHD	vernolate	2	RXN-11670 | poly-hydroxy fatty acids biosynthesis
+Euphorbia alluaudii	genus	DTOSIQBPPRVQHS	α-linolenate	4	poly-hydroxy fatty acids biosynthesis
+Euphorbia alluaudii	genus	OYHQOLUKZRVURQ	linoleate	1	RXN-11670
+Euphorbia cedrorum	genus	DTOSIQBPPRVQHS	α-linolenate	2	poly-hydroxy fatty acids biosynthesis
+Euphorbia kansui	genus	DTOSIQBPPRVQHS	α-linolenate	1	poly-hydroxy fatty acids biosynthesis
+Euphorbia pervilleana	genus	CCPPLLJZDQAOHD	vernolate	1	RXN-11670 | poly-hydroxy fatty acids biosynthesis
+Euphorbia pervilleana	genus	DTOSIQBPPRVQHS	α-linolenate	3	poly-hydroxy fatty acids biosynthesis
+Euphorbia tirucalli	genus	CCPPLLJZDQAOHD	vernolate	2	RXN-11670 | poly-hydroxy fatty acids biosynthesis
+Euphorbia tirucalli	genus	DTOSIQBPPRVQHS	α-linolenate	6	poly-hydroxy fatty acids biosynthesis
+Euphorbia tirucalli	genus	OYHQOLUKZRVURQ	linoleate	1	RXN-11670
+Forsythia suspensa	genus	MATGKVZWFZHCLI	(-)-matairesinol	1	arctigenin and isoarctigenin biosynthesis | justicidin B biosynthesis | matairesinol biosynthesis
+Forsythia suspensa	genus	MHXCIKYXNYCMHY	(+)-lariciresinol | (-)-lariciresinol	1	justicidin B biosynthesis | matairesinol biosynthesis
+Forsythia suspensa	genus	NQWVSMVXKMHKTF	arctigenin	2	arctigenin and isoarctigenin biosynthesis
+Forsythia suspensa	genus	NWFYESYCEQICQP	isoarctigenin	1	arctigenin and isoarctigenin biosynthesis
+Gentiana pubigera	genus	MIJYXULNPSFWEK	oleanolate	1	ginsenosides biosynthesis | oleanolate biosynthesis
+Gentiana pubigera	genus	MPDGHEJMBKOTSU	glycyrrhetinate	3	glycyrrhetinate biosynthesis
+Gentiana pubigera	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	1	glycyrrhetinate biosynthesis
+Gentiana pubigera	genus	ZNFRITHWVZXJRK	oleanolate 3-O-β-D-glucoside	1	ginsenosides biosynthesis
+Ginkgo biloba	species	IYRMWMYZSQPJKC	kaempferol	2	flavonoid biosynthesis (in equisetum) | flavonol biosynthesis | superpathway of flavones and derivatives biosynthesis
+Ginkgo biloba	species	IZQSVPBOUDKVDZ	isorhamnetin	1	superpathway of flavones and derivatives biosynthesis
+Ginkgo biloba	species	REFJWTPEDVJJIY	quercetin	2	flavonoid biosynthesis (in equisetum) | flavonol biosynthesis | rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Gossypium herbaceum	genus	JLCJSBOHWRDWQW	lacinilene C	1	lacinilene C biosynthesis
+Gossypium herbaceum	genus	OUHOXIPLBJIWEG	gossypol-6,6'-dimethyl ether	5	gossypol biosynthesis
+Gossypium herbaceum	genus	QBKSWRVVCFFDOT	gossypol	8	gossypol biosynthesis
+Gossypium herbaceum	genus	WWHRTLINNBKCGL	hemigossypol	3	gossypol biosynthesis
+Hordeum vulgare	species	AKIHYQWCLCDMMI	4-coumaroylagmatine	2	hordatine biosynthesis
+Humulus scandens	genus	IQPNAANSBPBGFQ	luteolin	1	flavonoid biosynthesis (in equisetum)
+Humulus scandens	genus	KZNIFHPLKGYRTM	apigenin	1	flavonoid biosynthesis (in equisetum)
+Humulus scandens	genus	SGEWCQFRYRRZDC	vitexin	3	flavonoid di-C-glucosylation
+Kalanchoe arborescens	genus	JZFSMVXQUWRSIW	11-deoxoglycyrrhetinate	1	glycyrrhetinate biosynthesis
+Kalanchoe arborescens	genus	MIJYXULNPSFWEK	oleanolate	8	ginsenosides biosynthesis | oleanolate biosynthesis
+Kalanchoe arborescens	genus	MPDGHEJMBKOTSU	glycyrrhetinate	4	glycyrrhetinate biosynthesis
+Kalanchoe arborescens	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	2	glycyrrhetinate biosynthesis
+Kalanchoe arborescens	genus	XNGXWSFSJIQMNC	ginsenoside F1	1	ginsenosides biosynthesis
+Kalanchoe arborescens	genus	XORQOFPOXJLPPB	30-oxo-β-amyrin	2	glycyrrhetinate biosynthesis
+Kalanchoe arborescens	genus	YOQAQNKGFOLRGT	soyasapogenol B	1	soybean saponin I biosynthesis
+Kalanchoe delagoensis	genus	MIJYXULNPSFWEK	oleanolate	5	ginsenosides biosynthesis | oleanolate biosynthesis
+Kalanchoe delagoensis	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	3	glycyrrhetinate biosynthesis
+Kalanchoe linearifolia	genus	JCGXIYQLRYPHDG	30-hydroxy-11-oxo-β-amyrin	3	glycyrrhetinate biosynthesis
+Kalanchoe linearifolia	genus	MIJYXULNPSFWEK	oleanolate	5	ginsenosides biosynthesis | oleanolate biosynthesis
+Kalanchoe linearifolia	genus	MPDGHEJMBKOTSU	glycyrrhetinate	4	glycyrrhetinate biosynthesis
+Kalanchoe linearifolia	genus	SHCBCKBYTHZQGZ	protopanaxatriol	1	ginsenosides biosynthesis
+Kalanchoe linearifolia	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	2	glycyrrhetinate biosynthesis
+Linum usitatissimum	species	SBLKVIQSIHEQOF	α,ω-9Z-octadecenedioate	1	suberin monomers biosynthesis
+Melilotus albus	species	CJBDUOMQLFKVQC	melilotate	6	coumarin metabolism (to melilotic acid)
+Melilotus albus	species	PMOWTIHVNWZYFI	cis-2-coumarate | trans-2-coumarate	2	coumarin biosynthesis (via 2-coumarate)
+Melilotus albus	species	VMUXSMXIQBNMGZ	3,4-dihydrocoumarin	7	coumarin metabolism (to melilotic acid)
+Melilotus albus	species	ZYGHJZDHTFUPRJ	coumarin	1	coumarin biosynthesis (via 2-coumarate) | coumarin metabolism (to melilotic acid)
+Mentha canadensis	genus	QCDYOIZVELGOLZ	salvigenin	1	salvigenin biosynthesis
+Ocimum tenuiflorum	genus	IQPNAANSBPBGFQ	luteolin	1	chrysoeriol biosynthesis | luteolin biosynthesis | tricin biosynthesis
+Ocimum tenuiflorum	genus	KRFBMPVGAYGGJE	nevadensin	1	nevadensin biosynthesis
+Ocimum tenuiflorum	genus	KZNIFHPLKGYRTM	apigenin	5	isoflavonoid biosynthesis II | luteolin biosynthesis | salvigenin biosynthesis | superpathway of isoflavonoids (via naringenin) | tricin biosynthesis
+Ocimum tenuiflorum	genus	LXEVSYZNYDZSOB	gardenin B	4	RXN-14660 | nevadensin biosynthesis
+Ocimum tenuiflorum	genus	QCDYOIZVELGOLZ	salvigenin	2	nevadensin biosynthesis | salvigenin biosynthesis
+Ocimum tenuiflorum	genus	SCZVLDHREVKTSH	chrysoeriol	1	chrysoeriol biosynthesis | tricin biosynthesis
+Ocimum tenuiflorum	genus	ZIIAJIWLQUVGHB	cirsimaritin	2	salvigenin biosynthesis
+Oryza sativa	species	DTOSIQBPPRVQHS	α-linolenate	1	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Panax ginseng	species	GZYPWOGIYAIIPV	ginsenoside Rb1	2	ginsenosides biosynthesis
+Panax ginseng	species	RLDVZILFNVRJTL	ginsenoside Rd	2	ginsenosides biosynthesis
+Perilla frutescens	genus	IQPNAANSBPBGFQ	luteolin	4	RXN-7651 | flavonoid biosynthesis (in equisetum) | luteolin biosynthesis
+Perilla frutescens	genus	KZNIFHPLKGYRTM	apigenin	5	RXN-7651 | flavonoid biosynthesis (in equisetum) | luteolin biosynthesis
+Piloselloides hirsuta	genus	KZNIFHPLKGYRTM	apigenin	2	isoflavonoid biosynthesis II | luteolin biosynthesis | salvigenin biosynthesis | superpathway of isoflavonoids (via naringenin) | tricin biosynthesis
+Pinus densiflora	genus	QUUCYKKMFLJLFS	abieta-8,11,13-triene	1	carnosate bioynthesis | dehydroabietic acid biosynthesis | superpathway of diterpene resin acids biosynthesis
+Pinus densiflora	genus	RSWGJHLUYNHPMX	abieta-7,13-diene-18-oate	1	abietic acid biosynthesis | superpathway of diterpene resin acids biosynthesis
+Pinus merkusii	genus	CQLRUIIRRZYHHS	isorhamnetin 3-O-glucoside	1	flavonol acylglucoside biosynthesis II-isorhamnetin derivatives
+Pinus merkusii	genus	FUSADYLVRMROPL	desmethylxanthohumol	2	xanthohumol biosynthesis
+Pinus merkusii	genus	ORHBXUUXSCNDEV	umbelliferone	1	coumarins biosynthesis (engineered) | simplecoumarins biosynthesis | umbelliferone biosynthesis
+Pinus merkusii	genus	PSBFVXDMNYDZMV	"quercetin 3-O-(6""-O-feruloyl)-glucoside"	2	flavonol acylglucoside biosynthesis III-quercetin derivatives
+Pinus merkusii	genus	YXAKCQIIROBKOP	bisdemethoxycurcumin	1	curcuminoid biosynthesis
+Pinus merkusii	genus	ZMFSDFSWZVXOBB	"isorhamnetin 3-O-(6""-O-feruloyl)-glucoside"	10	flavonol acylglucoside biosynthesis II-isorhamnetin derivatives
+Piper longum	genus	MXXWOMGUGJBKIW	piperine	1	piperine biosynthesis
+Piper massiei	genus	MXXWOMGUGJBKIW	piperine	2	piperine biosynthesis
+Piper nigrum	species	MXXWOMGUGJBKIW	piperine	2	piperine biosynthesis
+Plumbago indica	species	MXAXVWCKFBLVSU	1,8-dihydroxy-3-methylnaphthalene	1	plumbagin biosynthesis
+Pogostemon cablin	species	YHAJBLWYOIUHHM	δ-guaiene	1	δ-guaiene biosynthesis
+Portulaca oleracea	genus	NGSWKAQJJWESNS	4-coumarate	2	superpathway of rosmarinic acid biosynthesis
+Portulaca oleracea	genus	OUYCCCASQSFEME	L-tyrosine	1	MONOPHENOL-MONOOXYGENASE-RXN | betalamic acid biosynthesis | rosmarinic acid biosynthesis II | superpathway of betalain biosynthesis | superpathway of rosmarinic acid biosynthesis
+Prunus armeniaca	genus	XUCIJNAGGSZNQT	(R)-amygdalin	2	amygdalin and prunasin degradation | prunasin and amygdalin biosynthesis
+Prunus mume	genus	XUCIJNAGGSZNQT	(R)-amygdalin	1	amygdalin and prunasin degradation | prunasin and amygdalin biosynthesis
+Prunus tomentosa	genus	JMFRWRFFLBVWSI	coniferyl alcohol	1	eugenol and isoeugenol biosynthesis
+Pueraria montana	genus	DXDRHHKMWQZJHT	isoliquiritigenin	4	flavonoid biosynthesis | isoflavonoid biosynthesis I
+Pueraria montana	genus	FPIOBTBNRZPWJW	pratensein	3	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	FURUXTVZLHCCNA	(2S)-liquiritigenin	1	isoflavonoid biosynthesis I
+Pueraria montana	genus	GSSOWCUOWLMMRJ	2'-hydroxygenistein	1	superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	HKQYGTCOTHHOMP	formononetin	8	formononetin biosynthesis | superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana	genus	KIMDVVKVNNSHGZ	wighteone	4	superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	KQMVAGISDHMXJJ	prunetin	2	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	KZNIFHPLKGYRTM	apigenin	4	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	LNIQZRIHAMVRJA	isoformononetin	4	isoflavonoid biosynthesis I
+Pueraria montana	genus	MMPVAPMCVABQPS	luteone	2	superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	RWDSADRZXTYPMY	2,3-dehydrokievitone	2	superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	TZBJGXHYKVUXJN	genistein	9	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	WUADCCWRTIWANL	biochanin-A	4	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	YGCCASGFIOIXIN	lupiwighteone	12	superpathway of isoflavonoids (via naringenin)
+Pueraria montana	genus	ZQSIJRDFPHDXIC	daidzein	12	formononetin biosynthesis | isoflavonoid biosynthesis I | superpathway of pterocarpan biosynthesis (via daidzein) | superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana	genus	ZZAJQOPSWWVMBI	calycosin	1	superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana var. lobata	species	HKQYGTCOTHHOMP	formononetin	2	formononetin biosynthesis | superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana var. lobata	species	LNIQZRIHAMVRJA	isoformononetin	1	isoflavonoid biosynthesis I
+Pueraria montana var. lobata	species	TZBJGXHYKVUXJN	genistein	5	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana var. lobata	species	WUADCCWRTIWANL	biochanin-A	1	isoflavonoid biosynthesis II | superpathway of isoflavonoids (via naringenin)
+Pueraria montana var. lobata	species	ZQSIJRDFPHDXIC	daidzein	3	formononetin biosynthesis | isoflavonoid biosynthesis I | superpathway of pterocarpan biosynthesis (via daidzein) | superpathway of pterocarpan biosynthesis (via formononetin)
+Pueraria montana var. lobata	species	ZZAJQOPSWWVMBI	calycosin	2	superpathway of pterocarpan biosynthesis (via formononetin)
+Quercus phillyreoides	genus	PFTAWBLQPZVEMU	(-)-epicatechin	5	galloylated catechin biosynthesis
+Rauvolfia media	genus	BERYBAUEDCRDKM	21-epi-vomilenine | vomilenine	1	RAUCAFFRICINE-BETA-GLUCOSIDASE-RXN | ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	BXTHVTLKWJZGAA	cathenamine	2	ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	CJDRUOGAGYHKKD	ajmaline	1	ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	HIOAYNMZFIHQNS	norajmaline	1	ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	OSJPGOJPRNTSHP	raucaffricine	2	RAUCAFFRICINE-BETA-GLUCOSIDASE-RXN | ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	VTVQHYQGTTVKDE	sarpagine	1	ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	VXTDUGOBAOLMED	10-deoxysarpagine	2	ajmaline and sarpagine biosynthesis
+Rauvolfia media	genus	WKWHYFHGTWZCLM	19E-geissoschizine	1	ajmaline and sarpagine biosynthesis
+Rauvolfia vomitoria	genus	XIMPCXFLDSKALH	raucaffrinoline	2	ajmaline and sarpagine biosynthesis
+Rheum officinale	genus	LUKBXSAWLPMMSZ	trans-resveratrol	6	resveratrol biosynthesis
+Rheum palmatum	genus	LUKBXSAWLPMMSZ	trans-resveratrol	3	resveratrol biosynthesis
+Rheum rhabarbarum	genus	LUKBXSAWLPMMSZ	trans-resveratrol	7	resveratrol biosynthesis
+Rhizophora apiculata	genus	MIJYXULNPSFWEK	oleanolate	3	ginsenosides biosynthesis | oleanolate biosynthesis
+Rhizophora apiculata	genus	MQYXUWHLBZFQQO	lupeol	1	lupeol biosynthesis | mangrove triterpenoid biosynthesis
+Rhizophora apiculata	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	4	glycyrrhetinate biosynthesis
+Scutellaria baicalensis	species	FXNFHKRTJBSTCS	baicalein	3	baicalein degradation (hydrogen peroxide detoxification) | baicalein metabolism
+Scutellaria baicalensis	species	IKIIZLYTISPENI	baicalin	2	baicalein degradation (hydrogen peroxide detoxification) | baicalein metabolism
+Scutellaria baicalensis	species	RTIXKCRFFJGDFG	chrysin	1	baicalein metabolism
+Scutellaria baicalensis	species	XLTFNNCXVBYBSX	wogonin	2	wogonin metabolism
+Seriphidium cinum	genus	IBJVPIJUFFVDBS	germacra-1(10),4,11(13)-trien-12-oate	1	costunolide biosynthesis
+Sesbania bispinosa	genus	DXDRHHKMWQZJHT	isoliquiritigenin	8	flavonoid biosynthesis
+Sesbania bispinosa	genus	FTVWIRXFELQLPI	(2S)-naringenin	1	flavonoid biosynthesis
+Sesbania javanica	genus	DXDRHHKMWQZJHT	isoliquiritigenin	3	flavonoid biosynthesis
+Sesbania javanica	genus	NGSWKAQJJWESNS	4-coumarate	1	flavonoid biosynthesis
+Silene firma	genus	MYXNWGACZJSMBT	isovitexin	1	isovitexin glycosides biosynthesis
+Solanum americanum	genus	CCPPLLJZDQAOHD	vernolate	1	vernolate biosynthesis III
+Solanum americanum	genus	COLNVLDHVKWLRT	L-phenylalanine	1	phenylethanol biosynthesis | suberin monomers biosynthesis | superpathway of hyoscyamine (atropine) and scopolamine biosynthesis
+Solanum americanum	genus	DTOSIQBPPRVQHS	α-linolenate	4	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum americanum	genus	FDRQPMVGJOQVTL	quercetin-3-gentiobioside	1	superpathway of flavones and derivatives biosynthesis
+Solanum americanum	genus	HHZKKFXQEIBVEV	colneleate	2	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum americanum	genus	INMKWUNQKOWGEZ	traumatin	1	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum americanum	genus	IPCSVZSSVZVIGE	palmitate	1	suberin monomers biosynthesis
+Solanum americanum	genus	IZQSVPBOUDKVDZ	isorhamnetin	1	methylquercetin biosynthesis | phenylpropanoids methylation (ice plant) | polymethylated quercetin biosynthesis | quercetin sulfate biosynthesis | superpathway of flavones and derivatives biosynthesis
+Solanum americanum	genus	JGUNZIWGNMQSBM	(9S)-HPODE	9	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum americanum	genus	JGUZGNYPMHHYRK	rhamnetin	1	eupatolitin 3-O-glucoside biosynthesis | polymethylated quercetin biosynthesis
+Solanum americanum	genus	JTIAMKZBSXQQDB	2-acetyl-3-(2-methylbutanoyl)-3',4-di(3-methylbutanoyl)sucrose	2	superpathway of acylsucrose biosynthesis (cultivated tomato) | tetraacylsucrose biosynthesis (Solanum)
+Solanum americanum	genus	KWVISVAMQJWJSZ	dehydrotomatidine | solasodine	6	solasodine and soladulcidine biosynthesis | solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum americanum	genus	MAZWDMBCPDUFDJ	traumatate	4	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum americanum	genus	NPNNKDMSXVRADT	N-feruloyltyramine	1	hydroxycinnamic acid tyramine amides biosynthesis | suberin monomers biosynthesis
+Solanum americanum	genus	ORHBXUUXSCNDEV	umbelliferone	1	coumarins biosynthesis (engineered)
+Solanum americanum	genus	OUYCCCASQSFEME	L-tyrosine	1	Amaryllidacea alkaloids biosynthesis | coumarins biosynthesis (engineered) | hydroxycinnamic acid tyramine amides biosynthesis | superpathway of hyoscyamine (atropine) and scopolamine biosynthesis
+Solanum americanum	genus	OYHQOLUKZRVURQ	linoleate	1	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | divinyl ether biosynthesis II | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum americanum	genus	QIVBCDIJIAJPQS	D-tryptophan | L-tryptophan	1	glycolysis I (from glucose 6-phosphate) | glycolysis II (from fructose 6-phosphate) | glycolysis IV | secologanin and strictosidine biosynthesis | superpathway of anaerobic sucrose degradation | superpathway of cytosolic glycolysis (plants), pyruvate dehydrogenase and TCA cycle
+Solanum americanum	genus	REFJWTPEDVJJIY	quercetin	1	eupatolitin 3-O-glucoside biosynthesis | glycolysis I (from glucose 6-phosphate) | glycolysis II (from fructose 6-phosphate) | glycolysis IV | methylquercetin biosynthesis | phenylpropanoids methylation (ice plant) | polymethylated quercetin biosynthesis | quercetin sulfate biosynthesis | superpathway of anaerobic sucrose degradation | superpathway of cytosolic glycolysis (plants), pyruvate dehydrogenase and TCA cycle | superpathway of flavones and derivatives biosynthesis
+Solanum americanum	genus	RIGGEAZDTKMXSI	9(S)-HOTrE	7	vernolate biosynthesis III
+Solanum americanum	genus	RWKJTIHNYSIIHW	9(S)-HpOTre	2	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase | vernolate biosynthesis III
+Solanum americanum	genus	RZGFUGXQKMEMOO	trans-tuberonic acid	2	tuberonate glucoside biosynthesis
+Solanum americanum	genus	SBLKVIQSIHEQOF	α,ω-9Z-octadecenedioate	1	suberin monomers biosynthesis
+Solanum americanum	genus	SNOSCANYFCXCGY	18-oxo-oleate	1	suberin monomers biosynthesis
+Solanum americanum	genus	WLGDDELKYAWBBL	9-oxononanoate	1	9-lipoxygenase and 9-hydroperoxide lyase pathway | superpathway of lipoxygenase
+Solanum americanum	genus	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	3	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum americanum	genus	XMLLJGHZPHTUKK	solasodine 3-O-β-D-galactoside | solasodine 3-O-β-D-glucoside	4	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum americanum	genus	XPRWWANUPMYKMF	5-dehydroavenasterol	1	phytosterol biosynthesis (plants)
+Solanum americanum	genus	XYNPYHXGMWJBLV	soladulcidine | tomatidine	3	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum americanum	genus	ZGVSETXHNHBTRK	α-solanine	1	α-solanine/α-chaconine biosynthesis
+Solanum americanum	genus	ZNJFBWYDHIGLCU	(+)-7-epi-jasmonate | (-)-jasmonate	7	jasmonic acid biosynthesis | tuberonate glucoside biosynthesis
+Solanum erythracanthum	genus	DGZBGCMPRYFWFF	(+)-endo-β-bergamotene	1	bergamotene biosynthesis II
+Solanum erythracanthum	genus	DNVPQKQSNYMLRS	ergosterol	3	superpathway of ergosterol biosynthesis II
+Solanum erythracanthum	genus	DTOSIQBPPRVQHS	α-linolenate	8	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum erythracanthum	genus	HCXVJBMSMIARIN	stigmasterol	1	phytosterol biosynthesis (plants)
+Solanum erythracanthum	genus	HHZKKFXQEIBVEV	colneleate	5	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum erythracanthum	genus	IEDBNTAKVGBZEP	sinapoyltyramine	1	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum erythracanthum	genus	INMKWUNQKOWGEZ	traumatin	2	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum erythracanthum	genus	IPCSVZSSVZVIGE	palmitate	2	suberin monomers biosynthesis
+Solanum erythracanthum	genus	JGUNZIWGNMQSBM	(9S)-HPODE	6	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum erythracanthum	genus	JLIDBLDQVAYHNE	2-cis-abscisate	1	superpathway of flavones and derivatives biosynthesis
+Solanum erythracanthum	genus	JTIAMKZBSXQQDB	2-acetyl-3-(2-methylbutanoyl)-3',4-di(3-methylbutanoyl)sucrose	2	superpathway of acylsucrose biosynthesis (cultivated tomato) | tetraacylsucrose biosynthesis (Solanum)
+Solanum erythracanthum	genus	KGOYCHSKGXJDND	cinnamoyltyramine	2	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum erythracanthum	genus	KPCRYSMUMBNTCK	3,7,4'-trimethylquercetin	1	polymethylated quercetin glucoside biosynthesis I-quercetin series (Chrysosplenium) | superpathway of polymethylated quercetin/quercetagetin glucoside biosynthesis (Chrysosplenium)
+Solanum erythracanthum	genus	MAZWDMBCPDUFDJ	traumatate	1	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum erythracanthum	genus	MPDGHEJMBKOTSU	glycyrrhetinate	3	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum erythracanthum	genus	NFRXSIOHGADFRG	cycloeucalenone	1	phytosterol biosynthesis (plants)
+Solanum erythracanthum	genus	NPNNKDMSXVRADT	N-feruloyltyramine	7	hydroxycinnamic acid tyramine amides biosynthesis | suberin monomers biosynthesis
+Solanum erythracanthum	genus	OILXMJHPFNGGTO	brassicasterol | crinosterol	2	phytosterol biosynthesis (plants)
+Solanum erythracanthum	genus	OYKAXBUWOIRLGF	colnelenate	2	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum erythracanthum	genus	QQIOPZFVTIHASB	campest-4-en-3-one	1	brassinolide biosynthesis I | brassinolide biosynthesis II | superpathway of C28 brassinosteroid biosynthesis
+Solanum erythracanthum	genus	RIGGEAZDTKMXSI	9(S)-HOTrE	8	vernolate biosynthesis III
+Solanum erythracanthum	genus	RUSSPKPUXDSHNC	7-dehydrodesmosterol	4	plant sterol biosynthesis II
+Solanum erythracanthum	genus	RWKJTIHNYSIIHW	9(S)-HpOTre	3	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase | vernolate biosynthesis III
+Solanum erythracanthum	genus	RXGUTQNKCXHALN	(4-coumaroyl)tyramine	6	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum erythracanthum	genus	RZGFUGXQKMEMOO	trans-tuberonic acid	2	tuberonate glucoside biosynthesis
+Solanum erythracanthum	genus	SNOSCANYFCXCGY	18-oxo-oleate	1	suberin monomers biosynthesis
+Solanum erythracanthum	genus	UCTLRSWJYQTBFZ	7-dehydrocholesterol	1	cholesterol biosynthesis (plants, early side-chain reductase) | cholesterol biosynthesis I
+Solanum erythracanthum	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	2	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum erythracanthum	genus	VIPVRXUSPSUXNI	3-dehydro-6-hydroxyteasterone	1	brassinolide biosynthesis I | superpathway of C28 brassinosteroid biosynthesis
+Solanum erythracanthum	genus	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	4	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum erythracanthum	genus	XMLLJGHZPHTUKK	solasodine 3-O-β-D-galactoside | solasodine 3-O-β-D-glucoside	1	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum erythracanthum	genus	XPRWWANUPMYKMF	5-dehydroavenasterol	6	phytosterol biosynthesis (plants)
+Solanum erythracanthum	genus	XYNPYHXGMWJBLV	soladulcidine | tomatidine	2	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum erythracanthum	genus	ZNJFBWYDHIGLCU	(+)-7-epi-jasmonate | (-)-jasmonate	1	jasmonic acid biosynthesis | tuberonate glucoside biosynthesis
+Solanum macrocarpon	genus	BTCAEOLDEYPGGE	episterol	1	phytosterol biosynthesis (plants)
+Solanum macrocarpon	genus	CCPPLLJZDQAOHD	vernolate	1	vernolate biosynthesis III
+Solanum macrocarpon	genus	CVXIEYXJQSRIAC	6α-hydroxy-6-deoxocastasterone	1	brassinolide biosynthesis I | brassinolide biosynthesis II | superpathway of C28 brassinosteroid biosynthesis
+Solanum macrocarpon	genus	DNVPQKQSNYMLRS	ergosterol	1	superpathway of ergosterol biosynthesis II
+Solanum macrocarpon	genus	DTOSIQBPPRVQHS	α-linolenate	17	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum macrocarpon	genus	FVIZARNDLVOMSU	ginsenoside C-K	1	ginsenosides biosynthesis
+Solanum macrocarpon	genus	HCXVJBMSMIARIN	stigmasterol	1	phytosterol biosynthesis (plants)
+Solanum macrocarpon	genus	HHZKKFXQEIBVEV	colneleate	2	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum macrocarpon	genus	ILEDWLMCKZNDJK	esculetin	3	coumarins biosynthesis (engineered) | esculetin modification
+Solanum macrocarpon	genus	INMKWUNQKOWGEZ	traumatin	3	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum macrocarpon	genus	IPCSVZSSVZVIGE	palmitate	3	suberin monomers biosynthesis
+Solanum macrocarpon	genus	IYRMWMYZSQPJKC	kaempferol	4	kaempferide triglycoside biosynthesis | polymethylated kaempferol biosynthesis | superpathway of flavones and derivatives biosynthesis
+Solanum macrocarpon	genus	JDSRHVWSAMTSSN	(13S)-HPODE	2	divinyl ether biosynthesis II | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum macrocarpon	genus	JGUNZIWGNMQSBM	(9S)-HPODE	12	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum macrocarpon	genus	JLIDBLDQVAYHNE	2-cis-abscisate	1	superpathway of flavones and derivatives biosynthesis
+Solanum macrocarpon	genus	JPUKWEQWGBDDQB	kaempferol 3-O-β-D-glucoside	6	superpathway of flavones and derivatives biosynthesis
+Solanum macrocarpon	genus	JTIAMKZBSXQQDB	2-acetyl-3-(2-methylbutanoyl)-3',4-di(3-methylbutanoyl)sucrose	2	superpathway of acylsucrose biosynthesis (cultivated tomato) | tetraacylsucrose biosynthesis (Solanum)
+Solanum macrocarpon	genus	KGOYCHSKGXJDND	cinnamoyltyramine	1	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum macrocarpon	genus	KWVISVAMQJWJSZ	dehydrotomatidine | solasodine	3	solasodine and soladulcidine biosynthesis | solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum macrocarpon	genus	MAZWDMBCPDUFDJ	traumatate	2	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum macrocarpon	genus	MPDGHEJMBKOTSU	glycyrrhetinate	1	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum macrocarpon	genus	NFRXSIOHGADFRG	cycloeucalenone	5	phytosterol biosynthesis (plants)
+Solanum macrocarpon	genus	NGSWKAQJJWESNS	4-coumarate	1	Amaryllidacea alkaloids biosynthesis | chlorogenic acid biosynthesis I | coumarins biosynthesis (engineered) | monolignol biosynthesis | suberin monomers biosynthesis
+Solanum macrocarpon	genus	NPNNKDMSXVRADT	N-feruloyltyramine	12	hydroxycinnamic acid tyramine amides biosynthesis | suberin monomers biosynthesis
+Solanum macrocarpon	genus	OILXMJHPFNGGTO	brassicasterol | crinosterol	2	phytosterol biosynthesis (plants)
+Solanum macrocarpon	genus	OSELKOCHBMDKEJ	isofucosterol	1	phytosterol biosynthesis (plants)
+Solanum macrocarpon	genus	OYHQOLUKZRVURQ	linoleate	3	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | divinyl ether biosynthesis II | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum macrocarpon	genus	OYKAXBUWOIRLGF	colnelenate	2	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum macrocarpon	genus	PADQINQHPQKXNL	(+)-dihydrokaempferol	1	superpathway of flavones and derivatives biosynthesis | syringetin biosynthesis
+Solanum macrocarpon	genus	QAIPRVGONGVQAS	trans-caffeate	1	Amaryllidacea alkaloids biosynthesis | caffeoylglucarate biosynthesis | coumarins biosynthesis (engineered) | phenylpropanoids methylation (ice plant) | suberin monomers biosynthesis
+Solanum macrocarpon	genus	QQIOPZFVTIHASB	campest-4-en-3-one	2	brassinolide biosynthesis I | brassinolide biosynthesis II | superpathway of C28 brassinosteroid biosynthesis
+Solanum macrocarpon	genus	RIGGEAZDTKMXSI	9(S)-HOTrE	17	vernolate biosynthesis III
+Solanum macrocarpon	genus	RODXRVNMMDRFIK	scopoletin	1	coumarins biosynthesis (engineered) | esculetin modification
+Solanum macrocarpon	genus	RUSSPKPUXDSHNC	7-dehydrodesmosterol	2	plant sterol biosynthesis II
+Solanum macrocarpon	genus	RWKJTIHNYSIIHW	9(S)-HpOTre	9	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase | vernolate biosynthesis III
+Solanum macrocarpon	genus	RXGUTQNKCXHALN	(4-coumaroyl)tyramine	10	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum macrocarpon	genus	RZGFUGXQKMEMOO	trans-tuberonic acid	3	tuberonate glucoside biosynthesis
+Solanum macrocarpon	genus	SBLKVIQSIHEQOF	α,ω-9Z-octadecenedioate	2	suberin monomers biosynthesis
+Solanum macrocarpon	genus	SNOSCANYFCXCGY	18-oxo-oleate	1	suberin monomers biosynthesis
+Solanum macrocarpon	genus	SQFSKOYWJBQGKQ	kaempferide	1	kaempferide triglycoside biosynthesis | polymethylated kaempferol biosynthesis
+Solanum macrocarpon	genus	SYTYLPHCLSSCOJ	isoscopoletin	1	esculetin modification
+Solanum macrocarpon	genus	UCTLRSWJYQTBFZ	7-dehydrocholesterol	2	cholesterol biosynthesis (plants, early side-chain reductase) | cholesterol biosynthesis I
+Solanum macrocarpon	genus	UGAGPNKCDRTDHP	16-hydroxypalmitate	1	suberin monomers biosynthesis
+Solanum macrocarpon	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	2	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum macrocarpon	genus	VIPVRXUSPSUXNI	3-dehydro-6-hydroxyteasterone	2	brassinolide biosynthesis I | superpathway of C28 brassinosteroid biosynthesis
+Solanum macrocarpon	genus	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	4	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum macrocarpon	genus	XMLLJGHZPHTUKK	solasodine 3-O-β-D-galactoside | solasodine 3-O-β-D-glucoside	1	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum macrocarpon	genus	XNGXWSFSJIQMNC	ginsenoside F1	1	ginsenosides biosynthesis
+Solanum macrocarpon	genus	XPRWWANUPMYKMF	5-dehydroavenasterol	8	phytosterol biosynthesis (plants)
+Solanum macrocarpon	genus	XYNPYHXGMWJBLV	soladulcidine | tomatidine	3	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum macrocarpon	genus	ZNJFBWYDHIGLCU	(+)-7-epi-jasmonate | (-)-jasmonate	2	jasmonic acid biosynthesis | tuberonate glucoside biosynthesis
+Solanum melongena	genus	AKWKWIHXNGCVIN	2-acetyl-3-isobutanoyl-3',4-di(3-methylbutanoyl)sucrose	1	superpathway of acylsucrose biosynthesis (cultivated tomato) | tetraacylsucrose biosynthesis (Solanum)
+Solanum melongena	genus	CJXMVKYNVIGQBS	4-coumaraldehyde	1	monolignol biosynthesis
+Solanum melongena	genus	CWVRJTMFETXNAD	chlorogenate	2	caffeoylglucarate biosynthesis | chlorogenic acid biosynthesis I | monolignol biosynthesis
+Solanum melongena	genus	DGZBGCMPRYFWFF	(+)-endo-β-bergamotene	1	bergamotene biosynthesis II
+Solanum melongena	genus	DTOSIQBPPRVQHS	α-linolenate	18	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum melongena	genus	GUAFOGOEJLSQBT	scoparone	2	esculetin modification
+Solanum melongena	genus	HCXVJBMSMIARIN	stigmasterol	2	phytosterol biosynthesis (plants)
+Solanum melongena	genus	HHZKKFXQEIBVEV	colneleate	6	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum melongena	species	HVYWMOMLDIMFJA	cholesterol	2	cholesterol biosynthesis (plants, early side-chain reductase) | cholesterol biosynthesis I | plant sterol biosynthesis II | solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum melongena	genus	IEDBNTAKVGBZEP	sinapoyltyramine	3	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum melongena	genus	ILEDWLMCKZNDJK	esculetin	1	coumarins biosynthesis (engineered) | esculetin modification
+Solanum melongena	genus	INDVLXYUCBVVKW	chalinasterol	3	phytosterol biosynthesis (plants)
+Solanum melongena	genus	INMKWUNQKOWGEZ	traumatin	5	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum melongena	genus	IPCSVZSSVZVIGE	palmitate	2	suberin monomers biosynthesis
+Solanum melongena	genus	JDSRHVWSAMTSSN	(13S)-HPODE	3	divinyl ether biosynthesis II | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum melongena	genus	JGUNZIWGNMQSBM	(9S)-HPODE	29	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum melongena	genus	JLIDBLDQVAYHNE	2-cis-abscisate	3	superpathway of flavones and derivatives biosynthesis
+Solanum melongena	genus	JTIAMKZBSXQQDB	2-acetyl-3-(2-methylbutanoyl)-3',4-di(3-methylbutanoyl)sucrose	6	superpathway of acylsucrose biosynthesis (cultivated tomato) | tetraacylsucrose biosynthesis (Solanum)
+Solanum melongena	genus	KGOYCHSKGXJDND	cinnamoyltyramine	2	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum melongena	genus	KPCRYSMUMBNTCK	3,7,4'-trimethylquercetin	1	polymethylated quercetin glucoside biosynthesis I-quercetin series (Chrysosplenium) | superpathway of polymethylated quercetin/quercetagetin glucoside biosynthesis (Chrysosplenium)
+Solanum melongena	species	KWVISVAMQJWJSZ	dehydrotomatidine | solasodine	16	solasodine and soladulcidine biosynthesis | solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum melongena	genus	KZJWDPNRJALLNS	sitosterol	4	phytosterol biosynthesis (plants)
+Solanum melongena	genus	LMYZQUNLYGJIHI	4α-methyl-5α-cholest-7-en-3β-ol	1	cholesterol biosynthesis (plants, early side-chain reductase)
+Solanum melongena	genus	LPZCCMIISIBREI	(24Z)-24-ethylidenelophenol	1	phytosterol biosynthesis (plants)
+Solanum melongena	genus	MAZWDMBCPDUFDJ	traumatate	3	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum melongena	genus	MPDGHEJMBKOTSU	glycyrrhetinate	2	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum melongena	genus	NFRXSIOHGADFRG	cycloeucalenone	3	phytosterol biosynthesis (plants)
+Solanum melongena	genus	NGSWKAQJJWESNS	4-coumarate	4	Amaryllidacea alkaloids biosynthesis | chlorogenic acid biosynthesis I | coumarins biosynthesis (engineered) | monolignol biosynthesis | suberin monomers biosynthesis
+Solanum melongena	genus	NPNNKDMSXVRADT	N-feruloyltyramine	22	hydroxycinnamic acid tyramine amides biosynthesis | suberin monomers biosynthesis
+Solanum melongena	genus	OSELKOCHBMDKEJ	isofucosterol	1	phytosterol biosynthesis (plants)
+Solanum melongena	genus	OYHQOLUKZRVURQ	linoleate	3	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | divinyl ether biosynthesis II | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum melongena	genus	OYKAXBUWOIRLGF	colnelenate	1	divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum melongena	genus	PMTMAFAPLCGXGK	(9S,13S,15Z)-12-oxophyto-10,15-dienoate	1	jasmonic acid biosynthesis
+Solanum melongena	genus	PTNLHDGQWUGONS	4-coumaryl alcohol	2	monolignol biosynthesis
+Solanum melongena	genus	QAIPRVGONGVQAS	trans-caffeate	1	Amaryllidacea alkaloids biosynthesis | caffeoylglucarate biosynthesis | coumarins biosynthesis (engineered) | phenylpropanoids methylation (ice plant) | suberin monomers biosynthesis
+Solanum melongena	genus	RAQNTCRNSXYLAH	ginsenoside Rh1	1	ginsenosides biosynthesis
+Solanum melongena	genus	RIGGEAZDTKMXSI	9(S)-HOTrE	32	vernolate biosynthesis III
+Solanum melongena	genus	RODXRVNMMDRFIK	scopoletin	3	coumarins biosynthesis (engineered) | esculetin modification
+Solanum melongena	genus	RSMKYRDCCSNYFM	24-methylidenelophenol	1	phytosterol biosynthesis (plants)
+Solanum melongena	genus	RUSSPKPUXDSHNC	7-dehydrodesmosterol	2	plant sterol biosynthesis II
+Solanum melongena	genus	RWKJTIHNYSIIHW	9(S)-HpOTre	13	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase | vernolate biosynthesis III
+Solanum melongena	genus	RXGUTQNKCXHALN	(4-coumaroyl)tyramine	19	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum melongena	genus	RZGFUGXQKMEMOO	trans-tuberonic acid	8	tuberonate glucoside biosynthesis
+Solanum melongena	genus	SBLKVIQSIHEQOF	α,ω-9Z-octadecenedioate	5	suberin monomers biosynthesis
+Solanum melongena	genus	SGNBVLSWZMBQTH	24-epi-campesterol | campesterol	1	brassinolide biosynthesis I | brassinolide biosynthesis II | phytosterol biosynthesis (plants) | superpathway of C28 brassinosteroid biosynthesis
+Solanum melongena	genus	SHCBCKBYTHZQGZ	protopanaxatriol	1	ginsenosides biosynthesis
+Solanum melongena	genus	SNOSCANYFCXCGY	18-oxo-oleate	1	suberin monomers biosynthesis
+Solanum melongena	genus	SYTYLPHCLSSCOJ	isoscopoletin	4	esculetin modification
+Solanum melongena	genus	UCTLRSWJYQTBFZ	7-dehydrocholesterol	1	cholesterol biosynthesis (plants, early side-chain reductase) | cholesterol biosynthesis I
+Solanum melongena	genus	UGAGPNKCDRTDHP	16-hydroxypalmitate	1	suberin monomers biosynthesis
+Solanum melongena	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	1	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum melongena	genus	VIPVRXUSPSUXNI	3-dehydro-6-hydroxyteasterone	1	brassinolide biosynthesis I | superpathway of C28 brassinosteroid biosynthesis
+Solanum melongena	genus	WLGDDELKYAWBBL	9-oxononanoate	2	9-lipoxygenase and 9-hydroperoxide lyase pathway | superpathway of lipoxygenase
+Solanum melongena	species	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	11	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum melongena	species	XMLLJGHZPHTUKK	solasodine 3-O-β-D-galactoside | solasodine 3-O-β-D-glucoside	4	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum melongena	genus	XNGXWSFSJIQMNC	ginsenoside F1	1	ginsenosides biosynthesis
+Solanum melongena	genus	XPRWWANUPMYKMF	5-dehydroavenasterol	12	phytosterol biosynthesis (plants)
+Solanum melongena	species	XYNPYHXGMWJBLV	soladulcidine | tomatidine	3	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum melongena	genus	ZNJFBWYDHIGLCU	(+)-7-epi-jasmonate | (-)-jasmonate	5	jasmonic acid biosynthesis | tuberonate glucoside biosynthesis
+Solanum sakhanii	genus	BTCAEOLDEYPGGE	episterol	1	phytosterol biosynthesis (plants)
+Solanum sakhanii	genus	DTOSIQBPPRVQHS	α-linolenate	5	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum sakhanii	genus	JGUNZIWGNMQSBM	(9S)-HPODE	3	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum sakhanii	genus	JLIDBLDQVAYHNE	2-cis-abscisate	1	superpathway of flavones and derivatives biosynthesis
+Solanum sakhanii	genus	KWVISVAMQJWJSZ	dehydrotomatidine | solasodine	3	solasodine and soladulcidine biosynthesis | solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum sakhanii	genus	MPDGHEJMBKOTSU	glycyrrhetinate	1	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum sakhanii	genus	QQIOPZFVTIHASB	campest-4-en-3-one	1	brassinolide biosynthesis I | brassinolide biosynthesis II | superpathway of C28 brassinosteroid biosynthesis
+Solanum sakhanii	genus	RIGGEAZDTKMXSI	9(S)-HOTrE	3	vernolate biosynthesis III
+Solanum sakhanii	genus	SOSLMHZOJATCCP	kaempferol-3-O-α-L-rhamnopyranoside	1	superpathway of flavones and derivatives biosynthesis
+Solanum sakhanii	genus	UCTLRSWJYQTBFZ	7-dehydrocholesterol	1	cholesterol biosynthesis (plants, early side-chain reductase) | cholesterol biosynthesis I
+Solanum sakhanii	genus	UKAIYBGRLWQHDQ	11-oxo-β-amyrin	1	RXN-13506 | glycyrrhetinate biosynthesis
+Solanum sakhanii	genus	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	5	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum sakhanii	genus	XMLLJGHZPHTUKK	solasodine 3-O-β-D-galactoside | solasodine 3-O-β-D-glucoside	3	solasodine glycosylation | superpathway of glycoalkaloid metabolism (Solanaceae)
+Solanum sakhanii	genus	XPRWWANUPMYKMF	5-dehydroavenasterol	1	phytosterol biosynthesis (plants)
+Solanum sakhanii	genus	XYNPYHXGMWJBLV	soladulcidine | tomatidine	4	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum stramonifolium	genus	BTCAEOLDEYPGGE	episterol	1	phytosterol biosynthesis (plants)
+Solanum stramonifolium	genus	DTOSIQBPPRVQHS	α-linolenate	3	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | jasmonic acid biosynthesis | superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis | vernolate biosynthesis III
+Solanum stramonifolium	genus	IBGBGRVKPALMCQ	3,4-dihydroxybenzaldehyde	1	Amaryllidacea alkaloids biosynthesis
+Solanum stramonifolium	genus	ILEDWLMCKZNDJK	esculetin	1	coumarins biosynthesis (engineered) | esculetin modification
+Solanum stramonifolium	genus	IYRMWMYZSQPJKC	kaempferol	1	kaempferide triglycoside biosynthesis | polymethylated kaempferol biosynthesis | superpathway of flavones and derivatives biosynthesis
+Solanum stramonifolium	genus	JGUNZIWGNMQSBM	(9S)-HPODE	5	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase
+Solanum stramonifolium	genus	JPUKWEQWGBDDQB	kaempferol 3-O-β-D-glucoside	1	superpathway of flavones and derivatives biosynthesis
+Solanum stramonifolium	genus	JTIAMKZBSXQQDB	2-acetyl-3-(2-methylbutanoyl)-3',4-di(3-methylbutanoyl)sucrose	2	superpathway of acylsucrose biosynthesis (cultivated tomato) | tetraacylsucrose biosynthesis (Solanum)
+Solanum stramonifolium	genus	KGOYCHSKGXJDND	cinnamoyltyramine	1	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum stramonifolium	genus	MAZWDMBCPDUFDJ	traumatate	1	superpathway of lipoxygenase | traumatin and (Z)-3-hexen-1-yl acetate biosynthesis
+Solanum stramonifolium	genus	NFRXSIOHGADFRG	cycloeucalenone	1	phytosterol biosynthesis (plants)
+Solanum stramonifolium	genus	NGSWKAQJJWESNS	4-coumarate	1	Amaryllidacea alkaloids biosynthesis | chlorogenic acid biosynthesis I | coumarins biosynthesis (engineered) | monolignol biosynthesis | suberin monomers biosynthesis
+Solanum stramonifolium	genus	NPNNKDMSXVRADT	N-feruloyltyramine	7	hydroxycinnamic acid tyramine amides biosynthesis | suberin monomers biosynthesis
+Solanum stramonifolium	genus	QAIPRVGONGVQAS	trans-caffeate	2	Amaryllidacea alkaloids biosynthesis | caffeoylglucarate biosynthesis | coumarins biosynthesis (engineered) | phenylpropanoids methylation (ice plant) | suberin monomers biosynthesis
+Solanum stramonifolium	genus	QQIOPZFVTIHASB	campest-4-en-3-one	1	brassinolide biosynthesis I | brassinolide biosynthesis II | superpathway of C28 brassinosteroid biosynthesis
+Solanum stramonifolium	genus	REFJWTPEDVJJIY	quercetin	1	eupatolitin 3-O-glucoside biosynthesis | glycolysis I (from glucose 6-phosphate) | glycolysis II (from fructose 6-phosphate) | glycolysis IV | methylquercetin biosynthesis | phenylpropanoids methylation (ice plant) | polymethylated quercetin biosynthesis | quercetin sulfate biosynthesis | superpathway of anaerobic sucrose degradation | superpathway of cytosolic glycolysis (plants), pyruvate dehydrogenase and TCA cycle | superpathway of flavones and derivatives biosynthesis
+Solanum stramonifolium	genus	RIGGEAZDTKMXSI	9(S)-HOTrE	10	vernolate biosynthesis III
+Solanum stramonifolium	genus	RIGYMJVFEJNCKD	3,6,7,3',4'-pentamethylquercetagetin	1	superpathway of polymethylated quercetin/quercetagetin glucoside biosynthesis (Chrysosplenium)
+Solanum stramonifolium	genus	RWKJTIHNYSIIHW	9(S)-HpOTre	4	9-lipoxygenase and 9-allene oxide synthase pathway | 9-lipoxygenase and 9-hydroperoxide lyase pathway | divinyl ether biosynthesis I | superpathway of lipoxygenase | vernolate biosynthesis III
+Solanum stramonifolium	genus	RXGUTQNKCXHALN	(4-coumaroyl)tyramine	6	hydroxycinnamic acid tyramine amides biosynthesis
+Solanum stramonifolium	genus	SBLKVIQSIHEQOF	α,ω-9Z-octadecenedioate	2	suberin monomers biosynthesis
+Solanum stramonifolium	genus	UGAGPNKCDRTDHP	16-hydroxypalmitate	1	suberin monomers biosynthesis
+Solanum stramonifolium	genus	XCAKPWXDUSEAEH	solasod-4-en-3-one | tomatid-4-en-3-one	1	solasodine and soladulcidine biosynthesis | superpathway of glycoalkaloid metabolism (Solanaceae) | α-tomatine biosynthesis
+Solanum stramonifolium	genus	XPRWWANUPMYKMF	5-dehydroavenasterol	1	phytosterol biosynthesis (plants)
+Sophora davidii	genus	LPEPZZAVFJPLNZ	sophoraflavanone B	2	sophoraflavanone G biosynthesis
+Sophora davidii	genus	XRYVAQQLDYTHCL	sophoraflavanone G	3	sophoraflavanone G biosynthesis
+Sophora flavescens	species	LPEPZZAVFJPLNZ	sophoraflavanone B	1	sophoraflavanone G biosynthesis
+Sophora flavescens	species	VBOYLFNGTSLAAZ	leachianone G	1	sophoraflavanone G biosynthesis
+Sophora flavescens	species	XRYVAQQLDYTHCL	sophoraflavanone G	1	sophoraflavanone G biosynthesis
+Thalictrum delavayi	genus	GPTFURBXHJWNHR	protopine	2	sanguinarine and macarpine biosynthesis
+Thalictrum delavayi	genus	QUCQEUCGKKTEBI	palmatine	1	berberine biosynthesis | chelerythrine biosynthesis | noscapine biosynthesis | palmatine biosynthesis
+Thalictrum delavayi	genus	YBHILYKTIRIUTE	berberine	2	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | dehydroscoulerine biosynthesis | epiberberine biosynthesis | noscapine biosynthesis | palmatine biosynthesis | sanguinarine and macarpine biosynthesis
+Thalictrum foliolosum	genus	YBHILYKTIRIUTE	berberine	1	berberine biosynthesis | chelerythrine biosynthesis | coptisine biosynthesis | dehydroscoulerine biosynthesis | epiberberine biosynthesis | noscapine biosynthesis | palmatine biosynthesis | sanguinarine and macarpine biosynthesis
+Triticum aestivum	species	XHMJOUIAFHJHBW	D-glucosamine 6-phosphate	1	UDP-N-acetyl-D-glucosamine biosynthesis II
+Vaccinium urceolatum	genus	XENHPQQLDPAYIJ	delphinidin-3-O-β-D-glucoside	1	anthocyanin biosynthesis (delphinidin 3-O-glucoside)
+Vigna angularis	genus	REFJWTPEDVJJIY	quercetin	2	rutin biosynthesis | superpathway of flavones and derivatives biosynthesis
+Vigna angularis	genus	SUHOQUVVVLNYQR	sn-glycero-3-phosphocholine	1	phytate degradation II
+Vigna angularis	genus	YHHSONZFOIEMCP	phosphocholine	1	superpathway of phospholipid biosynthesis II (plants)
+Vitis vexillata	genus	JLIDBLDQVAYHNE	2-cis-abscisate	1	abscisic acid degradation by glucosylation | superpathway of flavones and derivatives biosynthesis
+Vitis vexillata	genus	PADQINQHPQKXNL	(+)-dihydrokaempferol	1	superpathway of flavones and derivatives biosynthesis
+Zingiber officinale	species	NLDDIKRKFXEWBK	6-gingerol	4	6-gingerol biosynthesis
+Zingiber officinale	species	QYRSUDCXGPMNSS	1-(3,4-dihydroxyphenyl)-5-hydroxy-3-decanone	1	6-gingerol biosynthesis
+Zingiber officinale	species	XMRKUJJDDKYUHV	(+)-germacrene A	1	germacrene biosynthesis
+Zingiber zerumbet	species	GIHNTRQPEMKFKO	zerumbone	4	zerumbone biosynthesis
+Zingiber zerumbet	genus	NLDDIKRKFXEWBK	6-gingerol	1	6-gingerol biosynthesis
