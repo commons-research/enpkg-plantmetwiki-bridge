@@ -9,6 +9,7 @@ from enpkg_plantmetwiki_bridge.reconcile import (
     reconcile_taxa,
     render_query,
     taxon_pair_rows,
+    unmatched_first_blocks,
     wikidata_chemicals,
 )
 
@@ -146,6 +147,23 @@ class WikidataChemicalsTest(unittest.TestCase):
 
     def test_key_unknown_to_wikidata_is_left_out(self):
         self.assertEqual(wikidata_chemicals([self.SCOPOLAMINE], []), {})
+
+
+class UnmatchedFirstBlocksTest(unittest.TestCase):
+    def test_a_skeleton_is_unmatched_as_soon_as_one_of_its_metabolites_has_no_item(self):
+        keys = [
+            "STECJAGHUSJQJN-USLFZFAMSA-N",
+            "FNRXUEYLFZLOEZ-FXUDXRNXSA-O",
+            "JCGXIYQLRYPHDG-ZBYJLJTQSA-N",
+            "KWVISVAMQJWJSZ-INULWVDGSA-N",
+            "KWVISVAMQJWJSZ-GPXMTLFMSA-O",
+        ]
+        wikidata_rows = [
+            {"inchikey": "STECJAGHUSJQJN-USLFZFAMSA-N", "item": WIKIDATA + "Q337188"},
+            {"inchikey": "FNRXUEYLFZLOEZ-FXUDXRNXSA-N", "item": WIKIDATA + "Q27106226"},
+            {"inchikey": "KWVISVAMQJWJSZ-INULWVDGSA-N", "item": WIKIDATA + "Q27105243"},
+        ]
+        self.assertEqual(unmatched_first_blocks(keys, wikidata_rows), ["JCGXIYQLRYPHDG", "KWVISVAMQJWJSZ"])
 
 
 class RenderingTest(unittest.TestCase):

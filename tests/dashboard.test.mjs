@@ -28,6 +28,7 @@ import {
   spectrumPageUrl,
   spreadCaption,
   spreadCeiling,
+  stereoisomersOf,
   taxaOf,
   wikidataSkeletonUrl,
 } from "../docs/dashboard-data.js";
@@ -259,10 +260,29 @@ test("foundInTaxonUrl opens the found in taxon statements of a Wikidata item", (
 
 test("curationOf tells what a metabolite needs in Wikidata", () => {
   const amyrin = { inchikey: "XORQOFPOXJLPPB-CQYSPVIFSA-N", smiles: "CC=O" };
-  assert.equal(curationOf({ ...amyrin, wikidata: "http://www.wikidata.org/entity/Q1" }), undefined);
-  assert.equal(curationOf(amyrin), "mint");
-  assert.equal(curationOf({ inchikey: "KWVISVAMQJWJSZ-GPXMTLFMSA-O", smiles: "C[NH3+]" }), "charged");
-  assert.equal(curationOf({ inchikey: "XORQOFPOXJLPPB-CQYSPVIFSA-N" }), "no structure");
+  const held = [{ iri: "http://www.wikidata.org/entity/Q27139724", label: "30-hydroxy-11-oxo-beta-amyrin", inchikey: "JCGXIYQLRYPHDG-DQOTWGJISA-N" }];
+  assert.equal(curationOf({ ...amyrin, wikidata: "http://www.wikidata.org/entity/Q1" }, held), undefined);
+  assert.equal(curationOf(amyrin, []), "mint");
+  assert.equal(curationOf(amyrin, held), "check");
+  assert.equal(curationOf({ inchikey: "KWVISVAMQJWJSZ-GPXMTLFMSA-O", smiles: "C[NH3+]" }, []), "charged");
+  assert.equal(curationOf({ inchikey: "KWVISVAMQJWJSZ-GPXMTLFMSA-O", smiles: "C[NH3+]" }, held), "check");
+  assert.equal(curationOf({ inchikey: "XORQOFPOXJLPPB-CQYSPVIFSA-N" }, []), "no structure");
+});
+
+test("stereoisomersOf gathers the Wikidata items of each skeleton, the oldest item first", () => {
+  const found = (item, inchikey, label) => ({ firstBlock: inchikey.slice(0, 14), item: `http://www.wikidata.org/entity/${item}`, inchikey, label });
+  const bySkeleton = stereoisomersOf([
+    found("Q105124815", "JCGXIYQLRYPHDG-UHFFFAOYSA-N", undefined),
+    found("Q27139724", "JCGXIYQLRYPHDG-DQOTWGJISA-N", "30-hydroxy-11-oxo-beta-amyrin"),
+    found("Q27139724", "JCGXIYQLRYPHDG-DQOTWGJISA-N", "30-hydroxy-11-oxo-beta-amyrin"),
+    found("Q385858", "CJDRUOGAGYHKKD-HEFSZTOGSA-N", "ajmaline"),
+  ]);
+  assert.deepEqual(bySkeleton.get("JCGXIYQLRYPHDG"), [
+    { iri: "http://www.wikidata.org/entity/Q27139724", label: "30-hydroxy-11-oxo-beta-amyrin", inchikey: "JCGXIYQLRYPHDG-DQOTWGJISA-N" },
+    { iri: "http://www.wikidata.org/entity/Q105124815", label: "Q105124815", inchikey: "JCGXIYQLRYPHDG-UHFFFAOYSA-N" },
+  ]);
+  assert.equal(bySkeleton.get("CJDRUOGAGYHKKD").length, 1);
+  assert.equal(bySkeleton.has("STECJAGHUSJQJN"), false);
 });
 
 test("curationList puts the metabolites annotated in a plant first, with those plants", () => {
@@ -282,14 +302,15 @@ test("curationList puts the metabolites annotated in a plant first, with those p
       observed("CJDRUOGAGYHKKD", "t/rauvolfia", "Rauvolfia vomitoria"),
       observed("STECJAGHUSJQJN", "t/datura", "Datura stramonium"),
     ],
+    new Map([["CJDRUOGAGYHKKD", [{ iri: "http://www.wikidata.org/entity/Q385858", label: "ajmaline", inchikey: "CJDRUOGAGYHKKD-HEFSZTOGSA-N" }]]]),
   );
   assert.deepEqual(
-    list.map((entry) => [entry.name, entry.state, entry.plants.map((plant) => plant.name)]),
+    list.map((entry) => [entry.name, entry.state, entry.plants.map((plant) => plant.name), entry.stereoisomers.map((item) => item.label)]),
     [
-      ["solasodine", "charged", ["Solanum americanum", "Solanum melongena"]],
-      ["ajmaline", "mint", ["Rauvolfia vomitoria"]],
-      ["alpha compound", "mint", []],
-      ["zeta compound", "mint", []],
+      ["solasodine", "charged", ["Solanum americanum", "Solanum melongena"], []],
+      ["ajmaline", "check", ["Rauvolfia vomitoria"], ["ajmaline"]],
+      ["alpha compound", "mint", [], []],
+      ["zeta compound", "mint", [], []],
     ],
   );
 });

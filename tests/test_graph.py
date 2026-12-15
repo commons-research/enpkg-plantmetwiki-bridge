@@ -96,7 +96,7 @@ def occurrence_row(item: str, inchikey: str, taxon: str = "http://www.wikidata.o
 def triples(**tables) -> list[str]:
     tables.setdefault("coverage", [coverage_row()])
     tables.setdefault("metabolites", [metabolite_row()])
-    for name in ("smiles", "features", "descriptions", "wikidata", "references", "structure_taxa", "occurrences"):
+    for name in ("smiles", "features", "descriptions", "wikidata", "references", "structure_taxa", "occurrences", "stereoisomers"):
         tables.setdefault(name, [])
     return survey_triples(**tables)
 
@@ -211,6 +211,36 @@ class SurveyTriplesTest(unittest.TestCase):
         )
         self.assertIn(f"<{BASE}report/datura-stramonium/STECJAGHUSJQJN> {RDF_TYPE} {vocabulary('Report')} .", text)
         self.assertIn(f"<{BASE}report/datura-tatula/STECJAGHUSJQJN> {RDF_TYPE} {vocabulary('Report')} .", text)
+
+    def test_metabolite_without_item_points_to_the_wikidata_items_of_its_skeleton(self):
+        amyrin = "JCGXIYQLRYPHDG-ZBYJLJTQSA-N"
+        text = "\n".join(
+            triples(
+                metabolites=[metabolite_row(), metabolite_row("30-hydroxy-11-oxo-β-amyrin", amyrin, 0)],
+                wikidata=[{"inchikey": SCOPOLAMINE, "item": "http://www.wikidata.org/entity/Q337188"}],
+                stereoisomers=[
+                    {"item": "http://www.wikidata.org/entity/Q27139724", "inchikey": "JCGXIYQLRYPHDG-DQOTWGJISA-N", "label": "30-hydroxy-11-oxo-beta-amyrin"},
+                    {"item": "http://www.wikidata.org/entity/Q105124815", "inchikey": "JCGXIYQLRYPHDG-UHFFFAOYSA-N", "label": ""},
+                    {"item": "http://www.wikidata.org/entity/Q999", "inchikey": "STECJAGHUSJQJN-UHFFFAOYSA-N", "label": "flat scopolamine"},
+                    {"item": "http://www.wikidata.org/entity/Q998", "inchikey": "ZZZZZZZZZZZZZZ-UHFFFAOYSA-N", "label": "found by the search by chance"},
+                ],
+            )
+        )
+        structure = f"<{BASE}structure/JCGXIYQLRYPHDG>"
+        item = "<http://www.wikidata.org/entity/Q27139724>"
+        flat = "<http://www.wikidata.org/entity/Q105124815>"
+        for line in (
+            f"{structure} {vocabulary('stereoisomer')} {item} .",
+            f"{structure} {vocabulary('stereoisomer')} {flat} .",
+            f"{item} {RDF_TYPE} {vocabulary('Stereoisomer')} .",
+            f'{item} {RDFS_LABEL} "30-hydroxy-11-oxo-beta-amyrin" .',
+            f'{item} {vocabulary("inchikey")} "JCGXIYQLRYPHDG-DQOTWGJISA-N" .',
+            f'{flat} {vocabulary("inchikey")} "JCGXIYQLRYPHDG-UHFFFAOYSA-N" .',
+        ):
+            self.assertIn(line, text)
+        self.assertNotIn(f"{flat} {RDFS_LABEL}", text)
+        self.assertNotIn("Q999", text)
+        self.assertNotIn("Q998", text)
 
     def test_feature_carries_what_the_gnps_links_need(self):
         text = "\n".join(triples(features=[feature_row(), feature_row("IsdbAnnotation")]))
@@ -420,6 +450,7 @@ class RoundTripTest(unittest.TestCase):
                         references=read_table(SURVEY_DIRECTORY / "reference_matches.tsv"),
                         structure_taxa=read_table(SURVEY_DIRECTORY / "enpkg_structure_taxa.tsv"),
                         occurrences=read_table(SURVEY_DIRECTORY / "wikidata_occurrences.tsv.gz"),
+                        stereoisomers=read_table(SURVEY_DIRECTORY / "wikidata_stereoisomers.tsv"),
                     )
                 )
                 + "\n",

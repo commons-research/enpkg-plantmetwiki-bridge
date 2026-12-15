@@ -43,6 +43,16 @@
     rdfs:label "Report" ;
     rdfs:comment "A structure that Wikidata states as found in the taxon (property P703), on the item of any of its stereoisomers. Most of these statements were contributed by the LOTUS initiative and carry the reference of the publication. ISDB rewards candidates already reported in the taxon of the extract, so a report and an ISDB annotation of the same structure are not independent." .
 
+:Stereoisomer a rdfs:Class ;
+    rdfs:label "Stereoisomer" ;
+    rdfs:comment "A Wikidata chemical item whose InChIKey shares its first block with a metabolite Wikidata does not hold under its own key. It has the same connectivity, with other, fewer or more stereocentres defined, or another charge. It is often the same compound, which PlantCyc draws with a different stereochemistry." .
+
+:stereoisomer a rdf:Property ;
+    rdfs:label "stereoisomer in Wikidata" ;
+    rdfs:domain :Structure ;
+    rdfs:range :Stereoisomer ;
+    rdfs:comment "A Wikidata item of the same first InChIKey block. Listed only for a structure with a metabolite Wikidata does not hold under its InChIKey or its neutral form." .
+
 :wikidata a rdf:Property ;
     rdfs:label "Wikidata item" ;
     rdfs:comment "The Wikidata item ENPKG resolved a taxon name to, the item holding the InChIKey of a metabolite, or a chemical item whose found in taxon statement makes a report." .
@@ -99,8 +109,8 @@
 
 :inchikey a rdf:Property ;
     rdfs:label "InChIKey" ;
-    rdfs:domain :Metabolite ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    rdfs:comment "The full InChIKey of a metabolite, or the one Wikidata records for a stereoisomer." .
 
 :smiles a rdf:Property ;
     rdfs:label "SMILES" ;

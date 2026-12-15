@@ -28,6 +28,7 @@ import {
   spectrumPageUrl,
   spreadCaption,
   spreadCeiling,
+  stereoisomersOf,
   taxaOf,
   wikidataSkeletonUrl,
 } from "./dashboard-data.js";
@@ -150,10 +151,28 @@ WHERE {
   FILTER NOT EXISTS { ?metabolite v:wikidata ?item }
 }`;
 
+const STEREOISOMERS_QUERY = `${PREFIXES}
+SELECT ?firstBlock ?item ?inchikey ?label
+WHERE {
+  ?structure v:inchikeyFirstBlock ?firstBlock ; v:stereoisomer ?item .
+  ?item v:inchikey ?inchikey .
+  OPTIONAL { ?item rdfs:label ?label }
+}`;
+
 const reportsQuery = (structure) => `${PREFIXES}
 SELECT ?taxon ?item WHERE { ?report a v:Report ; v:structure <${structure}> ; v:taxon ?taxon ; v:wikidata ?item } ORDER BY ?item`;
 
-const state = { graph: undefined, taxa: [], observations: [], curation: [], enpkgTaxa: 0, selected: undefined, examples: undefined };
+const SHOWN_STEREOISOMERS = 3;
+const state = {
+  graph: undefined,
+  taxa: [],
+  observations: [],
+  curation: [],
+  stereoisomers: new Map(),
+  enpkgTaxa: 0,
+  selected: undefined,
+  examples: undefined,
+};
 const element = (id) => document.getElementById(id);
 const slug = (taxon) => taxon.split("/").pop();
 const showHypotheses = () => element("show-hypotheses").checked;
@@ -253,6 +272,13 @@ function sourceLink(label, href, title) {
   return node("a", { class: "source", href, target: "_blank", rel: "noopener", title, text: `${label} ↗` });
 }
 
+/** The link to a Wikidata item of the same skeleton, named by its label, which a long systematic name may cut. */
+function stereoisomerLink(item) {
+  const link = sourceLink(item.label, item.iri, `${item.label}, ${item.iri.split("/").pop()}, InChIKey ${item.inchikey}`);
+  link.classList.add("item");
+  return link;
+}
+
 /** The Wikidata link of a metabolite and its note, empty when Wikidata holds no item for it. */
 function metaboliteWikidata(metabolite) {
   if (!metabolite.wikidata) return [];
@@ -267,17 +293,27 @@ function metaboliteWikidata(metabolite) {
 
 /**
  * What is offered for a metabolite Wikidata does not hold, by its state from `curationOf`.
- * A structure without added or removed proton goes to the LOTUS Explorer as it is. A charged
- * form is left to the curator, who mints the neutral compound.
+ * Where Wikidata holds the skeleton, its items are named, since one of them is often the
+ * compound itself. Otherwise a structure without added or removed proton goes to the LOTUS
+ * Explorer as it is, and a charged form is left to the curator, who mints the neutral compound.
  */
 function missingFromWikidata(metabolite, firstBlock) {
-  const needed = curationOf(metabolite);
+  const held = state.stereoisomers.get(firstBlock) ?? [];
+  const needed = curationOf(metabolite, held);
   if (!needed) return [];
   const others = sourceLink(
-    "same skeleton in Wikidata",
+    needed === "check" && held.length > SHOWN_STEREOISOMERS ? `${held.length - SHOWN_STEREOISOMERS} more` : "search Wikidata",
     wikidataSkeletonUrl(firstBlock),
-    "Search Wikidata for items with the same connectivity. PlantCyc often writes the stereochemistry of a known compound differently.",
+    "Search Wikidata now for the items with the same connectivity.",
   );
+  if (needed === "check") {
+    return [
+      " ",
+      node("span", { class: "form", text: "same skeleton in Wikidata, check the stereochemistry" }),
+      ...held.slice(0, SHOWN_STEREOISOMERS).flatMap((item) => [" ", stereoisomerLink(item)]),
+      ...(held.length > SHOWN_STEREOISOMERS ? [" ", others] : []),
+    ];
+  }
   if (needed === "mint") {
     return [
       " ",
@@ -294,17 +330,13 @@ function missingFromWikidata(metabolite, firstBlock) {
   return [" ", node("span", { class: "form", text: why }), " ", others];
 }
 
-/** The mark a card puts beside a metabolite Wikidata does not hold. */
-function curationMark(metabolite) {
+/** The mark a card puts beside a metabolite Wikidata does not hold under its InChIKey. */
+function curationMark(metabolite, firstBlock) {
   if (metabolite.wikidata) return [];
-  return [
-    " ",
-    node("span", {
-      class: "tag curate",
-      title: "Wikidata holds no item for this metabolite. Its compound page says what can be done.",
-      text: "to curate",
-    }),
-  ];
+  const mark = state.stereoisomers.has(firstBlock)
+    ? { text: "to check", title: "Wikidata holds this skeleton under another stereochemistry. The compound page names the items." }
+    : { text: "to curate", title: "Wikidata holds no item of this skeleton. The compound page says what can be done." };
+  return [" ", node("span", { class: "tag curate", ...mark })];
 }
 
 /** The name of a metabolite, opening the page of its structure, with its Wikidata link beside it. */
@@ -312,7 +344,7 @@ function metaboliteLine(metabolite, firstBlock) {
   return node("li", {}, [
     node("a", { href: `#structure=${firstBlock}`, text: metabolite.name }),
     ...metaboliteWikidata(metabolite),
-    ...curationMark(metabolite),
+    ...curationMark(metabolite, firstBlock),
   ]);
 }
 
@@ -699,8 +731,10 @@ function runQuery(text, status, output) {
 /** The page listing every metabolite Wikidata does not hold, those annotated in a plant first. */
 function renderCuration() {
   const annotated = state.curation.filter((entry) => entry.plants.length > 0);
+  const absent = state.curation.filter((entry) => entry.state !== "check");
   const onlyAnnotated = node("input", { type: "checkbox", id: "curation-annotated" });
   onlyAnnotated.checked = true;
+  const onlyAbsent = node("input", { type: "checkbox", id: "curation-absent" });
   const shown = node("span", { class: "legend" });
   const body = node("tbody");
   const line = (entry) =>
@@ -717,19 +751,28 @@ function renderCuration() {
       node("td", { class: "actions" }, missingFromWikidata(entry, entry.firstBlock)),
     ]);
   const draw = () => {
-    const entries = onlyAnnotated.checked ? annotated : state.curation;
+    const entries = state.curation.filter(
+      (entry) => (!onlyAnnotated.checked || entry.plants.length > 0) && (!onlyAbsent.checked || entry.state !== "check"),
+    );
     shown.textContent = `${entries.length} of ${state.curation.length} listed`;
     body.replaceChildren(...entries.map(line));
   };
   onlyAnnotated.addEventListener("change", draw);
+  onlyAbsent.addEventListener("change", draw);
   element("view").replaceChildren(
     node("p", { class: "back" }, [node("a", { href: "#", text: "← All annotated structures" })]),
     node("h2", { text: "Metabolites to curate in Wikidata" }),
     node("p", {
       class: "lead",
-      text: `Wikidata holds no item for ${state.curation.length} pathway metabolites, under their InChIKey or its neutral form. ${annotated.length} of them are annotated in a plant shown here and come first. Many are known compounds whose stereochemistry PlantCyc writes differently, so look at the same skeleton in Wikidata before minting.`,
+      text: `Wikidata holds no item for ${state.curation.length} pathway metabolites, under their InChIKey or its neutral form. For ${state.curation.length - absent.length} of them it holds the same skeleton, often the compound itself drawn with another stereochemistry, and names it here. The other ${absent.length} are absent from Wikidata. ${annotated.length} are annotated in a plant shown here and come first.`,
     }),
-    node("p", { class: "run-line" }, [node("label", { class: "toggle" }, [onlyAnnotated, " Annotated in a plant only"]), " ", shown]),
+    node("p", { class: "run-line" }, [
+      node("label", { class: "toggle" }, [onlyAnnotated, " Annotated in a plant only"]),
+      " ",
+      node("label", { class: "toggle" }, [onlyAbsent, " Absent from Wikidata only"]),
+      " ",
+      shown,
+    ]),
     node("div", { class: "results" }, [
       node("table", { class: "curation" }, [
         node("thead", {}, [node("tr", {}, ["Metabolite", "InChIKey", "Annotated in", "What can be done"].map((title) => node("th", { text: title })))]),
@@ -920,7 +963,8 @@ async function start() {
     state.observations = select(OBSERVATIONS_QUERY);
     state.taxa = taxaOf(select(COUNTS_QUERY), state.observations);
     [{ taxa: state.enpkgTaxa }] = select(ENPKG_TAXA_QUERY);
-    state.curation = curationList(select(CURATION_QUERY), state.observations);
+    state.stereoisomers = stereoisomersOf(select(STEREOISOMERS_QUERY));
+    state.curation = curationList(select(CURATION_QUERY), state.observations, state.stereoisomers);
     element("curation-count").textContent = state.curation.length;
     renderTotals();
     element("taxon-filter").addEventListener("input", renderTaxa);

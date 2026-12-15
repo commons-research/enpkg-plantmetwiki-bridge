@@ -159,6 +159,20 @@ def wikidata_chemicals(
     return chemicals
 
 
+def unmatched_first_blocks(
+    inchikeys: Iterable[str], wikidata_rows: Iterable[Mapping[str, str]]
+) -> list[str]:
+    """Return the first InChIKey blocks holding a key that `wikidata_chemicals` leaves unpaired, sorted.
+
+    These are the skeletons to look up in Wikidata under another
+    stereochemistry, because PlantCyc often defines fewer or other
+    stereocentres than Wikidata does for the same compound.
+    """
+    keys = set(inchikeys)
+    paired = wikidata_chemicals(keys, wikidata_rows)
+    return sorted({key[:14] for key in keys if key not in paired})
+
+
 def render_query(template: str, **blocks: str) -> str:
     """Fill the `{{name}}` placeholders of a query template.
 

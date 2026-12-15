@@ -211,24 +211,45 @@ export function foundInTaxonUrl(item) {
 }
 
 /**
- * What a metabolite needs in Wikidata, `undefined` when Wikidata holds it. `charged` when its
- * InChIKey records an added or removed proton, so that the neutral compound is the one to
- * mint. `no structure` when PlantMetWiki records no SMILES to hand over. `mint` when the
- * structure can go to the LOTUS Explorer as it is.
+ * The Wikidata items sharing the skeleton of a metabolite Wikidata does not hold under its own
+ * InChIKey, by first InChIKey block. Rows carry `firstBlock`, `item`, `inchikey` and optionally
+ * `label`. An item without a label is named by its number. The oldest item comes first.
  */
-export function curationOf({ wikidata, inchikey, smiles }) {
+export function stereoisomersOf(rows) {
+  const number = (iri) => Number(iri.split("Q").pop());
+  const bySkeleton = new Map();
+  for (const row of rows) {
+    if (!bySkeleton.has(row.firstBlock)) bySkeleton.set(row.firstBlock, new Map());
+    bySkeleton.get(row.firstBlock).set(row.item, { iri: row.item, label: row.label || row.item.split("/").pop(), inchikey: row.inchikey });
+  }
+  return new Map(
+    [...bySkeleton].map(([firstBlock, items]) => [firstBlock, [...items.values()].sort((left, right) => number(left.iri) - number(right.iri))]),
+  );
+}
+
+/**
+ * What a metabolite needs in Wikidata, `undefined` when Wikidata holds it. `check` when
+ * Wikidata holds items of the same skeleton, the `stereoisomers`, one of which may be this
+ * compound drawn with another stereochemistry. Otherwise `charged` when its InChIKey records
+ * an added or removed proton, so that the neutral compound is the one to mint, `no structure`
+ * when PlantMetWiki records no SMILES to hand over, and `mint` when the structure can go to
+ * the LOTUS Explorer as it is.
+ */
+export function curationOf({ wikidata, inchikey, smiles }, stereoisomers) {
   if (wikidata) return undefined;
+  if (stereoisomers.length > 0) return "check";
   if (!inchikey.endsWith("N")) return "charged";
   return smiles ? "mint" : "no structure";
 }
 
 /**
- * The metabolites Wikidata does not hold, each with its `state` from `curationOf` and the
- * `plants` it is annotated in. Rows carry `name`, `inchikey`, `firstBlock`, `annotatedInTaxa`
- * and optionally `smiles`. Observation rows carry `firstBlock`, `taxon` and `taxonName`.
+ * The metabolites Wikidata does not hold, each with the `stereoisomers` of its skeleton, its
+ * `state` from `curationOf` and the `plants` it is annotated in. Rows carry `name`, `inchikey`,
+ * `firstBlock`, `annotatedInTaxa` and optionally `smiles`. Observation rows carry `firstBlock`,
+ * `taxon` and `taxonName`. `stereoisomers` comes from `stereoisomersOf`.
  * The metabolites annotated in the most plants come first, then the names in order.
  */
-export function curationList(rows, observationRows) {
+export function curationList(rows, observationRows, stereoisomers) {
   const plants = new Map();
   for (const row of observationRows) {
     if (!plants.has(row.firstBlock)) plants.set(row.firstBlock, new Map());
@@ -237,7 +258,8 @@ export function curationList(rows, observationRows) {
   return rows
     .map((row) => ({
       ...row,
-      state: curationOf(row),
+      stereoisomers: stereoisomers.get(row.firstBlock) ?? [],
+      state: curationOf(row, stereoisomers.get(row.firstBlock) ?? []),
       plants: [...(plants.get(row.firstBlock)?.values() ?? [])].sort((left, right) => left.name.localeCompare(right.name)),
     }))
     .sort((left, right) => right.plants.length - left.plants.length || left.name.localeCompare(right.name));
