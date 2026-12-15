@@ -29,6 +29,7 @@ def metabolite_row(
         "enpkgTaxon": taxon,
         "matchLevel": "species",
         "plantmetwikiTaxon": plantmetwiki_taxon,
+        "pathway": "http://rdf-plantmetwiki.bioinformatics.nl/pathways/" + pathway.replace(" ", "_"),
         "pathwayTitle": pathway,
         "metaboliteLabel": label,
         "inchikey": inchikey,

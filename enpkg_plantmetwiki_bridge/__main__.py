@@ -162,6 +162,7 @@ def survey_species(arguments: argparse.Namespace) -> None:
         "enpkg",
         taxa=iri_list(sorted({match.wikidata for match in species})),
     )
+    record.run("metabolite_smiles", "plantmetwiki")
     annotated = annotated_metabolites(metabolite_rows)
     coverage = taxon_coverage(species, metabolite_rows, feature_rows)
     write_table(

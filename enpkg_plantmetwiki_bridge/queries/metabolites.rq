@@ -11,7 +11,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 
-SELECT ?enpkgTaxon ?matchLevel ?plantmetwikiTaxon ?pathwayTitle ?metaboliteLabel ?inchikey ?npcClass
+SELECT ?enpkgTaxon ?matchLevel ?plantmetwikiTaxon ?pathway ?pathwayTitle ?metaboliteLabel ?inchikey ?npcClass
        (COUNT(DISTINCT ?sameStructureFeature) AS ?featuresSameStructure)
        (COUNT(DISTINCT ?sameClassFeature) AS ?featuresSameClass)
        (COUNT(DISTINCT ?sameClassStructure) AS ?structuresSameClass)
@@ -20,7 +20,7 @@ WHERE {
     {{taxon_pairs}}
   }
   SERVICE <https://plantmetwiki.bioinformatics.nl/sparql> {
-    SELECT DISTINCT ?plantmetwikiTaxon ?pathwayTitle ?metabolite ?metaboliteLabel
+    SELECT DISTINCT ?plantmetwikiTaxon ?pathway ?pathwayTitle ?metabolite ?metaboliteLabel
     WHERE {
       ?node wp:organism ?plantmetwikiTaxon ;
             dcterms:isPartOf ?pathway .
@@ -55,5 +55,5 @@ WHERE {
     ?sameClassStructure enpkg:has_npc_class ?npcClass .
   }
 }
-GROUP BY ?enpkgTaxon ?matchLevel ?plantmetwikiTaxon ?pathwayTitle ?metaboliteLabel ?inchikey ?npcClass
+GROUP BY ?enpkgTaxon ?matchLevel ?plantmetwikiTaxon ?pathway ?pathwayTitle ?metaboliteLabel ?inchikey ?npcClass
 ORDER BY ?enpkgTaxon ?pathwayTitle ?metaboliteLabel ?npcClass

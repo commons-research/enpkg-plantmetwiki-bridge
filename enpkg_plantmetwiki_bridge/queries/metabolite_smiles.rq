@@ -1,0 +1,17 @@
+# Endpoint PlantMetWiki.
+# The SMILES PlantMetWiki records for every metabolite identified by an InChIKey.
+# A metabolite drawn in several pathways carries the same SMILES on each drawing.
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+PREFIX pmw: <http://rdf-plantmetwiki.bioinformatics.nl/vocab/>
+
+SELECT DISTINCT ?inchikey ?smiles
+WHERE {
+  ?metabolite a wp:Metabolite ;
+              wp:isAbout ?dataNode .
+  FILTER(STRSTARTS(STR(?metabolite), "https://identifiers.org/inchikey/"))
+  ?dataNode pmw:gpmlProperty ?property .
+  ?property pmw:key "Smiles" ;
+            pmw:value ?smiles .
+  BIND(STRAFTER(STR(?metabolite), "https://identifiers.org/inchikey/") AS ?inchikey)
+}
+ORDER BY ?inchikey ?smiles
