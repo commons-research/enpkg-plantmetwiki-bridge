@@ -13,6 +13,7 @@ import {
   featuresOf,
   foundInTaxonUrl,
   galleryView,
+  issueUrl,
   lcmsDashboardUrl,
   matchesOf,
   mirrorImageUrl,
@@ -757,6 +758,7 @@ function route() {
   const wanted = new URLSearchParams(location.hash.slice(1));
   const taxon = state.taxa.find((candidate) => slug(candidate.iri) === wanted.get("taxon"));
   state.selected = taxon?.iri;
+  element("report").href = issueUrl(location.href);
   renderTaxa();
   if (taxon) renderTaxon(taxon);
   else if (wanted.has("structure")) renderCompound(wanted.get("structure"));
