@@ -1,13 +1,14 @@
 # Endpoint ENPKG.
-# The LC-MS features annotated as a pathway structure in extracts of a taxon, with what is
-# needed to inspect them. usi identifies the fragmentation spectrum of the feature and fileUsi
-# its LC-MS file, both resolvable by GNPS2. retentionTime is in minutes.
+# One row per annotation of a feature as a pathway structure. candidates counts the structures tied on that annotation.
 PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
 PREFIX module: <https://enpkg.commons-lab.org/module/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?enpkgTaxon ?firstBlock ?feature ?usi ?ionization ?precursorMz ?retentionTime
-       ?annotationType ?sample ?organ ?fileUsi
+       ?annotationType ?sample ?organ ?fileUsi ?annotation ?adduct
+       ?siriusScore ?zodiacScore ?cosmicScore
+       ?spectralScore ?taxonomicScore ?consistencyScore ?finalScore
+       (COUNT(DISTINCT ?candidate) AS ?candidates)
 WHERE {
   VALUES (?wikidata ?enpkgTaxon ?structure) {
     (<http://www.wikidata.org/entity/Q146992> "Abies alba" <https://enpkg.commons-lab.org/kg/RSWGJHLUYNHPMX>)
@@ -509,12 +510,24 @@ WHERE {
            enpkg:has_ionization ?ionization ;
            enpkg:has_parent_mass ?precursorMz ;
            enpkg:has_retention_time ?retentionTime .
-  ?annotation enpkg:has_InChIkey2D ?structure ;
+  ?annotation enpkg:has_InChIkey2D ?structure, ?candidate ;
               a ?annotationType .
   FILTER(?annotationType IN (enpkg:SiriusStructureAnnotation, enpkg:IsdbAnnotation))
+  OPTIONAL { ?annotation enpkg:has_adduct|enpkg:has_sirius_adduct ?adduct }
+  OPTIONAL { ?annotation enpkg:has_sirius_score ?siriusScore }
+  OPTIONAL { ?annotation enpkg:has_zodiac_score ?zodiacScore }
+  OPTIONAL { ?annotation enpkg:has_cosmic_score ?cosmicScore }
+  OPTIONAL { ?annotation enpkg:has_spectral_score ?spectralScore }
+  OPTIONAL { ?annotation enpkg:has_taxo_score ?taxonomicScore }
+  OPTIONAL { ?annotation enpkg:has_consistency_score ?consistencyScore }
+  OPTIONAL { ?annotation enpkg:has_final_score ?finalScore }
   OPTIONAL { ?material module:has_organe ?organIri }
   BIND(STRAFTER(STR(?structure), STR(enpkg:)) AS ?firstBlock)
   BIND(STRAFTER(STR(?lcmsDashboard), "usi=") AS ?fileUsi)
   BIND(REPLACE(STRAFTER(STR(?organIri), STR(module:)), "_", " ") AS ?organ)
 }
-ORDER BY ?enpkgTaxon ?firstBlock ?usi ?annotationType
+GROUP BY ?enpkgTaxon ?firstBlock ?feature ?usi ?ionization ?precursorMz ?retentionTime
+         ?annotationType ?sample ?organ ?fileUsi ?annotation ?adduct
+         ?siriusScore ?zodiacScore ?cosmicScore
+         ?spectralScore ?taxonomicScore ?consistencyScore ?finalScore
+ORDER BY ?enpkgTaxon ?firstBlock ?usi ?annotationType ?adduct

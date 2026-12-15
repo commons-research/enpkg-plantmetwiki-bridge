@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import re
+import urllib.parse
 from collections.abc import Iterable, Mapping
 
 from .reconcile import bracketed_iri, wikidata_chemicals
@@ -26,6 +27,16 @@ _LITERAL_ESCAPES = str.maketrans(
     {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r"}
 )
 _ANNOTATION_TOOLS = {"SiriusStructureAnnotation": "SIRIUS", "IsdbAnnotation": "ISDB"}
+_SCORES = (
+    "siriusScore",
+    "zodiacScore",
+    "cosmicScore",
+    "spectralScore",
+    "taxonomicScore",
+    "consistencyScore",
+    "finalScore",
+)
+_MASSBANK_RECORD = "https://massbank.eu/MassBank/RecordDisplay?id="
 _FRAME = re.compile(r"\|FRAME:\s*(\S+)\s*([^|]*)\|")
 _NUMBERED_CITATION = re.compile(r"\|CITS:\s*\[(\d+)\]\s*\|")
 _OTHER_CITATION = re.compile(r"\s*\|CITS:[^|]*\|")
@@ -40,19 +51,22 @@ def survey_triples(
     features: Iterable[Mapping[str, str]],
     descriptions: Iterable[Mapping[str, str]],
     wikidata: Iterable[Mapping[str, str]],
+    references: Iterable[Mapping[str, str]],
 ) -> list[str]:
     """Return the survey as sorted, distinct N-Triples lines.
 
     Each argument takes the rows of the survey table of the same name
     (`wikidata` those of `wikidata_chemicals.tsv`, `smiles` those of
-    `metabolite_smiles.tsv`).
+    `metabolite_smiles.tsv`, `references` those of `reference_matches.tsv`).
 
     A taxon has one match per PlantMetWiki taxon of its species or genus. A
     match points to the pathways of that PlantMetWiki taxon, a pathway to its
     metabolites, a metabolite to its structure (the first InChIKey block). An
-    observation ties a taxon to a structure annotated in its extracts, and a
-    feature to the observation it supports. A metabolite with several recorded
-    SMILES keeps the first in sort order.
+    observation ties a taxon to a structure annotated in its extracts. An
+    annotation ties a feature to the observations it supports and carries the
+    scores of its tool. A comparison ties a feature and a structure to the most
+    similar MassBank record. A metabolite with several recorded SMILES keeps
+    the first in sort order.
 
     Raises `ValueError` for an IRI or an InChIKey that is not well formed.
     """
@@ -128,20 +142,45 @@ def survey_triples(
 
     for row in features:
         feature = bracketed_iri(row["feature"])
+        annotation = bracketed_iri(row["annotation"])
         tool = _ANNOTATION_TOOLS[row["annotationType"].rsplit("/", 1)[-1]]
         triples |= {
+            f"{annotation} {_RDF_TYPE} {_term('Annotation')} .",
+            f"{annotation} {_term('feature')} {feature} .",
+            f"{annotation} {_term('observation')} {_observation(row['enpkgTaxon'], row['firstBlock'])} .",
+            f"{annotation} {_term('tool')} {_literal(tool)} .",
+            f"{annotation} {_term('candidates')} {_integer(row['candidates'])} .",
             f"{feature} {_RDF_TYPE} {_term('Feature')} .",
-            f"{feature} {_term('observation')} {_observation(row['enpkgTaxon'], row['firstBlock'])} .",
             f"{feature} {_term('usi')} {_literal(row['usi'])} .",
             f"{feature} {_term('fileUsi')} {_literal(row['fileUsi'])} .",
             f"{feature} {_term('ionization')} {_literal(row['ionization'])} .",
             f"{feature} {_term('precursorMz')} {_double(row['precursorMz'])} .",
             f"{feature} {_term('retentionTime')} {_double(row['retentionTime'])} .",
             f"{feature} {_term('sample')} {_literal(row['sample'].removeprefix('Sample '))} .",
-            f"{feature} {_term('annotatedBy')} {_literal(tool)} .",
         }
         if row["organ"]:
             triples.add(f"{feature} {_term('organ')} {_literal(row['organ'])} .")
+        if row["adduct"]:
+            triples.add(f"{annotation} {_term('adduct')} {_literal(row['adduct'])} .")
+        for score in _SCORES:
+            if row[score]:
+                triples.add(f"{annotation} {_term(score)} {_double(row[score])} .")
+
+    for row in references:
+        feature_name = urllib.parse.quote(row["feature"].rsplit("/", 1)[-1], safe="")
+        comparison = f"<{BASE}comparison/{row['firstBlock']}/{feature_name}>"
+        accession = row["accession"]
+        triples |= {
+            f"{comparison} {_RDF_TYPE} {_term('Comparison')} .",
+            f"{comparison} {_term('feature')} {bracketed_iri(row['feature'])} .",
+            f"{comparison} {_term('structure')} {_structure(row['firstBlock'])} .",
+            f"{comparison} {_term('reference')} {bracketed_iri(_MASSBANK_RECORD + accession)} .",
+            f"{comparison} {_term('referenceUsi')} {_literal('mzspec:MASSBANK::accession:' + accession)} .",
+            f"{comparison} {_term('referenceTitle')} {_literal(row['title'])} .",
+            f"{comparison} {_term('referenceLicence')} {_literal(row['licence'])} .",
+            f"{comparison} {_term('cosine')} {_double(row['cosine'])} .",
+            f"{comparison} {_term('matchedPeaks')} {_integer(row['matchedPeaks'])} .",
+        }
     return sorted(triples)
 
 

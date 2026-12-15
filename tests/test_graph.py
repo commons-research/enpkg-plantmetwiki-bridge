@@ -60,8 +60,15 @@ def metabolite_row(
     }
 
 
-def feature_row(annotation: str = "SiriusStructureAnnotation", organ: str = "leaves") -> dict[str, str]:
-    return {
+SCORE_COLUMNS = ("siriusScore", "zodiacScore", "cosmicScore", "spectralScore", "taxonomicScore", "consistencyScore", "finalScore")
+
+
+def feature_row(annotation: str = "SiriusStructureAnnotation", organ: str = "leaves", **scores: str) -> dict[str, str]:
+    tool = "sirius" if annotation.startswith("Sirius") else "isdb"
+    return dict.fromkeys(SCORE_COLUMNS, "") | scores | {
+        "annotation": f"https://enpkg.commons-lab.org/kg/{tool}_mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4",
+        "adduct": "[M+H]+",
+        "candidates": "1",
         "enpkgTaxon": "Datura stramonium",
         "firstBlock": "STECJAGHUSJQJN",
         "feature": FEATURE,
@@ -79,7 +86,7 @@ def feature_row(annotation: str = "SiriusStructureAnnotation", organ: str = "lea
 def triples(**tables) -> list[str]:
     tables.setdefault("coverage", [coverage_row()])
     tables.setdefault("metabolites", [metabolite_row()])
-    for name in ("smiles", "features", "descriptions", "wikidata"):
+    for name in ("smiles", "features", "descriptions", "wikidata", "references"):
         tables.setdefault(name, [])
     return survey_triples(**tables)
 
@@ -144,10 +151,8 @@ class SurveyTriplesTest(unittest.TestCase):
     def test_feature_carries_what_the_gnps_links_need(self):
         text = "\n".join(triples(features=[feature_row(), feature_row("IsdbAnnotation")]))
         feature = f"<{FEATURE}>"
-        observation = f"<{BASE}observation/datura-stramonium/STECJAGHUSJQJN>"
         for line in (
             f"{feature} {RDF_TYPE} {vocabulary('Feature')} .",
-            f"{feature} {vocabulary('observation')} {observation} .",
             f'{feature} {vocabulary("usi")} "mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4" .',
             f'{feature} {vocabulary("fileUsi")} "mzspec:MSV000087728:VGF151_E05_pos.mzXML" .',
             f'{feature} {vocabulary("ionization")} "pos" .',
@@ -155,8 +160,68 @@ class SurveyTriplesTest(unittest.TestCase):
             f'{feature} {vocabulary("retentionTime")} "1.01405"{DOUBLE} .',
             f'{feature} {vocabulary("sample")} "VGF151_E05" .',
             f'{feature} {vocabulary("organ")} "leaves" .',
-            f'{feature} {vocabulary("annotatedBy")} "SIRIUS" .',
-            f'{feature} {vocabulary("annotatedBy")} "ISDB" .',
+        ):
+            self.assertIn(line, text)
+
+    def test_annotation_carries_its_tool_its_scores_and_what_it_supports(self):
+        text = "\n".join(
+            triples(
+                features=[
+                    feature_row(siriusScore="84.98", zodiacScore="0.995", cosmicScore="0.914"),
+                    feature_row("IsdbAnnotation", spectralScore="0.687", taxonomicScore="8.0", consistencyScore="3.0", finalScore="12.25"),
+                ]
+            )
+        )
+        sirius = "<https://enpkg.commons-lab.org/kg/sirius_mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4>"
+        isdb = "<https://enpkg.commons-lab.org/kg/isdb_mzspec:MSV000087728:VGF151_E05_features_ms2_pos.mgf:scan:4>"
+        observation = f"<{BASE}observation/datura-stramonium/STECJAGHUSJQJN>"
+        for line in (
+            f"{sirius} {RDF_TYPE} {vocabulary('Annotation')} .",
+            f"{sirius} {vocabulary('feature')} <{FEATURE}> .",
+            f"{sirius} {vocabulary('observation')} {observation} .",
+            f'{sirius} {vocabulary("tool")} "SIRIUS" .',
+            f'{sirius} {vocabulary("adduct")} "[M+H]+" .',
+            f'{sirius} {vocabulary("candidates")} "1"{INTEGER} .',
+            f'{sirius} {vocabulary("siriusScore")} "84.98"{DOUBLE} .',
+            f'{sirius} {vocabulary("zodiacScore")} "0.995"{DOUBLE} .',
+            f'{sirius} {vocabulary("cosmicScore")} "0.914"{DOUBLE} .',
+            f'{isdb} {vocabulary("tool")} "ISDB" .',
+            f'{isdb} {vocabulary("spectralScore")} "0.687"{DOUBLE} .',
+            f'{isdb} {vocabulary("taxonomicScore")} "8.0"{DOUBLE} .',
+            f'{isdb} {vocabulary("consistencyScore")} "3.0"{DOUBLE} .',
+            f'{isdb} {vocabulary("finalScore")} "12.25"{DOUBLE} .',
+        ):
+            self.assertIn(line, text)
+        self.assertNotIn(f"{isdb} {vocabulary('siriusScore')}", text)
+
+    def test_reference_match_becomes_a_comparison_of_the_feature_with_a_massbank_record(self):
+        text = "\n".join(
+            triples(
+                features=[feature_row()],
+                references=[
+                    {
+                        "feature": FEATURE,
+                        "firstBlock": "STECJAGHUSJQJN",
+                        "accession": "MSBNK-ACES_SU-AS000770",
+                        "title": "Scopolamine; LC-ESI-QFT; MS2; [M+H]+",
+                        "licence": "CC BY",
+                        "cosine": "0.8312",
+                        "matchedPeaks": "7",
+                    }
+                ],
+            )
+        )
+        comparison = f"<{BASE}comparison/STECJAGHUSJQJN/lcms_feature_mzspec%3AMSV000087728%3AVGF151_E05_features_ms2_pos.mgf%3Ascan%3A4>"
+        for line in (
+            f"{comparison} {RDF_TYPE} {vocabulary('Comparison')} .",
+            f"{comparison} {vocabulary('feature')} <{FEATURE}> .",
+            f"{comparison} {vocabulary('structure')} <{BASE}structure/STECJAGHUSJQJN> .",
+            f"{comparison} {vocabulary('reference')} <https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-ACES_SU-AS000770> .",
+            f'{comparison} {vocabulary("referenceUsi")} "mzspec:MASSBANK::accession:MSBNK-ACES_SU-AS000770" .',
+            f'{comparison} {vocabulary("referenceTitle")} "Scopolamine; LC-ESI-QFT; MS2; [M+H]+" .',
+            f'{comparison} {vocabulary("referenceLicence")} "CC BY" .',
+            f'{comparison} {vocabulary("cosine")} "0.8312"{DOUBLE} .',
+            f'{comparison} {vocabulary("matchedPeaks")} "7"{INTEGER} .',
         ):
             self.assertIn(line, text)
 
@@ -275,6 +340,7 @@ class RoundTripTest(unittest.TestCase):
                         features=read_table(SURVEY_DIRECTORY / "features.tsv"),
                         descriptions=[],
                         wikidata=[],
+                        references=read_table(SURVEY_DIRECTORY / "reference_matches.tsv"),
                     )
                 )
                 + "\n",
@@ -328,7 +394,7 @@ class RoundTripTest(unittest.TestCase):
             SELECT ?observation ?declared (COUNT(DISTINCT ?feature) AS ?listed)
             WHERE {{
               ?observation a <{VOCABULARY}Observation> ; <{VOCABULARY}features> ?declared .
-              OPTIONAL {{ ?feature <{VOCABULARY}observation> ?observation }}
+              OPTIONAL {{ ?annotation <{VOCABULARY}observation> ?observation ; <{VOCABULARY}feature> ?feature }}
             }} GROUP BY ?observation ?declared
             """
         )
